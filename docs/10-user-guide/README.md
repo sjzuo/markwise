@@ -1,14 +1,12 @@
-# User guide
+# User Guide
 
-**Status:** Structure created · Content migration pending  
-**Scope:** End-user onboarding, feature guides, keyboard shortcuts, troubleshooting, FAQ, and support content.
+**Status:** Draft user guide · Product behavior not verified  
+**Scope:** Onboarding, library/document management, editor usage, and troubleshooting.
 
 ## Documents
+- [Getting started](getting-started.md) — intended first-run and storage choices.
+- [Libraries and documents](library-and-documents.md) — hierarchy, import/export, trash, external files.
+- [Editor guide](editor-guide.md) — WYSIWYG behavior, Markdown features, outline, search.
+- [Troubleshooting](troubleshooting.md) — save, sync, file access, recovery, and defect reports.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+These documents describe the v1.1.2 design baseline. They are not confirmation that an app is available or that described workflows have shipped. Update screenshots, exact labels, and keyboard shortcuts only after implementation verification.
