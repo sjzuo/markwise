@@ -1,14 +1,10 @@
 # Design
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** Information architecture, navigation, interaction patterns, visual language, accessibility, and platform-specific UX.
 
 ## Documents
+- [Information architecture](information-architecture.md) — object hierarchy, device navigation, library and view-state rules.
+- [Interaction specification](interaction-specification.md) — editing presentation, canvas, IME, Gutter, navigation and key interaction rules.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+Visual design tokens, detailed platform dimensions, and accessibility specifications remain to be migrated/reviewed.
