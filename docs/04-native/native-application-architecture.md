@@ -1,0 +1,50 @@
+# 原生应用架构（SwiftUI / SwiftData）
+
+> 状态：Draft（设计基线；API 与数据路径待验证）
+> 来源：v1.1.2 §3.2–3.8、§5.5、§6
+
+## 原生层职责
+
+原生层负责多端应用壳、导航与窗口、系统工具栏、文件与剪贴板访问、持久化、同步协调、主题事实来源和 H5 会话生命周期。视图不应直接散落业务写操作；写操作通过服务与仓储收口。
+
+## 主要组件
+
+| 组件 | 职责 |
+|---|---|
+| LibraryCoordinator | 活动库、每库树状态、多窗口库上下文 |
+| DocumentRepository | 文稿唯一写入入口、派生字段、正文存储阈值 |
+| EditorSession / Registry | 同文稿多窗口共享文本、版本、折叠、工具栏状态与 WebView 订阅 |
+| AppearanceCenter | ThemeSnapshot、原生/H5 主题广播与持久化 |
+| RowActionService | 创建、重命名、移动、复制、导出等树操作 |
+| TrashService | 统一软删除、撤销与回收站恢复 |
+| FileIndexer / FileLibraryService | 文件支撑库索引、文件协调读写与冲突检测 |
+| JSBridge | H5 与原生间的消息路由，不直接承担 ModelContext 写入 |
+
+## 数据模型基线
+
+原始设计列出七个 SwiftData 模型：Library、Folder、Document、Tag、ThemePreset、EditorAppearanceConfig、AppSettings。主要标识与关系使用 UUID；关系字段同时保留影子 UUID 列以支持索引与一致性修复（具体字段以 v1.1.2 §3.2.2 为准）。
+
+Document 正文设计为 String 内联 + 超阈值外置 Data；仓储阈值为 256KB。派生字段包括 byteCount、lineCount、searchText、contentRevision、updatedAt、lastWriterDevice。注意 searchText 当前仅截取前 8192 字符/单位的方案与全文搜索需求不一致，属于未决项。
+
+EditorAppearanceConfig 保存编辑器外观与行为配置；AppSettings 保存全局行为、默认存储形态、冲突策略和回收站保留期。ExternalFileRef 是随 Document 保存的 Codable 值类型，包含书签、路径显示、修改时间、内容 hash 与冲突策略；书签具设备局部性，跨设备不能直接复用。
+
+## 仓储与写入原则
+
+- DocumentRepository 是正文写入唯一入口，负责内联/外置迁移、字节数/行数/revision 等派生字段更新。
+- 树结构移动在服务层集中处理，校验循环、深度、跨库归属与排序索引。
+- 同一文稿在同一进程多个窗口共享 EditorSession，避免独立自动保存互相覆盖。
+- View 不直接修改 ModelContext；Bridge 路由先交给 EditorSession，再决定调用仓储或更新 UI 状态。
+
+## 同步与冲突（概要）
+
+字段级元数据按更新时间与设备标识仲裁；正文冲突使用 base/ours/theirs 三方合并，冲突块保留并创建影子文稿。删除与结构性冲突需防止孤儿节点，已删除父节点下的新文稿按规则移至 Inbox。
+
+**待验证：** 原始 §3.3.2 使用 `NSPersistentCloudKitContainer` 通知类型描述同步事件监控，但主体持久层选型为 SwiftData。该监听代码不能直接视为 SwiftData 可用实现；阶段四需核对 Apple API 与可观测事件路径。SwiftData CloudKit 关系限制、唯一性约束与模型迁移也需 Spike 验证。
+
+## 文件支撑库
+
+本地文件夹和 iCloud 文件夹库以磁盘 Markdown 为唯一内容真相，SwiftData 保存索引和元数据。索引键为 relativePath；读写通过 NSFileCoordinator；写入前比对内容 hash；路径解析需拒绝目录穿越并检查符号链接最终路径仍在根目录内。外部文件变化不得静默覆盖。
+
+## 多窗口与主题
+
+EditorSessionRegistry 以 Document ID 复用会话；AppearanceCenter 将 ThemeSnapshot 扇出给 SwiftUI 与所有打开的 H5 编辑器。主题配置变更合帧广播，约 300ms 防抖持久化；应用进入后台时应强制 flush。
