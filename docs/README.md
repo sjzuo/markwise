@@ -21,7 +21,7 @@ During migration, **v1.1.2 is the current design baseline**. The original file r
 | [08 · Quality](08-quality/README.md) | Testing, performance, reliability, privacy | Draft migrated · Not executed |
 | [09 · Delivery](09-delivery/README.md) | Build, release, free-first CI/CD | Draft migrated · Not configured |
 | [10 · User Guide](10-user-guide/README.md) | Onboarding, editor, library, troubleshooting | Draft migrated · Behavior unverified |
-| [ADR](adr/README.md) | Architecture decisions | Structure created |
+| [ADR](adr/README.md) | 13 normalized architecture decision records | Proposed · Awaiting approval |
 | [Reports](reports/README.md) | Audits and validation evidence | Structure created |
 
 ## Document status labels
