@@ -1,14 +1,9 @@
 # Native–web bridge
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** JSBridge message envelope, commands, events, lifecycle, errors, security, and compatibility.
 
 ## Documents
+- [JSBridge protocol](jsbridge-protocol.md) — transport, Envelope v1, channel inventory, consistency rules and contract-test requirements.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+The source v1.1.2 interface tables remain the detailed payload baseline until the standalone schema and contract tests are reviewed.
