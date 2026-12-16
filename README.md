@@ -1,21 +1,41 @@
 # Markwise
 
-A clean, focused Markdown editor.
+A clean, focused, cross-platform Markdown writing and editing app.
 
-> Status: initial scaffold — project under construction.
+Markwise is a Markdown-first writing environment for technical authors and long-form writers. Its only editing presentation is **WYSIWYG / Live Preview**: users edit directly on one typeset document canvas. Markdown syntax is the underlying document format, not a separate source-editor workspace.
 
-## Overview
+## Product principles
 
-Markwise is a Markdown-first writing and editing app built for an overseas product release. This repository currently holds the base skeleton only; product architecture and feature details will be added as the project progresses.
+- One WYSIWYG editing canvas; no source/preview split view, no source-mode switch, and no source/preview tabs.
+- A calm, minimal, highly readable writing experience.
+- Strong Markdown support for headings, lists, task lists, tables, quotes, links, and code blocks.
+- A consistent experience across macOS, iPadOS, and iOS.
 
-## Repository Layout
+## Documentation
 
-_(to be defined)_
+The documentation has been organized under [docs/](docs/README.md).
 
-## Development
+- **Current product and development baseline:** [v1.1.2 specification](docs/product/Markwise-Development-Spec-v1.1.2.md)
+- **For Gemini / Google Stitch UI generation:** [Stitch UI design brief](docs/design/Markwise-Stitch-Design-Brief.md)
+- **Historical specifications:** [docs/archive/](docs/README.md)
 
-_(to be defined)_
+The v1.1.2 specification is the current source of truth. Archived versions are retained for historical reference only.
 
-## License
+## Repository layout
 
-_(to be defined)_
+    .
+    ├── README.md
+    └── docs
+        ├── README.md
+        ├── product
+        │   └── Markwise-Development-Spec-v1.1.2.md
+        ├── design
+        │   └── Markwise-Stitch-Design-Brief.md
+        └── archive
+            ├── Markwise-Development-Spec-v1.0.md
+            ├── Markwise-Development-Spec-v1.1.md
+            └── Markwise-Development-Spec-v1.1.1.md
+
+## Status
+
+Project under construction. See the current specification for product scope, architecture, milestones, and acceptance criteria.
