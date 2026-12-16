@@ -7,7 +7,7 @@
 
 ## Repository comparison
 
-The GitHub compare operation reported the working branch ahead of `main` and not behind it. The initial phase-six comparison showed 61 commits ahead, 0 behind, with 43 changed paths and no deletions. Additional audit corrections and ADR extraction commits were added afterward; re-run the compare before any merge.
+The GitHub compare operation reported the working branch ahead of `main` and not behind it. The final phase-six comparison showed 78 commits ahead, 0 behind, with 58 changed paths and no deletions. This is a documentation-only change set according to the changed paths returned by GitHub.
 
 The original v1.1.2 source file was fetched from both `main` and `docs/restructure`. Its Git blob SHA was identical on both refs (`c3e9baecc6ce63386120829b76bf9b961c69d9fc`), confirming that this source document was not edited by the restructure.
 
