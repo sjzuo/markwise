@@ -1,0 +1,62 @@
+# 系统总体架构
+
+> 状态：Draft（架构方案整理，尚未通过技术 Spike）
+> 来源：v1.1.2 §0 ADR-01–13、§3、§4、§5、§6
+
+## 架构目标
+
+在 macOS、iPadOS、iOS 提供一致的 Markdown 编辑行为；原生层负责应用体验、数据与系统集成，H5 层负责共享编辑内核。通过明确的会话和协议边界控制跨进程/跨运行时复杂度。
+
+## 逻辑分层
+
+| 层 | 主要职责 | 主要组件 |
+|---|---|---|
+| SwiftUI 应用层 | 导航、侧栏、工具栏、设置、窗口与系统交互 | RootView、LibraryCoordinator、原生 Popover |
+| 原生应用服务层 | 文稿会话、主题广播、行操作、回收站、导入导出 | EditorSession、AppearanceCenter、RowActionService、TrashService |
+| 数据与存储层 | 模型、仓储、同步、外部文件与文件支撑库 | SwiftData、DocumentRepository、CloudKit、FileLibraryService |
+| Bridge 层 | Native/H5 请求、响应、事件、错误与版本控制 | JSBridge、Envelope、通道路由 |
+| H5 编辑器层 | 编辑事务、Live Preview、折叠、大纲、主题令牌 | CodeMirror 6、Vite、TypeScript |
+| 平台运行时 | WebView 生命周期、键盘、剪贴板、文件访问 | WKWebView、NSFileCoordinator、系统 API |
+
+## 关键架构决策
+
+- ADR-01：三端共用 WKWebView 内的 CodeMirror 6 编辑器。
+- ADR-04：Bridge 使用信封 + 请求/响应 + 事件三态。
+- ADR-05：原生 ThemeSnapshot 是样式唯一事实来源，H5 只回执。
+- ADR-07：正文变更增量回传；保存/关闭/回收时全量提交。
+- ADR-08：SwiftData 库通过 libraryID 谓词隔离，不为每库创建独立 ModelContainer。
+- ADR-09：标题区位于画布内但在 CM6 之外。
+- ADR-10：格式化工具栏和关键 Popover 使用原生 SwiftUI。
+- ADR-11：删除统一软删。
+- ADR-12：SwiftData 数据库、外部本地文件夹、外部 iCloud 文件夹为不同库存储形态；文件支撑库以磁盘文件为真相。
+- ADR-13：唯一编辑呈现模式为 WYSIWYG / Live Preview。
+
+## 核心数据流
+
+### 编辑与保存
+CM6 产生 ChangeSet → JSBridge content.change → EditorSession → DocumentRepository。增量事件用于持续更新；失焦、保存或页面隐藏时 content.commit 提交全量文本。
+
+### 外部更新
+CloudKit/外部文件变化 → 仓储检测版本与差异 → doc.patch → CM6 应用外部变更。外部 patch 不进入用户撤销栈；版本不匹配时不直接套用旧 patch，而进入全量提交/合并路径。
+
+### 主题
+设置面板 → AppearanceCenter / ThemeSnapshot → SwiftUI 环境与各 EditorSession → theme.apply → CSS Variables → theme.applied 回执。H5 不回写主题值。
+
+## 存储形态
+
+- SwiftData 库：正文可内联或超过阈值后外置存储。
+- 本地文件夹库：磁盘 Markdown 文件是唯一正文真相，SwiftData 仅索引/元数据。
+- iCloud 文件夹库：同样以磁盘文件为真相，通过文件协调与元数据查询观察变化。
+- CloudKit 同步：独立于 iCloud 文件夹存储形态，是 SwiftData 数据库库的跨设备同步路径。
+
+## 风险与待验证项
+
+1. SwiftData 底层使用 `NSPersistentCloudKitContainer`，但公开 `ModelContainer` API 未暴露内部容器实例；原始 `eventChangedNotification` 监听代码不能直接认定为 SwiftData 可用实现。详见 [SwiftData 与 CloudKit 技术核查](../07-storage-sync/swiftdata-cloudkit-design.md)。
+2. SwiftData + CloudKit 的模型约束、关系、外置字段大小与并发冲突必须通过 Spike 验证。
+3. `searchText` 前 8KB 截断与全库正文搜索需求冲突，暂不裁决。
+4. Bridge 吞吐、WKWebView 冷启动、IME、主题零闪烁均为待实测目标。
+5. 文件支撑库的文件协调、索引删除二次确认和权限恢复需单独测试。
+
+## 质量属性
+
+优先级最高的是内容完整性、IME 输入正确性、跨端一致性、外部文件安全与编辑响应速度。具体数字均以 M0/M4 验证记录为准。
