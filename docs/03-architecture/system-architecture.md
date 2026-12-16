@@ -51,7 +51,7 @@ CloudKit/外部文件变化 → 仓储检测版本与差异 → doc.patch → CM
 
 ## 风险与待验证项
 
-1. SwiftData 与 `NSPersistentCloudKitContainer.eventChangedNotification` 的同步事件监听方案存在 API 体系混用疑点，须验证可用 API，不能视为已确认实现。
+1. SwiftData 底层使用 `NSPersistentCloudKitContainer`，但公开 `ModelContainer` API 未暴露内部容器实例；原始 `eventChangedNotification` 监听代码不能直接认定为 SwiftData 可用实现。详见 [SwiftData 与 CloudKit 技术核查](../07-storage-sync/swiftdata-cloudkit-design.md)。
 2. SwiftData + CloudKit 的模型约束、关系、外置字段大小与并发冲突必须通过 Spike 验证。
 3. `searchText` 前 8KB 截断与全库正文搜索需求冲突，暂不裁决。
 4. Bridge 吞吐、WKWebView 冷启动、IME、主题零闪烁均为待实测目标。
