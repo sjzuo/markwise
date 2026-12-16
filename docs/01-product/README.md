@@ -1,14 +1,10 @@
 # Product
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** Product vision, target users, requirements, MVP scope, roadmap, and acceptance criteria.
 
 ## Documents
+- [Product requirements](product-requirements.md) — functional and non-functional requirements plus unresolved questions.
+- [MVP scope and roadmap](mvp-scope-and-roadmap.md) — V1 boundary, exclusions, later milestones and delivery gates.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+The extracted documents are provisional until reviewed. The v1.1.2 source remains the current design baseline during migration.
