@@ -17,7 +17,7 @@ During migration, **v1.1.2 is the current design baseline**. The original file r
 | [04 · Native](04-native/README.md) | SwiftUI, SwiftData, platform integration | Draft migrated |
 | [05 · Editor](05-editor/README.md) | CodeMirror 6 and editor behavior | Draft migrated |
 | [06 · Bridge](06-bridge/README.md) | Native/web bridge contracts | Draft migrated |
-| [07 · Storage & Sync](07-storage-sync/README.md) | Persistence, files, CloudKit, conflict handling | Pending migration |
+| [07 · Storage & Sync](07-storage-sync/README.md) | Persistence, files, CloudKit, conflict handling | Draft migrated |
 | [08 · Quality](08-quality/README.md) | Test strategy, performance, reliability, privacy | Pending migration |
 | [09 · Delivery](09-delivery/README.md) | Build, release, CI/CD and operations | Pending migration |
 | [10 · User Guide](10-user-guide/README.md) | End-user documentation and FAQ | Pending migration |
@@ -43,7 +43,7 @@ During migration, **v1.1.2 is the current design baseline**. The original file r
 3. Add source references to v1.1.2 sections during migration.
 4. Resolve contradictions explicitly; record consequential decisions as ADRs.
 5. Separate normative requirements, implementation notes, and validation evidence.
-6. Keep this index updated as documents are migrated and reviewed.
+6. Keep this index updated as each document is migrated and reviewed.
 
 ## Historical source
 
