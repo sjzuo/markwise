@@ -1,14 +1,9 @@
 # Architecture
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** System context, component boundaries, dependency direction, data flow, and cross-cutting technical principles.
 
 ## Documents
+- [System architecture](system-architecture.md) — logical layers, decisions, data flows, storage shapes and open risks.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+Detailed storage/sync design is maintained in [07 · Storage & Sync](../07-storage-sync/README.md) and will be migrated in the next phase.
