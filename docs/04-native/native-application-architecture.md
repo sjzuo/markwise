@@ -39,7 +39,7 @@ EditorAppearanceConfig 保存编辑器外观与行为配置；AppSettings 保存
 
 字段级元数据按更新时间与设备标识仲裁；正文冲突使用 base/ours/theirs 三方合并，冲突块保留并创建影子文稿。删除与结构性冲突需防止孤儿节点，已删除父节点下的新文稿按规则移至 Inbox。
 
-**待验证：** 原始 §3.3.2 使用 `NSPersistentCloudKitContainer` 通知类型描述同步事件监控，但主体持久层选型为 SwiftData。该监听代码不能直接视为 SwiftData 可用实现；阶段四需核对 Apple API 与可观测事件路径。SwiftData CloudKit 关系限制、唯一性约束与模型迁移也需 Spike 验证。
+**API 核查结论（阶段四补充）：** Apple 文档说明 SwiftData 底层使用 `NSPersistentCloudKitContainer` 处理 CloudKit 同步；但 SwiftData 的公开 `ModelContainer` API 未提供取得内部容器实例的接口。原始 `eventChangedNotification` 属于该 Core Data 容器的公开 API，不能仅凭底层实现关系就假设 SwiftData 应用可直接订阅内部容器事件。若需事件级监控，应通过 Spike 评估公开可用的 SwiftData 观察路径，或改用应用自行持有的 Core Data stack。CloudKit 关系限制、唯一性约束与模型迁移详见 [SwiftData 与 CloudKit 技术核查](../07-storage-sync/swiftdata-cloudkit-design.md)。
 
 ## 文件支撑库
 
