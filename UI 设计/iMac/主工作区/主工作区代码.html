@@ -158,6 +158,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       font-weight: 400;
       letter-spacing: 0;
     }
+    [data-focused-line="false"] .syntax-marker,
+    body.hide-syntax-markers .syntax-marker {
+      display: none;
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-surface">
@@ -417,7 +421,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </header>
 
         <!-- Document Body Container (centered reading column + unified 56px left gutter) -->
-        <article class="w-full max-w-[78ch] mx-auto px-gutter-xl pt-section pb-16">
+        <article class="w-full max-w-[78ch] mx-auto px-gutter-xl pt-section pb-20">
 
           <!-- Document Title Area & Quiet Metadata (Aligned with document column, leaving 56px left gutter empty) -->
           <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-baseline mb-section">
@@ -455,7 +459,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Focused Paragraph Line: Clean left gutter + muted syntax markers without measure shift -->
-            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]" data-focused-line>
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]" data-focused-line="true">
               <div></div>
               <p contenteditable="true" spellcheck="false" class="max-w-prose font-body text-body-lg text-light-on-surface text-pretty outline-none">当光标停留在某一行时，仅轻声浮现 <span class="syntax-marker text-light-on-surface-variant">**</span><strong class="font-semibold text-light-on-surface">行内强调</strong><span class="syntax-marker text-light-on-surface-variant">**</span>、<span class="syntax-marker text-light-on-surface-variant">*</span><em class="italic">斜体批注</em><span class="syntax-marker text-light-on-surface-variant">*</span> 与 <span class="syntax-marker text-light-on-surface-variant">`</span><code class="font-mono text-mono-md px-1.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">LivePreview</code><span class="syntax-marker text-light-on-surface-variant">`</span> 等语法标记，字号、行高与版心宽度纹丝不动。
               </p>
@@ -624,7 +628,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Floating Bottom Formatting Capsule (Hovers above lower canvas edge, refined spacing & grouping) -->
       <div class="sticky bottom-5 z-20 flex justify-center px-gutter-xl pb-5 pointer-events-none">
-        <div role="toolbar" aria-label="快捷格式工具栏" class="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-[0_8px_24px_rgba(17,17,17,0.08)]">
+        <div role="toolbar" aria-label="快捷格式工具栏" class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-[0_8px_24px_rgba(17,17,17,0.08)]">
           <!-- Group 1: Inline Formatting -->
           <div class="inline-flex items-center gap-0.5">
             <button type="button" title="加粗" aria-label="加粗" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
@@ -644,7 +648,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
 
-          <span class="w-px h-4 bg-light-outline-variant mx-1" aria-hidden="true"></span>
+          <span class="w-px h-4 bg-light-outline-variant mx-1.5" aria-hidden="true"></span>
 
           <!-- Group 2: Blocks & Structure -->
           <div class="inline-flex items-center gap-0.5">
@@ -668,7 +672,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
 
-          <span class="w-px h-4 bg-light-outline-variant mx-1" aria-hidden="true"></span>
+          <span class="w-px h-4 bg-light-outline-variant mx-1.5" aria-hidden="true"></span>
 
           <!-- Group 3: History -->
           <div class="inline-flex items-center gap-0.5">
@@ -878,12 +882,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           { label: '删除文稿', destructive: true }
         ],
         'table-menu': [
+          { section: '表头' },
           { label: '首行作为表头' },
-          { label: '添加行' },
-          { label: '添加列' },
           { divider: true },
-          { label: '删除行', destructive: true },
-          { label: '删除列', destructive: true }
+          { section: '行操作' },
+          { label: '在上方插入行' },
+          { label: '在下方插入行' },
+          { label: '删除当前行', destructive: true },
+          { divider: true },
+          { section: '列操作' },
+          { label: '在左侧插入列' },
+          { label: '在右侧插入列' },
+          { label: '删除当前列', destructive: true },
+          { divider: true },
+          { section: '整表' },
+          { label: '复制表格 (Markdown)' },
+          { label: '删除整张表格', destructive: true }
         ]
       };
 
@@ -904,10 +918,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
-      function closePopover() {
+      function closePopover(restoreFocus) {
+        if (popover.hasAttribute('hidden')) return;
+        const triggerToFocus = restoreFocus ? currentTrigger : null;
         popover.setAttribute('hidden', '');
         currentTrigger = null;
         setTableContextActive(false);
+        if (triggerToFocus && typeof triggerToFocus.focus === 'function') {
+          triggerToFocus.focus();
+        }
+      }
+
+      function positionPopover(trigger) {
+        const rect = trigger.getBoundingClientRect();
+        const popW = popover.offsetWidth || 192;
+        const popH = popover.offsetHeight || 220;
+        const spaceBelow = window.innerHeight - rect.bottom - 12;
+        const top = spaceBelow >= popH || rect.top < popH
+          ? Math.min(rect.bottom + 6, window.innerHeight - popH - 12)
+          : Math.max(12, rect.top - popH - 6);
+        const left = Math.min(Math.max(12, rect.left), window.innerWidth - popW - 12);
+        popover.style.top = top + 'px';
+        popover.style.left = left + 'px';
       }
 
       document.addEventListener('click', function (e) {
@@ -915,7 +947,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (trigger) {
           e.stopPropagation();
           if (currentTrigger === trigger && !popover.hasAttribute('hidden')) {
-            closePopover();
+            closePopover(false);
             return;
           }
           const type = trigger.getAttribute('data-popover-trigger');
@@ -925,23 +957,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (item.divider) {
               return '<div role="separator" class="my-gutter-xs border-t border-light-outline-variant/50"></div>';
             }
+            if (item.section) {
+              return '<div class="px-gutter-sm pt-1 pb-0.5 font-label text-label-sm text-light-on-surface-variant">' + item.section + '</div>';
+            }
             const colorCls = item.destructive
               ? 'text-light-error'
               : 'text-light-on-surface';
-            return '<button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-surface-container font-body text-body-md ' + colorCls + '">' + item.label + '</button>';
+            return '<button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none font-body text-body-md ' + colorCls + '">' + item.label + '</button>';
           }).join('');
 
-          const rect = trigger.getBoundingClientRect();
-          popover.style.top = Math.min(rect.bottom + 6, window.innerHeight - 220) + 'px';
-          popover.style.left = Math.min(rect.left, window.innerWidth - 208) + 'px';
           popover.removeAttribute('hidden');
+          positionPopover(trigger);
           currentTrigger = trigger;
           return;
         }
 
-        if (!popover.contains(e.target)) {
-          closePopover();
+        if (popover.contains(e.target) && e.target.closest('[role="menuitem"]')) {
+          closePopover(false);
+          return;
         }
+
+        if (!popover.contains(e.target)) {
+          closePopover(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (popover.hasAttribute('hidden')) return;
+        const menuItems = Array.from(popover.querySelectorAll('[role="menuitem"]'));
+        if (!menuItems.length) return;
+        const activeIdx = menuItems.indexOf(document.activeElement);
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePopover(true);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = activeIdx < menuItems.length - 1 ? activeIdx + 1 : 0;
+          menuItems[next].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = activeIdx > 0 ? activeIdx - 1 : menuItems.length - 1;
+          menuItems[prev].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          menuItems[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          menuItems[menuItems.length - 1].focus();
+        }
+      });
+
+      // Focus-only syntax markers on [data-focused-line]
+      document.querySelectorAll('[data-focused-line]').forEach(function (row) {
+        const editable = row.querySelector('[contenteditable]');
+        if (!editable) return;
+        editable.addEventListener('focus', function () {
+          row.setAttribute('data-focused-line', 'true');
+        });
+        editable.addEventListener('blur', function () {
+          row.setAttribute('data-focused-line', 'false');
+        });
       });
 
       // Right Inspector panel toggle

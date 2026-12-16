@@ -1,100 +1,62 @@
 # Markwise
 
-<<<<<<< HEAD
-Markwise is a Markdown-first writing and editing product designed for a focused, cross-device writing experience.
+Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown 写作产品，强调专注、克制与高可读的写作体验。
 
-> **Project status:** Product and technical design documentation is being reorganized. The repository inventory reviewed for this documentation pass contains design documents, but no application source tree or automated test suite was present. Do not interpret a design specification as proof that a feature has shipped.
+**唯一的编辑呈现方式是所见即所得（WYSIWYG / Live Preview）**：用户在一块排好版的画布上直接写作，Markdown 只是底层文档格式，不是另一个“源码工作区”。产品不提供源码/预览左右分屏、不提供纯源码视图切换，也不提供渲染/源码双 Tab。
 
-## Start here
+> **项目状态**：仓库当前只有产品与技术设计文档，没有应用源码树，也没有自动化测试。设计规范不等于功能已经实现，请勿把“已设计”读成“已上线”。
 
-- [Documentation hub](docs/README.md)
-- [Documentation structure and ownership](docs/DOCUMENTATION-STANDARDS.md)
-- [Product and architecture decision records](docs/adr/README.md)
-- [Terminology](docs/GLOSSARY.md)
-- [Change history](CHANGELOG.md)
-- [Historical design documents](archive/README.md)
+## 产品原则
 
-## Documentation status
+- 单一 WYSIWYG 编辑画布；不做源码/预览分屏、源码模式切换、源码/预览双 Tab。
+- 安静、极简、长文可读的写作体验。
+- 扎实的 Markdown 支持：标题、列表、任务列表、表格、引用、链接、代码块。
+- macOS、iPadOS、iOS 三端一致的编辑体验。
 
-The current design baseline is the **Markwise v1.1.2 development document**. It is the source material for the reorganized documentation, not an implementation-status report. Historical versions are retained for traceability and are not parallel sources of current requirements.
+## 从这里开始
 
-## Repository layout
+- [文档中心](docs/README.md)
+- [文档规范与归属](docs/DOCUMENTATION-STANDARDS.md)
+- [架构决策记录（ADR-001–013）](docs/adr/README.md)
+- [术语表](docs/GLOSSARY.md)
+- [变更记录](CHANGELOG.md)
+- [历史版本索引](archive/README.md)
+
+## 文档状态
+
+现行设计与研发基准是 **v1.1.2 开发文档**（[docs/product/Markwise-Development-Spec-v1.1.2.md](docs/product/Markwise-Development-Spec-v1.1.2.md)）。按主题拆分出的文档处于 Draft / Proposed 状态，只有在迁移并评审通过后才对相应主题生效；历史版本仅用于追溯，不是并行的需求来源。
+
+## 仓库结构
 
 ```text
 .
 ├── README.md
 ├── CHANGELOG.md
 ├── docs/
-│   ├── 00-overview/
-│   ├── 01-product/
-│   ├── 02-design/
-│   ├── 03-architecture/
-│   ├── 04-native/
-│   ├── 05-editor/
-│   ├── 06-bridge/
-│   ├── 07-storage-sync/
-│   ├── 08-quality/
-│   ├── 09-delivery/
-│   ├── 10-user-guide/
-│   ├── adr/
-│   └── reports/
-└── archive/
-    └── v1.1.2/
+│   ├── 00-overview/ … 10-user-guide/   # 按主题拆分（Draft）
+│   ├── adr/                            # ADR-001–013 + 模板
+│   ├── reports/                        # 审计与验证记录
+│   ├── product/                        # 现行基准 v1.1.2
+│   ├── design/                         # Stitch 设计输入简报
+│   ├── archive/                        # v1.0 / v1.1 / v1.1.1 原始快照
+│   ├── DOCUMENTATION-STANDARDS.md
+│   └── GLOSSARY.md
+├── archive/                            # 归档索引与迁移说明
+└── UI 设计/                            # iMac 主工作区设计稿
 ```
 
-## Working with this repository
+## 协作约定
 
-1. Use the documentation hub to find the authoritative document for a topic.
-2. Mark unverified design choices explicitly; do not describe planned behavior as implemented.
-3. Record material architecture decisions as ADRs.
-4. Add validation evidence and test reports under `docs/reports/`.
-5. Keep historical source documents unchanged in the archive.
+1. 先查文档中心，确认该主题的权威文档，再动手改。
+2. 未验证的设计要显式标注，不要把计划中的行为写成已实现。
+3. 影响系统边界、数据归属、持久化、同步、接口或安全的决定，落成 ADR。
+4. 验证证据与测试记录放在 `docs/reports/`。
+5. 历史快照保持字节级不变，修正写进现行文档，不回改归档。
 
-## Development and contribution
+## 开发与贡献
 
-Implementation instructions will be added when the application source and build workflow are available. For documentation changes, follow [the documentation standards](docs/DOCUMENTATION-STANDARDS.md).
-=======
-A clean, focused, cross-platform Markdown writing and editing app.
+应用源码与构建流程就位后，再补充实现说明。文档改动请遵循[文档规范](docs/DOCUMENTATION-STANDARDS.md)。
 
-Markwise is a Markdown-first writing environment for technical authors and long-form writers. Its only editing presentation is **WYSIWYG / Live Preview**: users edit directly on one typeset document canvas. Markdown syntax is the underlying document format, not a separate source-editor workspace.
+## 许可
 
-## Product principles
-
-- One WYSIWYG editing canvas; no source/preview split view, no source-mode switch, and no source/preview tabs.
-- A calm, minimal, highly readable writing experience.
-- Strong Markdown support for headings, lists, task lists, tables, quotes, links, and code blocks.
-- A consistent experience across macOS, iPadOS, and iOS.
-
-## Documentation
-
-The documentation has been organized under [docs/](docs/README.md).
-
-- **Current product and development baseline:** [v1.1.2 specification](docs/product/Markwise-Development-Spec-v1.1.2.md)
-- **For Gemini / Google Stitch UI generation:** [Stitch UI design brief](docs/design/Markwise-Stitch-Design-Brief.md)
-- **Historical specifications:** [docs/archive/](docs/README.md)
-
-The v1.1.2 specification is the current source of truth. Archived versions are retained for historical reference only.
->>>>>>> docs/organize-product-docs
-
-## Repository layout
-
-<<<<<<< HEAD
-No license file was present in the repository inventory at the time of this documentation review. All rights and licensing terms should be confirmed by the project owner before external reuse.
-=======
-    .
-    ├── README.md
-    └── docs
-        ├── README.md
-        ├── product
-        │   └── Markwise-Development-Spec-v1.1.2.md
-        ├── design
-        │   └── Markwise-Stitch-Design-Brief.md
-        └── archive
-            ├── Markwise-Development-Spec-v1.0.md
-            ├── Markwise-Development-Spec-v1.1.md
-            └── Markwise-Development-Spec-v1.1.1.md
-
-## Status
-
-Project under construction. See the current specification for product scope, architecture, milestones, and acceptance criteria.
->>>>>>> docs/organize-product-docs
+仓库中未发现 LICENSE 文件。对外复用前，授权与许可条款需由项目所有者确认。
