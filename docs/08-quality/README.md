@@ -1,14 +1,13 @@
 # Quality
 
-**Status:** Structure created · Content migration pending  
-**Scope:** Test strategy, acceptance criteria, accessibility, performance budgets, reliability, security, and privacy validation.
+**Status:** Draft migrated · Tests not executed  
+**Scope:** Test strategy, coverage matrix, performance, reliability, accessibility, security, and privacy.
 
 ## Documents
+- [Test strategy](test-strategy.md) — test layers, release gates, evidence requirements.
+- [Test matrix](test-matrix.md) — functional/platform coverage and data-loss fault injection.
+- [Performance and reliability](performance-and-reliability.md) — inherited budgets, measurement protocol, recovery requirements.
+- [Security and privacy](security-and-privacy.md) — proposed data inventory, controls, and release disclosures.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+## Notes
+All targets are proposed or inherited from v1.1.2. No tests have been run and no implementation has been verified. Privacy inventory and disclosures require product/legal review.
