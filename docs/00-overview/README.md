@@ -1,14 +1,10 @@
 # Project overview
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** Project purpose, repository map, terminology, scope boundaries, and onboarding context.
 
 ## Documents
+- [Product overview](product-overview.md) — positioning, target users, product model, MVP summary, platform baseline.
+- [Glossary](../GLOSSARY.md) — canonical product and engineering terminology.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+The extracted documents are provisional until reviewed. The v1.1.2 source remains the current design baseline during migration.
