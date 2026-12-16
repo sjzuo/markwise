@@ -1,14 +1,9 @@
 # Native platform layer
 
-**Status:** Structure created · Content migration pending  
+**Status:** Draft documents migrated · Review pending  
 **Scope:** SwiftUI application structure, SwiftData models, platform APIs, lifecycle, and native services.
 
 ## Documents
+- [Native application architecture](native-application-architecture.md) — service boundaries, model baseline, repository, session, file library and sync overview.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+The CloudKit event-monitoring path and SwiftData-specific constraints are explicitly unverified and scheduled for technical review.
