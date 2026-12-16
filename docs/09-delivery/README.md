@@ -1,14 +1,11 @@
 # Delivery
 
-**Status:** Structure created · Content migration pending  
-**Scope:** Build configuration, CI/CD, signing, release process, monitoring, rollout, and operational checklists.
+**Status:** Draft migrated · Pipeline not configured  
+**Scope:** Local build, CI/CD, signing, release, and operational checklists.
 
 ## Documents
+- [Build and release](build-and-release.md) — free-first local workflow, versioning, signing constraints, release checklist.
+- [CI/CD proposal](ci-cd-proposal.md) — local checks and optional GitHub Actions strategy.
 
-No topic documents have been migrated here yet. Until migration and review are complete, use the v1.1.2 source baseline linked from the [documentation hub](../README.md).
-
-## Migration notes
-
-- Preserve the source section reference for each migrated topic.
-- Separate normative requirements from implementation notes and verification evidence.
-- Link related ADRs and test reports.
+## Cost policy
+Required workflows must remain runnable locally with free tools. Hosted macOS CI, Apple distribution/signing capabilities, and other services may incur costs; verify terms and budget before enabling. No CI pipeline or release artifact has been verified.
