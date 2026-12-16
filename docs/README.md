@@ -4,7 +4,7 @@ This is the entry point for product, design, architecture, engineering, quality,
 
 ## Current source of truth
 
-During migration, **v1.1.2 is the current design baseline**. The original file remains source material. A topic becomes authoritative in its new location only after migration and review. Extracted Draft documents are provisional.
+During migration, **v1.1.2 is the current design baseline**. The original file remains source material. A topic becomes authoritative in its new location only after migration and review. Extracted Draft/Proposed documents are provisional.
 
 ## Documentation map
 
@@ -18,9 +18,9 @@ During migration, **v1.1.2 is the current design baseline**. The original file r
 | [05 · Editor](05-editor/README.md) | CodeMirror 6 and editor behavior | Draft migrated |
 | [06 · Bridge](06-bridge/README.md) | Native/web bridge contracts | Draft migrated |
 | [07 · Storage & Sync](07-storage-sync/README.md) | Persistence, files, CloudKit, conflict handling | Draft migrated |
-| [08 · Quality](08-quality/README.md) | Test strategy, performance, reliability, privacy | Pending migration |
-| [09 · Delivery](09-delivery/README.md) | Build, release, CI/CD and operations | Pending migration |
-| [10 · User Guide](10-user-guide/README.md) | End-user documentation and FAQ | Pending migration |
+| [08 · Quality](08-quality/README.md) | Testing, performance, reliability, privacy | Draft migrated · Not executed |
+| [09 · Delivery](09-delivery/README.md) | Build, release, free-first CI/CD | Draft migrated · Not configured |
+| [10 · User Guide](10-user-guide/README.md) | Onboarding, editor, library, troubleshooting | Draft migrated · Behavior unverified |
 | [ADR](adr/README.md) | Architecture decisions | Structure created |
 | [Reports](reports/README.md) | Audits and validation evidence | Structure created |
 
@@ -43,7 +43,8 @@ During migration, **v1.1.2 is the current design baseline**. The original file r
 3. Add source references to v1.1.2 sections during migration.
 4. Resolve contradictions explicitly; record consequential decisions as ADRs.
 5. Separate normative requirements, implementation notes, and validation evidence.
-6. Keep this index updated as each document is migrated and reviewed.
+6. Keep this index updated as each topic is migrated and reviewed.
+7. Prefer free tooling; disclose any optional cost or paid dependency before adoption.
 
 ## Historical source
 
