@@ -40,6 +40,7 @@ test("uses the protocol payload ceiling", () => {
 test("computes CRC-32/ISO-HDLC with the standard check vector", () => {
   assert.equal(crc32Hex("123456789"), "cbf43926");
   assert.equal(crc32Hex(""), "00000000");
+  assert.equal(crc32Hex("A😀中"), "2ee4da26");
 });
 
 test("uses UTF-16 code units for editor document length", () => {
