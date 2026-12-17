@@ -199,7 +199,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 Task { @MainActor [weak self] in
                     guard let self else { return }
                     do {
-                        let payload = try sessionCoordinator.documentLoadPayload()
+                        let payload = try await sessionCoordinator.documentLoadPayload()
                         _ = try await send("doc.load", payload: payload, expectsReply: true)
                     } catch {
                         // The Web side remains unbound; a reload can retry doc.load.
