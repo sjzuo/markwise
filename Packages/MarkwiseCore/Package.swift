@@ -11,6 +11,10 @@ let package = Package(
         .library(name: "MarkwiseCore", targets: ["MarkwiseCore"])
     ],
     targets: [
-        .target(name: "MarkwiseCore")
+        .target(name: "MarkwiseCore"),
+        .testTarget(
+            name: "MarkwiseCoreTests",
+            dependencies: ["MarkwiseCore"]
+        )
     ]
 )
