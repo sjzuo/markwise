@@ -16,6 +16,7 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 ## 从这里开始
 
 - [文档中心](docs/README.md)
+- [强制开发规则](AGENTS.md)：UI 设计优先、H5/原生边界、明确可行性结论、保护已验证功能。
 - [文档规范与归属](docs/DOCUMENTATION-STANDARDS.md)
 - [架构决策记录（ADR-001–013）](docs/adr/README.md)
 - [术语表](docs/GLOSSARY.md)
