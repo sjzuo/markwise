@@ -5,7 +5,7 @@ import {
   createRequestID,
   serializedPayloadSize,
   type BridgeEnvelope,
-} from "./protocol";
+} from "./protocol.ts";
 
 export type BridgeErrorCode =
   | "BAD_REQUEST"
