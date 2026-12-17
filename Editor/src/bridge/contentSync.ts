@@ -1,41 +1,50 @@
 import type { ChangeSet } from "@codemirror/state";
-import type { EditorView, ViewUpdate } from "@codemirror/view";
+import type { ViewUpdate } from "@codemirror/view";
 import { sendNativeEvent } from "./native";
 import { contentChangeIntegrity } from "./integrity";
 
 type ChangePatch = { from: number; to: number; insert: string };
 
-export function applyDocumentLoad(view: EditorView, payload: Record<string, unknown>): string {
+export function applyDocumentLoad(
+  dispatch: (text: string) => void,
+  payload: Record<string, unknown>,
+): { documentId: string; version: number; text: string } {
   const documentId = payload.documentId;
   const text = payload.text;
   const version = payload.version;
-  const readOnly = payload.readOnly;
   if (
     typeof documentId !== "string" || documentId.length === 0 ||
     typeof text !== "string" ||
     !Number.isSafeInteger(version) || (version as number) < 0 ||
-    typeof readOnly !== "boolean"
+    typeof payload.readOnly !== "boolean"
   ) throw new Error("BAD_REQUEST");
 
-  view.dispatch({
-    changes: { from: 0, to: view.state.doc.length, insert: text },
-  });
-  return documentId;
+  dispatch(text);
+  return { documentId, version: version as number, text };
 }
+
+export type ContentChangeSync = {
+  onUpdate: (update: ViewUpdate) => void;
+  commit: (text: string) => Promise<void>;
+  setBaseText: (text: string) => void;
+};
 
 /** Coalesces CodeMirror transactions without dropping intermediate edits. */
 export function createContentChangeHandler(
   getDocument: () => { documentId: string | null; baseVersion: number },
   setBaseVersion: (version: number) => void,
-) {
+): ContentChangeSync {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let accumulatedChanges: ChangeSet | undefined;
   let latestText = "";
+  let lastCommittedText: string | undefined;
   let pending = Promise.resolve();
 
   const sendCommit = async (documentId: string, baseVersion: number, text: string) => {
+    if (text === lastCommittedText) return;
     const reply = await sendNativeEvent("content.commit", { docId: documentId, baseVersion, text });
     if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
+    lastCommittedText = text;
   };
 
   const flush = () => {
@@ -50,7 +59,7 @@ export function createContentChangeHandler(
       patches.push({ from, to, insert: inserted.toString() });
     });
 
-    pending = pending.then(async () => {
+    pending = pending.catch(() => undefined).then(async () => {
       const { documentId, baseVersion } = getDocument();
       if (!documentId) return;
       try {
@@ -67,13 +76,28 @@ export function createContentChangeHandler(
     });
   };
 
-  return (update: ViewUpdate) => {
-    if (!update.docChanged) return;
-    accumulatedChanges = accumulatedChanges
-      ? accumulatedChanges.compose(update.changes)
-      : update.changes;
-    latestText = update.state.doc.toString();
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(flush, 300);
+  return {
+    onUpdate: update => {
+      if (!update.docChanged || !getDocument().documentId) return;
+      accumulatedChanges = accumulatedChanges
+        ? accumulatedChanges.compose(update.changes)
+        : update.changes;
+      latestText = update.state.doc.toString();
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(flush, 300);
+    },
+    commit: async text => {
+      if (timer) flush();
+      await pending.catch(() => undefined);
+      const { documentId, baseVersion } = getDocument();
+      if (documentId) await sendCommit(documentId, baseVersion, text);
+    },
+    setBaseText: text => {
+      if (timer) clearTimeout(timer);
+      timer = undefined;
+      accumulatedChanges = undefined;
+      latestText = text;
+      lastCommittedText = text;
+    },
   };
 }
