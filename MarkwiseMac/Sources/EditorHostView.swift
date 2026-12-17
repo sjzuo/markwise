@@ -23,6 +23,7 @@ private struct EditorWebView: NSViewRepresentable {
         context.coordinator.bridge = bridge
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        bridge.attach(webView)
         webView.allowsBackForwardNavigationGestures = false
 
         if let editorURL = Bundle.main.url(
@@ -56,6 +57,112 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     static let channelName = "bridge"
     private let maximumPayloadBytes = 2 * 1024 * 1024
     private let maximumClockSkewMilliseconds: Double = 5 * 60 * 1000
+
+    private weak var webView: WKWebView?
+    private var isReady = false
+    private var queuedMessages: [PendingNativeMessage] = []
+
+    private struct PendingNativeMessage {
+        let envelope: [String: Any]
+        let expectsReply: Bool
+        let continuation: CheckedContinuation<Any?, Error>?
+    }
+
+    private enum TransportError: Error {
+        case webViewUnavailable
+    }
+
+    func attach(_ webView: WKWebView) {
+        self.webView = webView
+        isReady = false
+    }
+
+    /// Native → Web. Requests wait for a handler result; events are one-way.
+    /// All non-theme messages queue until the validated editor.ready event.
+    func send(
+        _ channel: String,
+        payload: [String: Any],
+        expectsReply: Bool = false
+    ) async throws -> Any? {
+        guard channel.range(
+            of: #"^[a-z]+(?:\.[a-zA-Z]+)+$"#,
+            options: .regularExpression
+        ) != nil else {
+            throw NSError(domain: "MarkwiseBridge", code: 1)
+        }
+
+        let payloadData = try JSONSerialization.data(withJSONObject: payload)
+        guard payloadData.count <= maximumPayloadBytes else {
+            throw NSError(domain: "MarkwiseBridge", code: 2)
+        }
+
+        var envelope: [String: Any] = [
+            "v": 1,
+            "type": expectsReply ? "request" : "event",
+            "channel": channel,
+            "ts": Int(Date().timeIntervalSince1970 * 1000),
+            "payload": payload
+        ]
+        if expectsReply {
+            envelope["id"] = String(
+                UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(16)
+            ).lowercased()
+        }
+
+        guard webView != nil else { throw TransportError.webViewUnavailable }
+        if isReady || channel == "theme.apply" {
+            return try await invoke(envelope, expectsReply: expectsReply)
+        }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            queuedMessages.append(
+                PendingNativeMessage(
+                    envelope: envelope,
+                    expectsReply: expectsReply,
+                    continuation: continuation
+                )
+            )
+        }
+    }
+
+    private func invoke(
+        _ envelope: [String: Any],
+        expectsReply: Bool
+    ) async throws -> Any? {
+        guard let webView else { throw TransportError.webViewUnavailable }
+        let script = expectsReply
+            ? "return await window.__bridge.handle(env)"
+            : "await window.__bridge.handle(env); return null;"
+        return try await webView.callAsyncJavaScript(
+            script,
+            arguments: ["env": envelope],
+            in: nil,
+            contentWorld: .page
+        )
+    }
+
+    private func flushQueue() {
+        let pending = queuedMessages
+        queuedMessages.removeAll()
+
+        for message in pending {
+            Task { @MainActor [weak self] in
+                guard let self else {
+                    message.continuation?.resume(throwing: TransportError.webViewUnavailable)
+                    return
+                }
+                do {
+                    let result = try await invoke(
+                        message.envelope,
+                        expectsReply: message.expectsReply
+                    )
+                    message.continuation?.resume(returning: result)
+                } catch {
+                    message.continuation?.resume(throwing: error)
+                }
+            }
+        }
+    }
 
     func userContentController(
         _ userContentController: WKUserContentController,
@@ -117,8 +224,8 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(nil, "BAD_REQUEST")
                 return
             }
-            // The ready event is the first lifecycle signal. Other events are
-            // intentionally rejected until their EditorSession routes exist.
+            // Do not manufacture a document identity. The real EditorSession must
+            // provide docId before the editor can become ready.
             guard channel == "editor.ready",
                   let protocolVersion = payload["protocolVersion"] as? Int,
                   protocolVersion == 1,
@@ -131,6 +238,8 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(nil, "BAD_REQUEST")
                 return
             }
+            isReady = true
+            flushQueue()
             replyHandler(["ok": true], nil)
 
         default:
