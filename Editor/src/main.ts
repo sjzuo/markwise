@@ -8,6 +8,9 @@ import { livePreview } from "./livePreview";
 import { taskList } from "./taskList";
 import { codeBlocks } from "./codeBlocks";
 import { headingGutterExtension } from "./headingGutter";
+import { installNativeBridge } from "./bridge/router";
+
+installNativeBridge();
 
 const initialDocument = [
   "# 欢迎使用 Markwise",
