@@ -1,6 +1,6 @@
 import { syntaxTree } from "@codemirror/language";
 import { RangeSetBuilder, StateEffect, StateField } from "@codemirror/state";
-import { Decoration, EditorView, GutterMarker, gutter, type ViewUpdate } from "@codemirror/view";
+import { Decoration, EditorView, GutterMarker, WidgetType, gutter } from "@codemirror/view";
 
 type FoldRange = {
   headingFrom: number;
@@ -11,7 +11,23 @@ type FoldRange = {
 
 const toggleFoldEffect = StateEffect.define<FoldRange>();
 
-class FoldPlaceholder extends (class {}) {}
+class FoldPlaceholder extends WidgetType {
+  toDOM(): HTMLElement {
+    const placeholder = document.createElement("div");
+    placeholder.className = "cm-fold-placeholder";
+    placeholder.textContent = "…";
+    placeholder.setAttribute("aria-label", "已折叠章节");
+    return placeholder;
+  }
+
+  eq(other: WidgetType): boolean {
+    return other instanceof FoldPlaceholder;
+  }
+
+  ignoreEvent(): boolean {
+    return true;
+  }
+}
 
 class HeadingGutterMarker extends GutterMarker {
   constructor(
@@ -89,17 +105,7 @@ const foldedRanges = StateField.define<readonly FoldRange[]>({
     Decoration.set(ranges.map(range =>
       Decoration.replace({
         block: true,
-        widget: {
-          toDOM() {
-            const placeholder = document.createElement("div");
-            placeholder.className = "cm-fold-placeholder";
-            placeholder.textContent = "…";
-            placeholder.setAttribute("aria-label", "已折叠章节");
-            return placeholder;
-          },
-          eq() { return true; },
-          ignoreEvent() { return true; },
-        },
+        widget: new FoldPlaceholder(),
       }).range(range.from, range.to),
     ), true),
   ),
@@ -153,12 +159,5 @@ export const headingGutterExtension = [
     class: "cm-heading-gutter",
     markers: headingGutter,
     initialSpacer: () => new HeadingGutterMarker(1, 0, { headingFrom: 0, from: 0, to: 0, level: 1 }, false),
-  }),
-  EditorView.updateListener.of((update: ViewUpdate) => {
-    if (update.docChanged || update.transactions.some(transaction =>
-      transaction.effects.some(effect => effect.is(toggleFoldEffect)),
-    )) {
-      // Gutter markers are recomputed by CodeMirror after the state update.
-    }
   }),
 ];
