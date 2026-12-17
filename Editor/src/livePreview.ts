@@ -30,13 +30,6 @@ class HiddenMarkerWidget extends WidgetType {
 
 type MarkerRange = { from: number; to: number; text: string };
 
-function isActiveRange(view: EditorView, from: number, to: number): boolean {
-  return view.state.selection.ranges.some((range) => {
-    if (range.empty) return range.head >= from && range.head <= to;
-    return range.from <= to && range.to >= from;
-  });
-}
-
 function marker(
   view: EditorView,
   from: number,
@@ -118,13 +111,55 @@ export const livePreview = ViewPlugin.fromClass(
       const visibleRanges: Range<Decoration>[] = [];
       const lineDecorations: Range<Decoration>[] = [];
       const { from, to } = this.view.viewport;
+      const syntaxNodes: Array<{ from: number; to: number; name: string }> = [];
+      const activeNodeStarts = new Set<number>();
+      const activeLines = new Set<number>();
+
+      tree.iterate({
+        from,
+        to,
+        enter: (node) => {
+          if (
+            /^ATXHeading[1-6]$/.test(node.name) ||
+            node.name === "StrongEmphasis" ||
+            node.name === "Emphasis" ||
+            node.name === "InlineCode" ||
+            node.name === "Link" ||
+            node.name === "Strikethrough"
+          ) {
+            syntaxNodes.push({ from: node.from, to: node.to, name: node.name });
+          }
+        },
+      });
+
+      for (const selection of state.selection.ranges) {
+        if (selection.empty) {
+          const containing = syntaxNodes.filter(
+            (node) => selection.head >= node.from && selection.head <= node.to,
+          );
+          if (containing.length > 0) {
+            containing.forEach((node) => activeNodeStarts.add(node.from));
+          } else {
+            activeLines.add(state.doc.lineAt(selection.head).number);
+          }
+        } else {
+          const firstLine = state.doc.lineAt(selection.from).number;
+          const lastLine = state.doc.lineAt(selection.to).number;
+          for (let line = firstLine; line <= lastLine; line += 1) activeLines.add(line);
+        }
+      }
 
       tree.iterate({
         from,
         to,
         enter: (node) => {
           const nodeText = state.sliceDoc(node.from, node.to);
-          const active = isActiveRange(this.view, node.from, node.to);
+          const firstNodeLine = state.doc.lineAt(node.from).number;
+          const lastNodeLine = state.doc.lineAt(node.to).number;
+          let active = activeNodeStarts.has(node.from);
+          for (let line = firstNodeLine; !active && line <= lastNodeLine; line += 1) {
+            active = activeLines.has(line);
+          }
 
           if (/^ATXHeading[1-6]$/.test(node.name)) {
             const level = Number(node.name.slice(-1));
