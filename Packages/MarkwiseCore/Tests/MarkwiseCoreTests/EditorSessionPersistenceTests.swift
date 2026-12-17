@@ -20,7 +20,7 @@ final class EditorSessionPersistenceTests: XCTestCase {
                 text: "第一版"
             ))
         }
-        try await Task.sleep(for: .milliseconds(5))
+        await repository.waitUntilFirstSaveStarts()
         let second = Task {
             try await persistence.apply(EditorContentCommit(
                 docId: documentID,
@@ -28,6 +28,15 @@ final class EditorSessionPersistenceTests: XCTestCase {
                 text: "第二版"
             ))
         }
+
+        var queued = 0
+        for _ in 0..<10_000 {
+            queued = await persistence.queuedMutationCountForTesting()
+            if queued == 1 { break }
+            await Task.yield()
+        }
+        XCTAssertEqual(queued, 1, "The second mutation should wait behind the first save.")
+        await repository.releaseFirstSave()
 
         let firstResult = try await first.value
         let secondResult = try await second.value
@@ -129,10 +138,23 @@ final class EditorSessionPersistenceTests: XCTestCase {
 private actor InMemoryDocumentRepository: DocumentRepository {
     private var document: MarkwiseDocument
     private var shouldFailSave: Bool
+    private var firstSaveStarted = false
+    private var firstSaveStartWaiter: CheckedContinuation<Void, Never>?
+    private var firstSaveReleaseWaiter: CheckedContinuation<Void, Never>?
 
     init(document: MarkwiseDocument, shouldFailSave: Bool = false) {
         self.document = document
         self.shouldFailSave = shouldFailSave
+    }
+
+    func waitUntilFirstSaveStarts() async {
+        if firstSaveStarted { return }
+        await withCheckedContinuation { firstSaveStartWaiter = $0 }
+    }
+
+    func releaseFirstSave() {
+        firstSaveReleaseWaiter?.resume()
+        firstSaveReleaseWaiter = nil
     }
 
     func currentDocument() -> MarkwiseDocument { document }
@@ -151,7 +173,12 @@ private actor InMemoryDocumentRepository: DocumentRepository {
     }
 
     func saveDocument(_ candidate: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
-        try await Task.sleep(for: .milliseconds(30))
+        if !firstSaveStarted {
+            firstSaveStarted = true
+            firstSaveStartWaiter?.resume()
+            firstSaveStartWaiter = nil
+            await withCheckedContinuation { firstSaveReleaseWaiter = $0 }
+        }
         guard candidate.id == document.id, candidate.libraryID == document.libraryID else {
             throw DocumentRepositoryError.notFound
         }
