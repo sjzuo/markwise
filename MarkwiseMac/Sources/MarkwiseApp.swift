@@ -10,7 +10,7 @@ struct MarkwiseApp: App {
         do {
             modelContainer = try LibraryPersistenceController.makeContainer()
         } catch {
-            fatalError("Unable to initialize Markwise local storage: \\(error)")
+            fatalError("Unable to initialize Markwise local storage: \(error)")
         }
     }
 
