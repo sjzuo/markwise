@@ -1,3 +1,12 @@
+import {
+  BRIDGE_CHANNEL_PATTERN,
+  DEFAULT_BRIDGE_TIMEOUT_MS,
+  MAX_BRIDGE_PAYLOAD_BYTES,
+  createRequestID,
+  serializedPayloadSize,
+  type BridgeEnvelope,
+} from "./protocol";
+
 export type BridgeErrorCode =
   | "BAD_REQUEST"
   | "UNKNOWN_CHANNEL"
@@ -19,23 +28,10 @@ export class NativeBridgeError extends Error {
   }
 }
 
-type NativeReply = { ok?: boolean };
+type NativeReply = { ok: true };
 type WebKitBridgeHandler = {
-  postMessage(message: BridgeRequestEnvelope): Promise<NativeReply>;
+  postMessage(message: BridgeEnvelope): Promise<NativeReply>;
 };
-
-type BridgeRequestEnvelope = {
-  v: 1;
-  type: "request";
-  id: string;
-  channel: string;
-  ts: number;
-  payload: Record<string, unknown>;
-};
-
-const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
-const DEFAULT_TIMEOUT_MS = 3000;
-const CHANNEL_PATTERN = /^[a-z]+(?:\.[a-zA-Z]+)+$/;
 
 function getNativeHandler(): WebKitBridgeHandler | undefined {
   return (window as any).webkit?.messageHandlers?.bridge as
@@ -43,51 +39,40 @@ function getNativeHandler(): WebKitBridgeHandler | undefined {
     | undefined;
 }
 
-function makeRequestID(): string {
-  const bytes = new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
-}
-
-/**
- * Web -> Native request.
- *
- * WKScriptMessageHandlerWithReply maps the native reply handler to this
- * Promise. Native owns clipboard and other operating-system capabilities.
- */
-export async function requestNative<T = unknown>(
+/** Web -> Native request through WKScriptMessageHandlerWithReply. */
+export async function requestNative<T = NativeReply>(
   channel: string,
   payload: Record<string, unknown>,
-  timeout = DEFAULT_TIMEOUT_MS,
+  timeout = DEFAULT_BRIDGE_TIMEOUT_MS,
 ): Promise<T> {
-  if (!CHANNEL_PATTERN.test(channel)) {
+  if (!BRIDGE_CHANNEL_PATTERN.test(channel)) {
     throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge channel");
   }
   if (!Number.isFinite(timeout) || timeout <= 0) {
     throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge timeout");
   }
 
+  let payloadBytes: number;
+  try {
+    payloadBytes = serializedPayloadSize(payload);
+  } catch {
+    throw new NativeBridgeError("BAD_REQUEST", "Payload is not JSON serializable");
+  }
+  if (payloadBytes > MAX_BRIDGE_PAYLOAD_BYTES) {
+    throw new NativeBridgeError("PAYLOAD_TOO_LARGE");
+  }
+
   const handler = getNativeHandler();
   if (!handler) throw new NativeBridgeError("NATIVE_UNAVAILABLE");
 
-  const envelope: BridgeRequestEnvelope = {
+  const envelope: BridgeEnvelope = {
     v: 1,
     type: "request",
-    id: makeRequestID(),
+    id: createRequestID(),
     channel,
     ts: Date.now(),
     payload,
   };
-
-  let serialized: string;
-  try {
-    serialized = JSON.stringify(envelope);
-  } catch {
-    throw new NativeBridgeError("BAD_REQUEST", "Payload is not JSON serializable");
-  }
-  if (new TextEncoder().encode(serialized).byteLength > MAX_PAYLOAD_BYTES) {
-    throw new NativeBridgeError("PAYLOAD_TOO_LARGE");
-  }
 
   let timer = 0;
   try {
@@ -104,13 +89,46 @@ export async function requestNative<T = unknown>(
     if (!reply || reply.ok !== true) {
       throw new NativeBridgeError("INTERNAL", "Native request was not acknowledged");
     }
-    return reply as unknown as T;
+    return reply as T;
   } catch (error) {
     if (error instanceof NativeBridgeError) throw error;
-    // WebKit rejects the Promise when replyHandler returns a native error code.
     const message = error instanceof Error ? error.message : "Native bridge failed";
-    throw new NativeBridgeError(message || "INTERNAL", message);
+    const knownCode = [
+      "BAD_REQUEST", "UNKNOWN_CHANNEL", "NOT_READY", "TIMEOUT",
+      "CONFLICT", "IO_ERROR", "PAYLOAD_TOO_LARGE", "INTERNAL",
+    ].find(code => message.includes(code));
+    throw new NativeBridgeError(knownCode ?? "INTERNAL", message);
   } finally {
-    window.clearTimeout(timer);
+    if (timer) window.clearTimeout(timer);
   }
+}
+
+/** Web -> Native one-way event. The transport still acknowledges receipt. */
+export async function sendNativeEvent(
+  channel: string,
+  payload: Record<string, unknown> = {},
+): Promise<void> {
+  if (!BRIDGE_CHANNEL_PATTERN.test(channel)) {
+    throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge channel");
+  }
+  let payloadBytes: number;
+  try {
+    payloadBytes = serializedPayloadSize(payload);
+  } catch {
+    throw new NativeBridgeError("BAD_REQUEST", "Payload is not JSON serializable");
+  }
+  if (payloadBytes > MAX_BRIDGE_PAYLOAD_BYTES) {
+    throw new NativeBridgeError("PAYLOAD_TOO_LARGE");
+  }
+  const handler = getNativeHandler();
+  if (!handler) throw new NativeBridgeError("NATIVE_UNAVAILABLE");
+
+  const envelope: BridgeEnvelope = {
+    v: 1,
+    type: "event",
+    channel,
+    ts: Date.now(),
+    payload,
+  };
+  await handler.postMessage(envelope);
 }
