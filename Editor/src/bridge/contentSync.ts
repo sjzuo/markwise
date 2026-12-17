@@ -100,6 +100,9 @@ export function createContentChangeHandler(
           ? { docId: documentId, baseVersion, needsFullText: true }
           : changePayload;
         const reply = await sendNativeEvent("content.change", payload);
+        // A document switch may happen while the native acknowledgement is
+        // in flight. Never apply its revision to the newly active document.
+        if (getDocument().documentId !== documentId) return;
         if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
       } catch {
         await sendCommit(documentId, text);
