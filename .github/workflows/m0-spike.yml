@@ -41,7 +41,11 @@ jobs:
         run: xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseMac
 
       - name: Build Xcode macOS application
-        run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS,arch=arm64' ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 
-      - name: Verify bundled editor entry point
-        run: test -f MarkwiseMac/Resources/editor-dist/index.html
+      - name: Verify editor is packaged in the macOS app
+        run: |
+          APP_PATH=".build/DerivedData/Build/Products/Debug/MarkwiseMac.app"
+          test -d "$APP_PATH"
+          test -x "$APP_PATH/Contents/MacOS/MarkwiseMac"
+          test -f "$APP_PATH/Contents/Resources/editor-dist/index.html"
