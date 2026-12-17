@@ -20,7 +20,7 @@ final class EditorSessionPersistenceTests: XCTestCase {
                 text: "第一版"
             ))
         }
-        await Task.yield()
+        try await Task.sleep(for: .milliseconds(5))
         let second = Task {
             try await persistence.apply(EditorContentCommit(
                 docId: documentID,
