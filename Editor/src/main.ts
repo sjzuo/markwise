@@ -7,6 +7,7 @@ import "./style.css";
 import { livePreview } from "./livePreview";
 import { taskList } from "./taskList";
 import { codeBlocks } from "./codeBlocks";
+import { headingGutterExtension } from "./headingGutter";
 
 const initialDocument = [
   "# 欢迎使用 Markwise",
@@ -30,6 +31,7 @@ const state = EditorState.create({
     livePreview,
     taskList,
     codeBlocks,
+    headingGutterExtension,
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.theme({
@@ -45,7 +47,7 @@ const state = EditorState.create({
         margin: "0 auto",
         padding: "48px 28px 96px"
       },
-      ".cm-gutters": { display: "none" },
+      ".cm-gutters": { backgroundColor: "transparent", border: "none" },
       ".cm-focused": { outline: "none" }
     })
   ]
