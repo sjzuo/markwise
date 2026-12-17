@@ -1275,8 +1275,8 @@ final class Library {
 
     // MARK: 存储后端（见 2.7 / 3.8）
     var storageKindRaw: String = LibraryStorageKind.database.rawValue
-    var cloudSyncRaw: String = CloudSyncMode.cloudKit.rawValue   // 仅 database 生效，按库独立配置
-    /// 文件库根目录的安全书签；CloudKit/纯 SwiftData 库为 nil
+    var cloudSyncRaw: String = CloudSyncMode.none.rawValue       // 仅 database 生效；新建库弹窗显式选择后设置
+    /// 文件库根目录的安全书签；数据库存储库为 nil
     var rootBookmark: Data?
     var displayPath: String = ""              // 供 UI 显示，不参与解析
     var lastIndexedAt: Date?
@@ -1866,7 +1866,7 @@ func writeBack(_ doc: Document) throws {
 }
 ```
 
-> **与 3.8 的关系**：本节描述的是「单文件链接」语义，适用于把某一个 `.md` 单独挂进 SwiftData 库。若文稿属于**文件支撑库**（本地 / iCloud 文件夹），一律使用 `Library.rootBookmark + Document.relativePath`，`externalRef` 必须为 `nil`——两套机制同时存在会导致"改名后链接失效"和"同一文件被写两次"。创建库时选择的目录走 3.8，不逐文件建书签。
+> **与 3.8 的关系**：本节描述的是「单文件链接」语义，适用于把某一个 `.md` 单独挂进 SwiftData 库。若文稿属于**本地文件夹库**，一律使用 `Library.rootBookmark + Document.relativePath`，`externalRef` 必须为 `nil`——两套机制同时存在会导致"改名后链接失效"和"同一文件被写两次"。创建库时选择的目录走 3.8，不逐文件建书签。
 
 **跨设备注意**：`bookmark` 在另一台设备无意义。规则：读取到 `ExternalFileRef` 但 `lastWriterDevice != 本机` 时，**保留镜像内容、把 `externalRef.bookmark` 标记为不可用**，UI 显示「外部文件（本机未关联）」，提供「重新关联…」。禁止自动删除该文档。
 
@@ -2162,7 +2162,7 @@ final class RowActionService {
 
 ---
 
-### 3.8 文件支撑库（本地 / iCloud 文件夹）
+### 3.8 本地文件夹库
 
 #### 3.8.1 目录契约
 
@@ -2191,7 +2191,7 @@ final class RowActionService {
 | 后端 | 初始索引 | 增量 |
 |---|---|---|
 | 本地文件夹 | 后台 `DirectoryEnumerator`（`skipsHiddenFiles`），每 200 条一批 upsert | macOS `FSEvents`；iOS 无 FSEvents → `NSFilePresenter` + 前台每 10s 轻量扫描（只比 mtime/size） |
-| iCloud 文件夹 | `NSMetadataQuery`（`NSMetadataQueryUbiquitousDataScope`）首次 gather | `NSMetadataQueryDidUpdate` 通知，`isGathering` 结束后再消费 |
+| 外部同步盘（用户自行配置） | 由系统文件提供器与外部同步工具负责 | Markwise 不提供 iCloud Drive 文件夹库或对应同步状态；文件访问仍按普通外部目录协调处理 |
 
 ```swift
 actor FileIndexer {
@@ -2250,7 +2250,13 @@ func write(_ text: String, to relativePath: String, expectedHash: String?) throw
 
 ```swift
 enum LibraryStatus: Equatable {
-    case current, syncing, offline, authExpired, readOnly
+    case localOnly                 // 本地文件夹库，Markwise 不负责跨设备同步
+    case current                   // 该数据库库已同步且无待处理变更
+    case syncing                   // 该库正在同步
+    case pending                   // 该库存在待上传/下载变更
+    case offline                   // 该库暂时无法连接 iCloud
+    case needsAttention            // 该库同步失败或状态需检查
+    case authExpired, readOnly
     case indexing(done: Int, total: Int)
     case conflict(Int)
 }
@@ -2259,20 +2265,20 @@ enum LibraryStatus: Equatable {
 final class LibraryStatusCenter {
     private(set) var status: [UUID: LibraryStatus] = [:]   // libraryID → status
 
-    func refresh(_ library: Library, pendingUploads: Int, conflicts: Int) {
+    func refresh(_ library: Library, syncStatus: LibrarySyncStatus, conflicts: Int) {
         let auth = LibraryAuthState(rawValue: library.authStateRaw) ?? .valid
-        status[library.id] = switch (auth, library.storageKind) {
-        case (.stale, _), (.denied, _):        .authExpired
-        case (.readOnly, _):                   .readOnly
-        case (_, .database) where pendingUploads > 0: .syncing
-        case (_, .database):                   .current          // 实际状态须按该库的同步范围观测
-        case (_, .localFolder):                .current          // 本地库不由 Markwise 同步
+        status[library.id] = switch (auth, library.storageKind, library.cloudSync) {
+        case (.stale, _, _), (.denied, _, _): .authExpired
+        case (.readOnly, _, _):               .readOnly
+        case (_, .localFolder, _):             .localOnly
+        case (_, .database, .none):            .localOnly
+        case (_, .database, .cloudKit):        map(syncStatus, conflicts: conflicts)
         }
     }
 }
 ```
 
-`authState` 只在两种时机更新：解析书签失败（→ `stale`）、目录不可写（→ `readOnly`）。其余状态都是**每次刷新时算出来的**，不写库，避免多设备把"离线"这种瞬时状态同步过去。
+`LibrarySyncStatus` 必须由该 Library ID 对应的独立同步范围提供，不得使用全局汇总值。只有具备可靠完成证据时才能映射为 `current`；不可观测时映射为 `needsAttention` 或等待状态，不得默认 `current`。`authState` 只在目录书签失效或权限变化时更新。
 
 #### 3.8.5 类型转换：staging 后原子切换
 
