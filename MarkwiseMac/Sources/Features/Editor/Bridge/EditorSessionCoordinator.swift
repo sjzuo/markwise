@@ -1,42 +1,38 @@
 import Foundation
 import MarkwiseCore
 
-/// Owns one editor session and persists accepted content before acknowledging it.
+/// Adapts the platform-neutral editor session to the JavaScript bridge payloads.
 @MainActor
 final class EditorSessionCoordinator {
-    private var session: EditorSession
-    private let repository: (any DocumentRepository)?
-    private var document: MarkwiseDocument?
-
-    var documentID: String {
-        session.snapshot.id.rawValue.uuidString.lowercased()
-    }
+    private var inMemorySession: EditorSession?
+    private let persistence: EditorSessionPersistence?
+    let documentID: String
 
     /// In-memory initializer retained for the isolated M0 bridge fixture.
-    /// Production document sessions must use the repository-backed initializer.
     init(snapshot: EditorDocumentSnapshot) {
-        session = EditorSession(snapshot: snapshot)
-        repository = nil
-        document = nil
+        inMemorySession = EditorSession(snapshot: snapshot)
+        persistence = nil
+        documentID = snapshot.id.rawValue.uuidString.lowercased()
     }
 
+    /// Production sessions serialize and persist mutations in the Core actor.
     init(document: MarkwiseDocument, repository: any DocumentRepository) {
-        self.document = document
-        self.repository = repository
-        session = EditorSession(snapshot: EditorDocumentSnapshot(
-            id: EditorDocumentID(rawValue: document.id.rawValue),
-            title: document.title,
-            text: document.body,
-            contentRevision: document.contentRevision,
-            lastSyncedRevision: document.lastSyncedRevision,
-            folds: document.folds.map {
-                EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
-            }
-        ))
+        inMemorySession = nil
+        persistence = EditorSessionPersistence(document: document, repository: repository)
+        documentID = document.id.rawValue.uuidString.lowercased()
     }
 
-    func documentLoadPayload() throws -> [String: Any] {
-        let payload = EditorDocumentLoadPayload(snapshot: session.snapshot, encoding: "utf-8")
+    func documentLoadPayload() async throws -> [String: Any] {
+        let snapshot: EditorDocumentSnapshot
+        if let persistence {
+            snapshot = await persistence.snapshot()
+        } else if let inMemorySession {
+            snapshot = inMemorySession.snapshot
+        } else {
+            throw BridgePayloadError.persistence
+        }
+
+        let payload = EditorDocumentLoadPayload(snapshot: snapshot, encoding: "utf-8")
         let data = try JSONEncoder().encode(payload)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw BridgePayloadError.invalidPayload
@@ -46,46 +42,58 @@ final class EditorSessionCoordinator {
 
     func applyContentChange(_ payload: [String: Any]) async throws -> [String: Any] {
         let change = try decode(EditorContentChange.self, from: payload)
-        var candidate = session
-        try validate(candidate.apply(change))
-        try await persist(candidate)
-        return ["ok": true, "contentRevision": candidate.snapshot.contentRevision]
+        let update: EditorSessionUpdate
+        if let persistence {
+            do {
+                update = try await persistence.apply(change)
+            } catch {
+                throw mapPersistenceError(error)
+            }
+        } else if var session = inMemorySession {
+            update = session.apply(change)
+            try validate(update)
+            inMemorySession = session
+        } else {
+            throw BridgePayloadError.persistence
+        }
+        try validate(update)
+        return ["ok": true, "contentRevision": appliedRevision(update)]
     }
 
     func applyContentCommit(_ payload: [String: Any]) async throws -> [String: Any] {
         let commit = try decode(EditorContentCommit.self, from: payload)
-        var candidate = session
-        try validate(candidate.apply(commit))
-        try await persist(candidate)
-        return ["ok": true, "contentRevision": candidate.snapshot.contentRevision]
+        let update: EditorSessionUpdate
+        if let persistence {
+            do {
+                update = try await persistence.apply(commit)
+            } catch {
+                throw mapPersistenceError(error)
+            }
+        } else if var session = inMemorySession {
+            update = session.apply(commit)
+            try validate(update)
+            inMemorySession = session
+        } else {
+            throw BridgePayloadError.persistence
+        }
+        try validate(update)
+        return ["ok": true, "contentRevision": appliedRevision(update)]
     }
 
-    private func persist(_ candidate: EditorSession) async throws {
-        guard var current = document, let repository else {
-            session = candidate
-            return
-        }
+    private func appliedRevision(_ update: EditorSessionUpdate) -> Int {
+        guard case let .applied(contentRevision) = update else { return 0 }
+        return contentRevision
+    }
 
-        current.body = candidate.snapshot.text
-        current.folds = candidate.snapshot.folds.map {
-            DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
+    private func mapPersistenceError(_ error: Error) -> BridgePayloadError {
+        guard let error = error as? EditorSessionPersistenceError else {
+            return .persistence
         }
-
-        do {
-            let saved = try await repository.saveDocument(
-                current,
-                expectedRevision: document?.contentRevision ?? current.contentRevision
-            )
-            // Publish the candidate only after the repository confirms durable save.
-            document = saved
-            session = candidate
-        } catch let error as DocumentRepositoryError {
-            if case .revisionConflict = error {
-                throw BridgePayloadError.conflict
-            }
-            throw BridgePayloadError.persistence
-        } catch {
-            throw BridgePayloadError.persistence
+        switch error {
+        case .revisionConflict:
+            return .conflict
+        case .persistenceFailure:
+            return .persistence
         }
     }
 
