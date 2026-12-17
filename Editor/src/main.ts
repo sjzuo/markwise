@@ -10,6 +10,8 @@ import { codeBlocks } from "./codeBlocks";
 import { headingGutterExtension } from "./headingGutter";
 import { installNativeBridge } from "./bridge/router";
 import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
+import { applyDocumentLoad, createContentChangeHandler } from "./bridge/contentSync";
+import { sendNativeEvent } from "./bridge/native";
 
 installNativeBridge();
 
@@ -28,6 +30,12 @@ const initialDocument = [
 ].join("\n");
 
 const readOnlyCompartment = new Compartment();
+let activeDocumentId: string | null = null;
+let baseVersion = 0;
+const onContentUpdate = createContentChangeHandler(
+  () => ({ documentId: activeDocumentId, baseVersion }),
+  version => { baseVersion = version; },
+);
 
 const state = EditorState.create({
   doc: initialDocument,
@@ -39,6 +47,7 @@ const state = EditorState.create({
     taskList,
     codeBlocks,
     headingGutterExtension,
+    EditorView.updateListener.of(onContentUpdate),
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.theme({
@@ -72,7 +81,22 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
       effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(readOnly)),
     });
   },
+  loadDocument: payload => {
+    const documentId = applyDocumentLoad(view, payload);
+    activeDocumentId = documentId;
+    return documentId;
+  },
+  setDocumentVersion: (documentId, version) => {
+    if (activeDocumentId !== documentId) throw new Error("BAD_REQUEST");
+    baseVersion = version;
+  },
 });
+
+void sendNativeEvent("editor.ready", {
+  protocolVersion: 1,
+  engineVersion: "codemirror-6",
+  capabilities: ["doc.load", "content.change", "content.commit"],
+}).catch(() => undefined);
 
 window.addEventListener("beforeunload", () => {
   unregisterNativeHandlers();
