@@ -7,6 +7,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     private let maximumPayloadBytes = 2 * 1024 * 1024
     private let maximumClockSkewMilliseconds: Double = 5 * 60 * 1000
 
+    private let sessionCoordinator: EditorSessionCoordinator
     private weak var webView: WKWebView?
     private var isReady = false
     private var queuedMessages: [PendingNativeMessage] = []
@@ -19,6 +20,11 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     private enum TransportError: Error {
         case webViewUnavailable
+    }
+
+    init(sessionCoordinator: EditorSessionCoordinator) {
+        self.sessionCoordinator = sessionCoordinator
+        super.init()
     }
 
     func attach(_ webView: WKWebView) {
@@ -173,23 +179,47 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(nil, "BAD_REQUEST")
                 return
             }
-            // Do not manufacture a document identity. The real EditorSession must
-            // provide docId before the editor can become ready.
-            guard channel == "editor.ready",
+            guard isReady == false,
+                  channel == "editor.ready",
                   let protocolVersion = payload["protocolVersion"] as? Int,
                   protocolVersion == 1,
                   let engineVersion = payload["engineVersion"] as? String,
                   !engineVersion.isEmpty,
                   let capabilities = payload["capabilities"] as? [String],
-                  !capabilities.isEmpty,
-                  let docId = payload["docId"] as? String,
-                  !docId.isEmpty else {
-                replyHandler(nil, "BAD_REQUEST")
+                  !capabilities.isEmpty else {
+                guard isReady else {
+                    replyHandler(nil, "BAD_REQUEST")
+                    return
+                }
+                do {
+                    let result: [String: Any]
+                    switch channel {
+                    case "content.change":
+                        result = try sessionCoordinator.applyContentChange(payload)
+                    case "content.commit":
+                        result = try sessionCoordinator.applyContentCommit(payload)
+                    default:
+                        replyHandler(nil, "UNKNOWN_CHANNEL")
+                        return
+                    }
+                    replyHandler(result, nil)
+                } catch {
+                    replyHandler(nil, "CONFLICT")
+                }
                 return
             }
             isReady = true
-            flushQueue()
             replyHandler(["ok": true], nil)
+            flushQueue()
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                do {
+                    let payload = try sessionCoordinator.documentLoadPayload()
+                    _ = try await send("doc.load", payload: payload, expectsReply: true)
+                } catch {
+                    // The Web side will remain unbound; the next editor reload retries.
+                }
+            }
 
         default:
             replyHandler(nil, "BAD_REQUEST")
