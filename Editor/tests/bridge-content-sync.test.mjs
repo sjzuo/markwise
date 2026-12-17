@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createContentChangeHandler } from "../src/bridge/contentSync.ts";
+
+function installBridge(postMessage) {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: { webkit: { messageHandlers: { bridge: { postMessage } } } },
+  });
+  return () => {
+    if (previous) Object.defineProperty(globalThis, "window", previous);
+    else delete globalThis.window;
+  };
+}
+
+test("serializes concurrent commits using the latest acknowledged revision", async () => {
+  let baseVersion = 4;
+  const received = [];
+  const restore = installBridge(async envelope => {
+    received.push(envelope.payload);
+    await new Promise(resolve => setTimeout(resolve, 10));
+    return { ok: true, contentRevision: envelope.payload.baseVersion + 1 };
+  });
+
+  try {
+    const sync = createContentChangeHandler(
+      () => ({ documentId: "doc-1", baseVersion }),
+      revision => { baseVersion = revision; },
+    );
+    sync.setBaseText("initial");
+
+    await Promise.all([
+      sync.commit("first edit"),
+      sync.commit("second edit"),
+    ]);
+
+    assert.deepEqual(received.map(payload => payload.baseVersion), [4, 5]);
+    assert.deepEqual(received.map(payload => payload.text), ["first edit", "second edit"]);
+    assert.equal(baseVersion, 6);
+  } finally {
+    restore();
+  }
+});
+
+test("a failed commit is retryable and does not advance the base revision", async () => {
+  let baseVersion = 9;
+  let attempts = 0;
+  const received = [];
+  const restore = installBridge(async envelope => {
+    received.push(envelope.payload);
+    attempts += 1;
+    if (attempts === 1) throw new Error("CONFLICT");
+    return { ok: true, contentRevision: 10 };
+  });
+
+  try {
+    const sync = createContentChangeHandler(
+      () => ({ documentId: "doc-2", baseVersion }),
+      revision => { baseVersion = revision; },
+    );
+    sync.setBaseText("initial");
+
+    await assert.rejects(sync.commit("edited"), /CONFLICT/);
+    assert.equal(baseVersion, 9);
+
+    await sync.commit("edited");
+    assert.equal(received.length, 2);
+    assert.deepEqual(received.map(payload => payload.baseVersion), [9, 9]);
+    assert.equal(baseVersion, 10);
+  } finally {
+    restore();
+  }
+});
+
+test("does not apply an old document commit response to a newly active document", async () => {
+  let activeDocumentId = "doc-old";
+  let baseVersion = 2;
+  let release;
+  const restore = installBridge(envelope => new Promise(resolve => {
+    release = () => resolve({ ok: true, contentRevision: 3 });
+  }));
+
+  try {
+    const sync = createContentChangeHandler(
+      () => ({ documentId: activeDocumentId, baseVersion }),
+      revision => { baseVersion = revision; },
+    );
+    sync.setBaseText("old text");
+
+    const commit = sync.commit("old document edit");
+    await new Promise(resolve => setImmediate(resolve));
+    activeDocumentId = "doc-new";
+    baseVersion = 20;
+    release();
+    await commit;
+
+    assert.equal(baseVersion, 20);
+  } finally {
+    restore();
+  }
+});
