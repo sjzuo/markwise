@@ -73,7 +73,7 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
               let version = envelope["v"] as? Int, version == 1,
               let type = envelope["type"] as? String,
               let channel = envelope["channel"] as? String,
-              channel.range(of: #"^[a-z]+(?:\\.[a-zA-Z]+)+$"#, options: .regularExpression) != nil,
+              channel.range(of: #"^[a-z]+(?:\.[a-zA-Z]+)+$"#, options: .regularExpression) != nil,
               let timestamp = envelope["ts"] as? Double,
               timestamp.isFinite,
               abs(Date().timeIntervalSince1970 * 1000 - timestamp) <= maximumClockSkewMilliseconds,
@@ -125,6 +125,7 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                   let engineVersion = payload["engineVersion"] as? String,
                   !engineVersion.isEmpty,
                   let capabilities = payload["capabilities"] as? [String],
+                  !capabilities.isEmpty,
                   let docId = payload["docId"] as? String,
                   !docId.isEmpty else {
                 replyHandler(nil, "BAD_REQUEST")
