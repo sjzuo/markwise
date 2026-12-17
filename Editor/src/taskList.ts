@@ -63,7 +63,7 @@ function taskDecorations(state: EditorState) {
 
 export const taskList = ViewPlugin.fromClass(
   class {
-    decorations = taskDecorations(this.view);
+    decorations = Decoration.none;
 
     constructor(readonly view: EditorView) {
       this.decorations = taskDecorations(view.state);
