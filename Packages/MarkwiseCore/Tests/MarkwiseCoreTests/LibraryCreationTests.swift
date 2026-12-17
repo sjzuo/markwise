@@ -30,7 +30,7 @@ final class LibraryCreationTests: XCTestCase {
         XCTAssertFalse(CloudSyncSettings().isEnabled)
     }
 
-    func testCreatesLocalFolderLibraryWithBookmark() async throws {
+    func testCreatesLocalFolderLibraryWithBookmarkAndDisplayPath() async throws {
         let repository = InMemoryLibraryRepository()
         let create = CreateLibrary(repository: repository)
 
@@ -45,6 +45,7 @@ final class LibraryCreationTests: XCTestCase {
 
         XCTAssertEqual(library.storageKind, .localFolder)
         XCTAssertEqual(library.rootBookmark, Data([1, 2, 3]))
+        XCTAssertEqual(library.displayPath, "/Users/example/Archive")
     }
 
     func testRejectsEmptyName() async {
@@ -92,20 +93,6 @@ final class LibraryCreationTests: XCTestCase {
         }
     }
 
-    func testRejectsPathSeparatorsInLibraryName() async {
-        let create = CreateLibrary(repository: InMemoryLibraryRepository())
-        do {
-            _ = try await create.execute(
-                LibraryCreationRequest(name: "../Archive", storageKind: .database)
-            )
-            XCTFail("Expected invalidName")
-        } catch let error as LibraryCreationError {
-            XCTAssertEqual(error, .invalidName)
-        } catch {
-            XCTFail("Unexpected error: \(error)")
-        }
-    }
-
     func testLocalFolderRequiresDisplayPath() async {
         let create = CreateLibrary(repository: InMemoryLibraryRepository())
         do {
@@ -119,6 +106,39 @@ final class LibraryCreationTests: XCTestCase {
             XCTFail("Expected missingFolderPath")
         } catch let error as LibraryCreationError {
             XCTAssertEqual(error, .missingFolderPath)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+
+    func testDatabaseRejectsFolderAuthorization() async {
+        let create = CreateLibrary(repository: InMemoryLibraryRepository())
+        do {
+            _ = try await create.execute(
+                LibraryCreationRequest(
+                    name: "Database",
+                    storageKind: .database,
+                    rootBookmark: Data([1]),
+                    displayPath: "/tmp/Database"
+                )
+            )
+            XCTFail("Expected unexpectedFolderAuthorization")
+        } catch let error as LibraryCreationError {
+            XCTAssertEqual(error, .unexpectedFolderAuthorization)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+
+    func testRejectsPathSeparatorsInLibraryName() async {
+        let create = CreateLibrary(repository: InMemoryLibraryRepository())
+        do {
+            _ = try await create.execute(
+                LibraryCreationRequest(name: "../Archive", storageKind: .database)
+            )
+            XCTFail("Expected invalidName")
+        } catch let error as LibraryCreationError {
+            XCTAssertEqual(error, .invalidName)
         } catch {
             XCTFail("Unexpected error: \(error)")
         }
