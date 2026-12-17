@@ -1,4 +1,4 @@
-import { EditorState } from "@codemirror/state";
+import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown } from "@codemirror/lang-markdown";
@@ -9,6 +9,7 @@ import { taskList } from "./taskList";
 import { codeBlocks } from "./codeBlocks";
 import { headingGutterExtension } from "./headingGutter";
 import { installNativeBridge } from "./bridge/router";
+import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
 
 installNativeBridge();
 
@@ -26,10 +27,13 @@ const initialDocument = [
   "- 验证中文输入法与光标行为"
 ].join("\n");
 
+const readOnlyCompartment = new Compartment();
+
 const state = EditorState.create({
   doc: initialDocument,
   extensions: [
     history(),
+    readOnlyCompartment.of(EditorState.readOnly.of(false)),
     markdown({ extensions: GFM }),
     livePreview,
     taskList,
@@ -61,4 +65,16 @@ const view = new EditorView({
   parent: document.querySelector<HTMLElement>("#editor-root")!
 });
 
-window.addEventListener("beforeunload", () => view.destroy());
+const unregisterNativeHandlers = registerEditorBridgeHandlers({
+  focus: () => view.focus(),
+  setReadOnly: (readOnly) => {
+    view.dispatch({
+      effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(readOnly)),
+    });
+  },
+});
+
+window.addEventListener("beforeunload", () => {
+  unregisterNativeHandlers();
+  view.destroy();
+});
