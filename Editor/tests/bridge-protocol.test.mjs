@@ -7,6 +7,7 @@ import {
   createRequestID,
   serializedPayloadSize,
 } from "../src/bridge/protocol.ts";
+import { crc32Hex, fullTextLength } from "../src/bridge/integrity.ts";
 
 test("accepts protocol channel names and rejects malformed names", () => {
   for (const channel of ["codeblock.copy", "editor.ready", "selection.change", "theme.apply"]) {
@@ -33,4 +34,14 @@ test("uses the protocol payload ceiling", () => {
   const payload = { text: "x".repeat(MAX_BRIDGE_PAYLOAD_BYTES - 11) };
   assert.equal(serializedPayloadSize(payload), MAX_BRIDGE_PAYLOAD_BYTES);
   assert.ok(serializedPayloadSize({ text: "x".repeat(MAX_BRIDGE_PAYLOAD_BYTES - 10) }) > MAX_BRIDGE_PAYLOAD_BYTES);
+});
+
+
+test("computes CRC-32/ISO-HDLC with the standard check vector", () => {
+  assert.equal(crc32Hex("123456789"), "cbf43926");
+  assert.equal(crc32Hex(""), "00000000");
+});
+
+test("uses UTF-16 code units for editor document length", () => {
+  assert.equal(fullTextLength("A😀中"), 4);
 });
