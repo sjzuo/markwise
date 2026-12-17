@@ -74,7 +74,7 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
               let id = envelope["id"] as? String,
               id.range(of: #"^[0-9a-f]{16}$"#, options: .regularExpression) != nil,
               let channel = envelope["channel"] as? String,
-              channel.range(of: #"^[a-z]+(?:\.[a-z]+)*$"#, options: .regularExpression) != nil,
+              channel.range(of: #\"^[a-z]+(?:\.[a-zA-Z]+)+$\"#, options: .regularExpression) != nil,
               let timestamp = envelope["ts"] as? Double,
               timestamp.isFinite,
               abs(Date().timeIntervalSince1970 * 1000 - timestamp) <= maximumClockSkewMilliseconds,
