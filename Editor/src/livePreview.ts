@@ -1,5 +1,5 @@
 import { syntaxTree } from "@codemirror/language";
-import { RangeSetBuilder } from "@codemirror/state";
+import { RangeSetBuilder, type Range } from "@codemirror/state";
 import { Decoration, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from "@codemirror/view";
 
 /**
@@ -43,7 +43,7 @@ function marker(
   to: number,
   active: boolean,
   hidden: MarkerRange[],
-  visible: ReturnType<typeof Decoration.mark>[],
+  visible: Range<Decoration>[],
 ): void {
   if (from >= to) return;
   if (active) {
@@ -87,8 +87,8 @@ export const livePreview = ViewPlugin.fromClass(
       const state = this.view.state;
       const tree = syntaxTree(state);
       const hiddenRanges: MarkerRange[] = [];
-      const visibleRanges: ReturnType<typeof Decoration.mark>[] = [];
-      const lineDecorations: ReturnType<typeof Decoration.line>[] = [];
+      const visibleRanges: Range<Decoration>[] = [];
+      const lineDecorations: Range<Decoration>[] = [];
       const { from, to } = this.view.viewport;
 
       tree.iterate({
@@ -175,7 +175,7 @@ export const livePreview = ViewPlugin.fromClass(
         true,
       );
 
-      const atomic = new RangeSetBuilder<ReturnType<typeof Decoration.replace>>();
+      const atomic = new RangeSetBuilder<Decoration>();
       hiddenRanges
         .sort((a, b) => a.from - b.from || a.to - b.to)
         .forEach(({ from: start, to: end, text }) => {
