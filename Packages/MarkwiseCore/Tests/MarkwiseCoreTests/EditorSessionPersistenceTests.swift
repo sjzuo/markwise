@@ -29,11 +29,13 @@ final class EditorSessionPersistenceTests: XCTestCase {
             ))
         }
 
-        XCTAssertEqual(try await first.value, .applied(contentRevision: 5))
-        XCTAssertEqual(try await second.value, .applied(contentRevision: 6))
+        let firstResult = try await first.value
+        let secondResult = try await second.value
+        XCTAssertEqual(firstResult, .applied(contentRevision: 5))
+        XCTAssertEqual(secondResult, .applied(contentRevision: 6))
 
         let snapshot = await persistence.snapshot()
-        let saved = try XCTUnwrap(await repository.currentDocument())
+        let saved = await repository.currentDocument()
         XCTAssertEqual(snapshot.text, "第二版")
         XCTAssertEqual(snapshot.contentRevision, 6)
         XCTAssertEqual(saved.contentRevision, 6)
@@ -73,8 +75,10 @@ final class EditorSessionPersistenceTests: XCTestCase {
         ))
 
         XCTAssertEqual(result, .versionConflict(expected: 7, received: 6))
-        XCTAssertEqual(await persistence.snapshot().text, "原文")
-        XCTAssertEqual(try await repository.currentDocument()?.contentRevision, 7)
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(snapshot.text, "原文")
+        XCTAssertEqual(saved.contentRevision, 7)
     }
 }
 
