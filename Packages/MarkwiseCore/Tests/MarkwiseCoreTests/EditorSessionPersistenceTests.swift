@@ -1,0 +1,136 @@
+import XCTest
+@testable import MarkwiseCore
+
+final class EditorSessionPersistenceTests: XCTestCase {
+    func testConcurrentCommitsArePersistedInRevisionOrder() async throws {
+        let initial = MarkwiseDocument(
+            libraryID: UUID(),
+            body: "初始",
+            contentRevision: 4,
+            lastSyncedRevision: 3
+        )
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+        let documentID = initial.id.rawValue.uuidString
+
+        let first = Task {
+            try await persistence.apply(EditorContentCommit(
+                docId: documentID,
+                baseVersion: 4,
+                text: "第一版"
+            ))
+        }
+        await Task.yield()
+        let second = Task {
+            try await persistence.apply(EditorContentCommit(
+                docId: documentID,
+                baseVersion: 5,
+                text: "第二版"
+            ))
+        }
+
+        XCTAssertEqual(try await first.value, .applied(contentRevision: 5))
+        XCTAssertEqual(try await second.value, .applied(contentRevision: 6))
+
+        let snapshot = await persistence.snapshot()
+        let saved = try XCTUnwrap(await repository.currentDocument())
+        XCTAssertEqual(snapshot.text, "第二版")
+        XCTAssertEqual(snapshot.contentRevision, 6)
+        XCTAssertEqual(saved.contentRevision, 6)
+        XCTAssertEqual(saved.lastSyncedRevision, 3)
+    }
+
+    func testPersistenceFailureDoesNotPublishCandidateSession() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 2)
+        let repository = InMemoryDocumentRepository(document: initial, shouldFailSave: true)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        do {
+            _ = try await persistence.apply(EditorContentCommit(
+                docId: initial.id.rawValue.uuidString,
+                baseVersion: 2,
+                text: "未保存"
+            ))
+            XCTFail("Expected persistence failure")
+        } catch {
+            XCTAssertEqual(error as? EditorSessionPersistenceError, .persistenceFailure)
+        }
+
+        let snapshot = await persistence.snapshot()
+        XCTAssertEqual(snapshot.text, "原文")
+        XCTAssertEqual(snapshot.contentRevision, 2)
+    }
+
+    func testStaleRevisionIsRejectedWithoutPersistence() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 7)
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        let result = try await persistence.apply(EditorContentCommit(
+            docId: initial.id.rawValue.uuidString,
+            baseVersion: 6,
+            text: "过期内容"
+        ))
+
+        XCTAssertEqual(result, .versionConflict(expected: 7, received: 6))
+        XCTAssertEqual(await persistence.snapshot().text, "原文")
+        XCTAssertEqual(try await repository.currentDocument()?.contentRevision, 7)
+    }
+}
+
+private actor InMemoryDocumentRepository: DocumentRepository {
+    private var document: MarkwiseDocument
+    private var shouldFailSave: Bool
+
+    init(document: MarkwiseDocument, shouldFailSave: Bool = false) {
+        self.document = document
+        self.shouldFailSave = shouldFailSave
+    }
+
+    func currentDocument() -> MarkwiseDocument { document }
+
+    func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
+        id == document.id && libraryID == document.libraryID ? document : nil
+    }
+
+    func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
+        document.libraryID == libraryID ? [document] : []
+    }
+
+    func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument {
+        self.document = document
+        return document
+    }
+
+    func saveDocument(_ candidate: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
+        try await Task.sleep(for: .milliseconds(30))
+        guard candidate.id == document.id, candidate.libraryID == document.libraryID else {
+            throw DocumentRepositoryError.notFound
+        }
+        guard document.contentRevision == expectedRevision else {
+            throw DocumentRepositoryError.revisionConflict(
+                expected: expectedRevision,
+                actual: document.contentRevision
+            )
+        }
+        guard !shouldFailSave else {
+            throw DocumentRepositoryError.unsupportedOperation
+        }
+
+        var accepted = candidate
+        accepted.contentRevision = expectedRevision + 1
+        document = accepted
+        return accepted
+    }
+
+    func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {}
+    func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws {}
+    func fetchFolder(id: FolderID, libraryID: UUID) async throws -> DocumentFolder? { nil }
+    func fetchFolders(libraryID: UUID, includingTrashed: Bool) async throws -> [DocumentFolder] { [] }
+    func createFolder(_ folder: DocumentFolder) async throws -> DocumentFolder { folder }
+    func renameFolder(id: FolderID, libraryID: UUID, to name: String) async throws -> DocumentFolder {
+        throw DocumentRepositoryError.unsupportedOperation
+    }
+    func moveFolder(id: FolderID, libraryID: UUID, to parentID: FolderID?) async throws {}
+    func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {}
+}
