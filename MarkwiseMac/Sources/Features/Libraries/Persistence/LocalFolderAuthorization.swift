@@ -17,13 +17,14 @@ struct LocalFolderAuthorization {
         directoryURL: URL,
         existingLibraries: [Library]
     ) throws -> LocalFolderAuthorization {
-        let standardizedURL = directoryURL.standardizedFileURL.resolvingSymlinksInPath()
-        guard standardizedURL.isFileURL,
-              standardizedURL.startAccessingSecurityScopedResource() else {
+        let selectedURL = directoryURL.standardizedFileURL
+        guard selectedURL.isFileURL,
+              selectedURL.startAccessingSecurityScopedResource() else {
             throw LocalFolderAuthorizationError.accessDenied
         }
-        defer { standardizedURL.stopAccessingSecurityScopedResource() }
+        defer { selectedURL.stopAccessingSecurityScopedResource() }
 
+        let standardizedURL = selectedURL.resolvingSymlinksInPath()
         let values = try standardizedURL.resourceValues(forKeys: [.isDirectoryKey])
         guard values.isDirectory == true else {
             throw LocalFolderAuthorizationError.notDirectory
@@ -46,7 +47,7 @@ struct LocalFolderAuthorization {
         }
 
         do {
-            let bookmark = try standardizedURL.bookmarkData(
+            let bookmark = try selectedURL.bookmarkData(
                 options: [.withSecurityScope],
                 includingResourceValuesForKeys: nil,
                 relativeTo: nil
