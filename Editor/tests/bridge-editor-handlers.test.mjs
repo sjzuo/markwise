@@ -64,3 +64,35 @@ test("editor handlers reject payloads outside the v1 contract", async () => {
     unregister();
   }
 });
+
+
+test("doc.load installs the native document and its base revision", async () => {
+  let loaded;
+  let revision;
+  const unregister = registerEditorBridgeHandlers({
+    focus: () => {},
+    setReadOnly: () => {},
+    loadDocument: payload => {
+      loaded = payload;
+      return payload.documentId;
+    },
+    setDocumentVersion: (documentId, version) => {
+      revision = { documentId, version };
+    },
+  });
+  try {
+    const payload = {
+      documentId: "00000000-0000-0000-0000-000000000001",
+      text: "# Native document",
+      version: 12,
+      readOnly: false,
+      folds: [],
+    };
+    const result = await nativeBridgeRouter.handle(event("doc.load", payload));
+    assert.deepEqual(loaded, payload);
+    assert.deepEqual(revision, { documentId: payload.documentId, version: 12 });
+    assert.deepEqual(result, { ok: true });
+  } finally {
+    unregister();
+  }
+});
