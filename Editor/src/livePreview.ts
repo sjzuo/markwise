@@ -69,18 +69,46 @@ export const livePreview = ViewPlugin.fromClass(
     decorations = Decoration.none;
     hiddenMarkers = Decoration.none;
 
+    private isComposing = false;
+    private resumeTimer: number | undefined;
+
+    private readonly handleCompositionStart = (): void => {
+      this.isComposing = true;
+      if (this.resumeTimer !== undefined) window.clearTimeout(this.resumeTimer);
+    };
+
+    private readonly handleCompositionEnd = (): void => {
+      if (this.resumeTimer !== undefined) window.clearTimeout(this.resumeTimer);
+      this.resumeTimer = window.setTimeout(() => {
+        this.isComposing = false;
+        this.resumeTimer = undefined;
+        this.rebuild();
+      }, 300);
+    };
+
+    private readonly handleBeforeInput = (event: Event): void => {
+      const input = event as InputEvent;
+      if (input.inputType === "insertCompositionText") this.handleCompositionStart();
+    };
+
     constructor(readonly view: EditorView) {
+      view.dom.addEventListener("compositionstart", this.handleCompositionStart);
+      view.dom.addEventListener("compositionend", this.handleCompositionEnd);
+      view.dom.addEventListener("beforeinput", this.handleBeforeInput);
       this.rebuild();
     }
 
     update(update: ViewUpdate): void {
-      if (update.docChanged || update.viewportChanged || update.selectionSet) {
+      if (!this.isComposing && (update.docChanged || update.viewportChanged || update.selectionSet)) {
         this.rebuild();
       }
     }
 
     destroy(): void {
-      // No external listeners or timers are registered by this plugin.
+      this.view.dom.removeEventListener("compositionstart", this.handleCompositionStart);
+      this.view.dom.removeEventListener("compositionend", this.handleCompositionEnd);
+      this.view.dom.removeEventListener("beforeinput", this.handleBeforeInput);
+      if (this.resumeTimer !== undefined) window.clearTimeout(this.resumeTimer);
     }
 
     private rebuild(): void {
