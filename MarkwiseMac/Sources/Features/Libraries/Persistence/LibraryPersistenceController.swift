@@ -5,7 +5,9 @@ import SwiftData
 enum LibraryPersistenceController {
     static func makeContainer() throws -> ModelContainer {
         let schema = Schema([
-            LibraryRecord.self
+            LibraryRecord.self,
+            DocumentRecord.self,
+            FolderRecord.self
         ])
         let configuration = ModelConfiguration(
             "MarkwiseLocal",
