@@ -39,13 +39,25 @@ export function createContentChangeHandler(
   let accumulatedChanges: ChangeSet | undefined;
   let latestText = "";
   let lastCommittedText: string | undefined;
+  let commitInFlight: Promise<void> | undefined;
   let pending = Promise.resolve();
 
   const sendCommit = async (documentId: string, baseVersion: number, text: string) => {
     if (text === lastCommittedText) return;
-    const reply = await sendNativeEvent("content.commit", { docId: documentId, baseVersion, text });
-    if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
-    lastCommittedText = text;
+    if (commitInFlight) await commitInFlight;
+    if (text === lastCommittedText) return;
+
+    const operation = (async () => {
+      const reply = await sendNativeEvent("content.commit", { docId: documentId, baseVersion, text });
+      if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
+      lastCommittedText = text;
+    })();
+    commitInFlight = operation;
+    try {
+      await operation;
+    } finally {
+      if (commitInFlight === operation) commitInFlight = undefined;
+    }
   };
 
   const flush = () => {
