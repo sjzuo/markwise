@@ -103,6 +103,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
 const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()).catch(() => undefined);
 
 window.addEventListener("blur", commitCurrentDocument);
+view.dom.addEventListener("blur", commitCurrentDocument, true);
 window.addEventListener("pagehide", commitCurrentDocument);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") commitCurrentDocument();
@@ -122,5 +123,6 @@ void sendNativeEvent("editor.ready", {
 
 window.addEventListener("beforeunload", () => {
   unregisterNativeHandlers();
+  view.dom.removeEventListener("blur", commitCurrentDocument, true);
   view.destroy();
 });
