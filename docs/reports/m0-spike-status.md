@@ -24,3 +24,10 @@ npm install
 npm run build
 xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
 ```
+
+## 工程与 Package 的职责边界
+
+- `Markwise.xcodeproj` 是应用工程，负责 App Target、构建配置、资源和平台集成。
+- `Packages/MarkwiseCore/Package.swift` 是独立本地 Swift Package，由 Xcode 工程通过本地 Package 引用接入。
+- H5 编辑器保留独立的 `package.json`，与 Swift Package 无关。
+- 不再把 Swift Package 当成 Xcode App 工程的替代品。
