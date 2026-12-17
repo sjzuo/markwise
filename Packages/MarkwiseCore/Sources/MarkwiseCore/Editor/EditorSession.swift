@@ -19,11 +19,21 @@ public struct EditorContentChange: Codable, Hashable, Sendable {
     public let docId: String
     public let baseVersion: Int
     public let patches: [EditorTextPatch]
+    public let fullTextLength: Int
+    public let crc32: String
 
-    public init(docId: String, baseVersion: Int, patches: [EditorTextPatch]) {
+    public init(
+        docId: String,
+        baseVersion: Int,
+        patches: [EditorTextPatch],
+        fullTextLength: Int,
+        crc32: String
+    ) {
         self.docId = docId
         self.baseVersion = baseVersion
         self.patches = patches
+        self.fullTextLength = fullTextLength
+        self.crc32 = crc32
     }
 }
 
@@ -45,6 +55,7 @@ public enum EditorSessionUpdate: Equatable, Sendable {
     case documentMismatch
     case versionConflict(expected: Int, received: Int)
     case invalidPatch
+    case integrityMismatch
 }
 
 /// Platform-neutral, in-memory coordinator for one open editor document.
@@ -69,6 +80,12 @@ public struct EditorSession: Sendable {
         }
         guard let updatedText = applying(change.patches, to: snapshot.text) else {
             return .invalidPatch
+        }
+        guard change.fullTextLength >= 0,
+              EditorContentIntegrity.isValidCRC32(change.crc32),
+              EditorContentIntegrity.fullTextLength(updatedText) == change.fullTextLength,
+              EditorContentIntegrity.crc32Hex(updatedText) == change.crc32 else {
+            return .integrityMismatch
         }
 
         snapshot.text = updatedText
