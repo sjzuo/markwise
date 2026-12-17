@@ -10,9 +10,10 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "MarkwiseMac",
-            path: "Sources",
+            path: ".",
+            sources: ["Sources"],
             resources: [
-                .copy("../Resources/editor-dist")
+                .copy("Resources/editor-dist")
             ]
         )
     ]
