@@ -1,0 +1,123 @@
+import Foundation
+
+/// A UTF-16 range replacement emitted by CodeMirror's ChangeSet.
+public struct EditorTextPatch: Codable, Hashable, Sendable {
+    public let from: Int
+    public let to: Int
+    public let insert: String
+
+    public init(from: Int, to: Int, insert: String) {
+        self.from = from
+        self.to = to
+        self.insert = insert
+    }
+}
+
+/// A validated content.change payload, limited to the fields whose types are
+/// explicitly defined by the v1.1.2 bridge contract.
+public struct EditorContentChange: Codable, Hashable, Sendable {
+    public let docId: String
+    public let baseVersion: Int
+    public let patches: [EditorTextPatch]
+
+    public init(docId: String, baseVersion: Int, patches: [EditorTextPatch]) {
+        self.docId = docId
+        self.baseVersion = baseVersion
+        self.patches = patches
+    }
+}
+
+/// The full-text content.commit payload.
+public struct EditorContentCommit: Codable, Hashable, Sendable {
+    public let docId: String
+    public let baseVersion: Int
+    public let text: String
+
+    public init(docId: String, baseVersion: Int, text: String) {
+        self.docId = docId
+        self.baseVersion = baseVersion
+        self.text = text
+    }
+}
+
+public enum EditorSessionUpdate: Equatable, Sendable {
+    case applied(contentRevision: Int)
+    case documentMismatch
+    case versionConflict(expected: Int, received: Int)
+    case invalidPatch
+}
+
+/// Platform-neutral, in-memory coordinator for one open editor document.
+/// Persistence and UI state intentionally remain outside MarkwiseCore.
+public struct EditorSession: Sendable {
+    public private(set) var snapshot: EditorDocumentSnapshot
+
+    public init(snapshot: EditorDocumentSnapshot) {
+        self.snapshot = snapshot
+    }
+
+    /// Applies CodeMirror UTF-16 offsets against the exact document revision
+    /// from which the ChangeSet was produced.
+    @discardableResult
+    public mutating func apply(_ change: EditorContentChange) -> EditorSessionUpdate {
+        guard matchesDocument(change.docId) else { return .documentMismatch }
+        guard change.baseVersion == snapshot.contentRevision else {
+            return .versionConflict(
+                expected: snapshot.contentRevision,
+                received: change.baseVersion
+            )
+        }
+        guard let updatedText = applying(change.patches, to: snapshot.text) else {
+            return .invalidPatch
+        }
+
+        snapshot.text = updatedText
+        snapshot.contentRevision += 1
+        return .applied(contentRevision: snapshot.contentRevision)
+    }
+
+    /// A full commit is accepted only when it is based on the current native
+    /// revision. A stale commit is left untouched for the caller to merge.
+    @discardableResult
+    public mutating func apply(_ commit: EditorContentCommit) -> EditorSessionUpdate {
+        guard matchesDocument(commit.docId) else { return .documentMismatch }
+        guard commit.baseVersion == snapshot.contentRevision else {
+            return .versionConflict(
+                expected: snapshot.contentRevision,
+                received: commit.baseVersion
+            )
+        }
+
+        snapshot.text = commit.text
+        snapshot.contentRevision += 1
+        return .applied(contentRevision: snapshot.contentRevision)
+    }
+
+    private func matchesDocument(_ docId: String) -> Bool {
+        snapshot.id.rawValue.uuidString.caseInsensitiveCompare(docId) == .orderedSame
+    }
+
+    private func applying(_ patches: [EditorTextPatch], to text: String) -> String? {
+        let source = text as NSString
+        var previousEnd = 0
+
+        for patch in patches {
+            guard patch.from >= previousEnd,
+                  patch.from >= 0,
+                  patch.to >= patch.from,
+                  patch.to <= source.length else {
+                return nil
+            }
+            previousEnd = patch.to
+        }
+
+        let result = NSMutableString(string: text)
+        for patch in patches.reversed() {
+            result.replaceCharacters(
+                in: NSRange(location: patch.from, length: patch.to - patch.from),
+                with: patch.insert
+            )
+        }
+        return result as String
+    }
+}
