@@ -9,7 +9,7 @@ final class EditorSessionPersistenceTests: XCTestCase {
             contentRevision: 4,
             lastSyncedRevision: 3
         )
-        let repository = InMemoryDocumentRepository(document: initial)
+        let repository = InMemoryDocumentRepository(document: initial, blocksFirstSave: true)
         let persistence = EditorSessionPersistence(document: initial, repository: repository)
         let documentID = initial.id.rawValue.uuidString
 
@@ -138,13 +138,19 @@ final class EditorSessionPersistenceTests: XCTestCase {
 private actor InMemoryDocumentRepository: DocumentRepository {
     private var document: MarkwiseDocument
     private var shouldFailSave: Bool
+    private let blocksFirstSave: Bool
     private var firstSaveStarted = false
     private var firstSaveStartWaiter: CheckedContinuation<Void, Never>?
     private var firstSaveReleaseWaiter: CheckedContinuation<Void, Never>?
 
-    init(document: MarkwiseDocument, shouldFailSave: Bool = false) {
+    init(
+        document: MarkwiseDocument,
+        shouldFailSave: Bool = false,
+        blocksFirstSave: Bool = false
+    ) {
         self.document = document
         self.shouldFailSave = shouldFailSave
+        self.blocksFirstSave = blocksFirstSave
     }
 
     func waitUntilFirstSaveStarts() async {
@@ -173,7 +179,7 @@ private actor InMemoryDocumentRepository: DocumentRepository {
     }
 
     func saveDocument(_ candidate: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
-        if !firstSaveStarted {
+        if blocksFirstSave && !firstSaveStarted {
             firstSaveStarted = true
             firstSaveStartWaiter?.resume()
             firstSaveStartWaiter = nil
