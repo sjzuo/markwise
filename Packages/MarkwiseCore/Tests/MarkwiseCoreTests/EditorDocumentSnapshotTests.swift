@@ -117,6 +117,38 @@ final class EditorDocumentSnapshotTests: XCTestCase {
         XCTAssertEqual(session.snapshot, original)
     }
 
+
+    func testContentIntegrityMatchesStandardCRC32Vector() {
+        XCTAssertEqual(EditorContentIntegrity.crc32Hex("123456789"), "cbf43926")
+        XCTAssertEqual(EditorContentIntegrity.crc32Hex(""), "00000000")
+        XCTAssertTrue(EditorContentIntegrity.isValidCRC32("cbf43926"))
+        XCTAssertFalse(EditorContentIntegrity.isValidCRC32("CBF43926"))
+        XCTAssertFalse(EditorContentIntegrity.isValidCRC32("123"))
+    }
+
+    func testContentLengthUsesUTF16CodeUnits() {
+        XCTAssertEqual(EditorContentIntegrity.fullTextLength("A😀中"), 4)
+    }
+
+    func testSessionRejectsContentIntegrityMismatchWithoutMutation() {
+        let id = EditorDocumentID()
+        let original = EditorDocumentSnapshot(
+            id: id, title: "完整性", text: "旧文", contentRevision: 3
+        )
+        var session = EditorSession(snapshot: original)
+
+        let result = session.apply(EditorContentChange(
+            docId: id.rawValue.uuidString,
+            baseVersion: 3,
+            patches: [EditorTextPatch(from: 0, to: 2, insert: "新文")],
+            fullTextLength: 2,
+            crc32: "00000000"
+        ))
+
+        XCTAssertEqual(result, .integrityMismatch)
+        XCTAssertEqual(session.snapshot, original)
+    }
+
     func testSessionRejectsOtherDocumentAndAcceptsCurrentCommit() {
         let id = EditorDocumentID()
         var session = EditorSession(snapshot: EditorDocumentSnapshot(
