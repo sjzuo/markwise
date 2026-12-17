@@ -52,7 +52,13 @@ final class EditorSessionPersistenceTests: XCTestCase {
     }
 
     func testIncrementalChangePersistsValidatedUTF16Patch() async throws {
-        let initial = MarkwiseDocument(libraryID: UUID(), body: "A😀C", contentRevision: 9)
+        let fold = DocumentFoldState(stableID: "heading-1", headingLevel: 2, isFolded: true)
+        let initial = MarkwiseDocument(
+            libraryID: UUID(),
+            body: "A😀C",
+            contentRevision: 9,
+            folds: [fold]
+        )
         let repository = InMemoryDocumentRepository(document: initial)
         let persistence = EditorSessionPersistence(document: initial, repository: repository)
 
@@ -74,6 +80,7 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(snapshot.text, updatedText)
         XCTAssertEqual(saved.body, updatedText)
         XCTAssertEqual(saved.contentRevision, 10)
+        XCTAssertEqual(saved.folds, [fold])
     }
 
     func testDocumentMismatchDoesNotPersist() async throws {
