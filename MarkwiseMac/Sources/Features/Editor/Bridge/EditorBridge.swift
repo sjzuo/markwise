@@ -186,7 +186,9 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                   let engineVersion = payload["engineVersion"] as? String,
                   !engineVersion.isEmpty,
                   let capabilities = payload["capabilities"] as? [String],
-                  !capabilities.isEmpty else {
+                  !capabilities.isEmpty,
+                  let docId = payload["docId"] as? String,
+                  docId == sessionCoordinator.documentID else {
                 guard isReady else {
                     replyHandler(nil, "BAD_REQUEST")
                     return
