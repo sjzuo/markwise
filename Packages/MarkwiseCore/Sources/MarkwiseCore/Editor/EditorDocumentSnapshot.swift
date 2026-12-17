@@ -1,7 +1,7 @@
 import Foundation
 
 /// A platform-neutral snapshot passed between the native host and the editor bridge.
-/// It deliberately contains values only; persistence models stay outside the bridge.
+/// Persistence models stay outside the bridge.
 public struct EditorDocumentSnapshot: Codable, Hashable, Sendable {
     public let id: EditorDocumentID
     public var title: String
@@ -33,16 +33,16 @@ public struct EditorDocumentSnapshot: Codable, Hashable, Sendable {
     }
 }
 
-/// Fold state mirrors the v1.1.2 bridge payload without depending on UI types.
+/// Matches the v1.1.2 FoldRange intent persisted by the editor.
 public struct EditorFoldRange: Codable, Hashable, Sendable {
     public var stableID: String
-    public var headingLevel: Int
-    public var isFolded: Bool
+    public var level: Int
+    public var folded: Bool
 
-    public init(stableID: String, headingLevel: Int, isFolded: Bool) {
+    public init(stableID: String, level: Int, folded: Bool) {
         self.stableID = stableID
-        self.headingLevel = headingLevel
-        self.isFolded = isFolded
+        self.level = level
+        self.folded = folded
     }
 }
 
@@ -54,5 +54,27 @@ public struct EditorCursorPosition: Codable, Hashable, Sendable {
     public init(line: Int, ch: Int) {
         self.line = line
         self.ch = ch
+    }
+}
+
+/// Exact native-to-web doc.load payload. The document identifier is serialized
+/// as a UUID string rather than Swift's synthesized UUID object representation.
+public struct EditorDocumentLoadPayload: Codable, Hashable, Sendable {
+    public let documentId: String
+    public let text: String
+    public let encoding: String
+    public let version: Int
+    public let folds: [EditorFoldRange]
+    public let readOnly: Bool
+    public let restoreCursor: EditorCursorPosition?
+
+    public init(snapshot: EditorDocumentSnapshot, encoding: String) {
+        self.documentId = snapshot.id.rawValue.uuidString.lowercased()
+        self.text = snapshot.text
+        self.encoding = encoding
+        self.version = snapshot.contentRevision
+        self.folds = snapshot.folds
+        self.readOnly = snapshot.readOnly
+        self.restoreCursor = snapshot.restoreCursor
     }
 }
