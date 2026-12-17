@@ -15,3 +15,14 @@ export function crc32Hex(text: string): string {
 export function fullTextLength(text: string): number {
   return text.length;
 }
+
+/** Build the mandatory integrity fields for a content.change payload. */
+export function contentChangeIntegrity(text: string): {
+  fullTextLength: number;
+  crc32: string;
+} {
+  return {
+    fullTextLength: fullTextLength(text),
+    crc32: crc32Hex(text),
+  };
+}
