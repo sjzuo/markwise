@@ -1032,105 +1032,69 @@ WKWebView
 
 ### 2.7 库的存储后端与同步模式
 
-#### 2.7.1 四种可选形态（语义先分清）
+#### 2.7.1 两种存储模式（产品决策更新）
 
-| 形态 | 数据真相 | 同步方式 | 适合 | 硬限制 |
+每个库只允许选择以下两种模式之一：
+
+| 模式 | 数据真相 | 同步方式 | 外部可访问 | 卸载 App 的影响 |
 |---|---|---|---|---|
-| **SwiftData 库** | SwiftData 记录（正文 ≤256KB 内联，超出外置） | 本机 / CloudKit 私有库 | 纯 App 内写作、需要标签与全文检索、多窗口协作 | 外部工具看不见；单记录 1MB 上限（靠 ADR-02 规避） |
-| **本地库（Local Folder）** | 用户选定目录里的 `.md` + 子文件夹 | 无（由用户自建 Git / 同步盘） | 已有笔记目录、要用 VS Code / Obsidian / `grep`、要进 Git | 需安全书签授权；App 被移动/重装后可能失效；元数据只能放侧车 |
-| **iCloud 库 · 文件夹模式** | iCloud Drive 容器（或用户选定的 iCloud Drive 目录）内的 `.md` | 系统文件同步（`NSFileCoordinator` + `NSMetadataQuery`） | 要多端同步又要外部可读 | 冲突由系统产生「冲突副本」；协调器用错会损坏文件；同步延迟不可控 |
-| **iCloud 库 · CloudKit 模式** | 同 SwiftData 库 | CloudKit（`NSPersistentCloudKitContainer` 等价路径） | 纯 App 内、要求秒级多端一致 | 无磁盘文件；不能与文件夹模式混用 |
+| **本地存储（文件夹模式）** | 用户指定本地目录中的标准 `.md` 文件与子文件夹 | Markwise 默认不同步；跨设备同步/备份由用户自行配置外部工具 | 可由外部编辑器、Git、命令行直接读写 | 不删除用户目录及其中的文件 |
+| **数据库存储（应用统一管理）** | 应用管理的本地数据库记录、目录结构、索引与元数据 | 每库独立配置 iCloud 同步 OFF / ON | 仅 Markwise | OFF：卸载会清除本机沙盒数据；ON：单台设备卸载不删除云端数据 |
+
+**取消独立「iCloud Drive 文件夹」模式。** 不再将 iCloud Drive 文件夹作为第三种存储后端，也不再提供其独立向导选项。用户自行把本地文件夹放入 iCloud Drive 或其他同步盘，不属于 Markwise 保证的同步能力范围。
 
 两条不可协商的规则：
 
-1. **一个库只能选一种后端**，创建时定，之后只能转换（2.7.4），不能"部分文稿在文件夹、部分在 DB"。
-2. **文件支撑库里，磁盘是唯一真相**。SwiftData 中的 `Document.body` 只是缓存（用于列表预览与离线），写入必须先落盘成功再更新缓存；反过来会导致"App 里改好了，磁盘还是旧内容"。
+1. 一个库只能采用一种存储模式；创建时确定，后续转换必须经过显式迁移流程，不能混合存储真相。
+2. 本地文件夹库以磁盘 Markdown 文件为唯一内容真相；数据库库以应用数据库为内容真相。不得让两套存储同时成为同一文稿的权威副本。
 
-#### 2.7.2 新建库向导（3 + 1 步）
+#### 2.7.2 新建库弹窗与动态联动
 
-```
-① 基本信息        ② 存储方式            ③ 模式细节                 ④ 校验与索引
-名称 / 图标 / 颜色   ○ SwiftData          ├ SwiftData：CloudKit 开关  路径可写？库嵌套？
-                    ○ 本地文件夹          ├ 本地：选择目录 / 权限说明   同名库？循环引用？
-                    ○ iCloud             └ iCloud：文件夹 / CloudKit  建立索引（可取消）
-```
+基础字段：库名称、存储方式选择器（「本地存储」「数据库存储」）、取消与创建按钮。库名、目录授权或数据库初始化校验失败时不得提交。
 
-| 步骤 | 控件与文案要点 |
-|---|---|
-| ① | 名称 ≤30 字；图标 12 个 SF Symbol + 8 色板；「稍后可改」提示 |
-| ② | 三张等高卡片（图标 + 标题 + 一行说明 + 右上角「推荐」标签）。**SwiftData 为默认**，首次用户不选也能继续 |
-| ③ SwiftData | `Toggle「通过 iCloud 同步」`，默认开；未登录 iCloud 时置灰并给「去登录」。副文案：*仅本 App 可见，其他编辑器无法打开* |
-| ③ 本地 | 「选择文件夹…」`NSOpenPanel(canChooseDirectories)`；两项互斥选择：*使用空文件夹* / *导入现有 `.md` 文件*。副文案：*文件保留在原位置，App 只读取与写回；删除库不会删除磁盘文件* |
-| ③ iCloud | 分段控件：**iCloud Drive 文件夹**（可再选「App 容器」或「自选 iCloud Drive 目录」）/ **CloudKit 数据库**。下方一句话差异：*文件夹模式生成真实 `.md`，可被其他 App 打开；CloudKit 模式只在 App 内，同步更快但无文件* |
-| ④ | 校验：目录可写（试写 `.markwise/probe` 后删除）、不在其他库目录之内、不是用户主目录根、不与现有库同名；随后进入索引，显示「已索引 128 / 1,240 个文件」+ 取消 |
-
-**创建时的目录写入**：文件支撑库会在根目录写一个隐藏配置目录 `.markwise/`（`library.json` + `meta.json` + `folds/`）。若目录只读，**直接拒绝创建**并提示，不允许"以只读方式先建库"——后续所有写入都会失败，体验更差。
-
-#### 2.7.3 A 区角标、库详情与状态机
-
-**A 区条目**在图标右下角加 11pt 存储来源角标（白/深色描边 1pt 保证在任意底色上可辨）：
-
-| 后端 | 角标 | 颜色 |
-|---|---|---|
-| SwiftData | `cylinder` | `textSecondary` |
-| 本地文件夹 | `folder` | `textSecondary` |
-| iCloud 文件夹 | `icloud` | `accent` |
-| iCloud CloudKit | `cloud` | `accent` |
-
-**状态点**（条目右上角 6pt，或角标叠加数字）：
-
-| 状态 | 视觉 | 含义 | 允许操作 |
+| 选择 | 显示内容 | 隐藏内容 | 必须说明 |
 |---|---|---|---|
-| `current` | 无点 | 已同步 / 无需同步 | 全部 |
-| `indexing` | 蓝色环 + 旋转 | 首次索引或重建中 | 读；禁止跨库移动（避免索引半途） |
-| `syncing` | 蓝色实心 + 呼吸 | iCloud 正在上传/下载 | 全部（写入排队） |
-| `offline` | 灰色 | 无网络（仅 iCloud 模式） | 读缓存、写本地队列 |
-| `authExpired` | 橙色 `!` | 安全书签失效 / 目录被移动或删除 | **只读** + 「重新授权」 |
-| `conflict(n)` | 红色 + 数字 | 有 n 个冲突待处理 | 全部，但顶部常驻提示条 |
-| `readOnly` | 锁 | 目录权限只读（用户手动改成只读） | 只读 + 说明 |
+| 本地存储 | 「本地文件夹位置」路径行与「选择文件夹…」按钮 | iCloud 同步开关 | 标准 `.md` 文件保存在用户目录；Markwise 默认不跨设备同步；移除库或卸载 App 不删除文件 |
+| 数据库存储 | 「iCloud 同步」开关（OFF / ON）及随开关变化的说明 | 本地文件夹路径与选择按钮 | OFF：仅本机，卸载会清除本机沙盒数据，建议导出/备份；ON：通过 iCloud 跨设备同步，单台设备卸载不删除云端数据 |
 
-`authExpired` 的降级必须"可读不可写"：已缓存的正文仍可打开（从 SwiftData 缓存读），但保存按钮禁用、自动保存暂停，顶部细条常驻：*「本地库『工作笔记』的访问权限已失效」[重新授权] [在 Finder 中定位]*。
+本地存储创建时必须使用系统文件选择器取得目录授权并持久化 security-scoped bookmark；不得默认为应用沙盒目录。创建前校验路径可访问、可写，且不与其他库根目录重叠。
 
-**「目录与简介」的存储区**（B 区头部 `info.circle` / 库菜单「目录与简介」）内容如下：
+数据库存储无需用户选文件夹。若 iCloud 账户或 CloudKit 能力不可用，不得显示为已启用同步；应说明原因，并允许用户明确选择仅本机创建或前往系统账户设置。
+
+创建流程：校验库名 → 校验所选模式 → 初始化本地目录授权或数据库同步范围 → 分配稳定且唯一的 Library ID → 持久化该库配置 → 创建成功后切换到新库。失败不得留下可见的半创建库，也不得覆盖现有用户数据。
+
+#### 2.7.3 每库独立同步与库详情展示
+
+**库级配置与隔离**
+
+- 每个库拥有稳定唯一的 Library ID；名称不是身份标识。
+- 存储模式、iCloud 开关、同步状态、最近成功同步时间、待同步计数及错误状态均按库独立维护。
+- 多个「数据库存储 + iCloud ON」库必须拥有独立同步范围/分区；上传、下载、重试、冲突和状态变化不得跨库串扰或覆盖。
+- 不得仅通过在共享数据库中增加一个 UI 状态字段，就宣称 CloudKit 数据已实现分区隔离。需通过技术 Spike 验证独立持久化配置与同步范围；若 SwiftData + CloudKit 当前配置不能安全实现，先提交架构决策再开发。
+- 只有取得可靠同步完成证据时才能显示「已同步」。否则使用「等待同步」「同步状态未知」或「需检查」，不得伪造完成状态。
+
+同步状态至少区分：`localOnly`（仅本机）、`current`（已同步/无待同步）、`syncing`（同步中）、`pending`（待同步）、`offline`（离线/等待连接）、`needsAttention`（错误或需检查）。
+
+**侧边栏展示**
+
+侧边栏库列表保持清爽，仅使用轻量图标或角标区分「本地文件夹」与「数据库」归属；不堆叠路径、时间和长状态文案。每个状态标识必须绑定对应 Library ID。
+
+**「目录与简介」存储区**
 
 | 行 | 内容 | 操作 |
 |---|---|---|
-| 存储类型 | `SwiftData` / `本地文件夹` / `iCloud 文件夹` / `iCloud（CloudKit）` | 只读 |
-| 位置 | 文件库显示可复制的绝对路径（`~/Documents/Notes` 缩写显示）；SwiftData 显示「App 数据库」 | 「在 Finder 中显示」（macOS）/「复制路径」 |
-| 同步 | `仅本机` / `iCloud 已同步 · 2 分钟前` / `离线 · 3 项待上传` | 「立即同步」 |
-| 规模 | 文稿数 / 文件夹数 / 总字数 / 磁盘占用 | — |
-| 索引 | 上次索引时间、跳过文件数（忽略规则命中） | 「重建索引」 |
-| 冲突 | `0` 或 `3 个待处理` | 「查看冲突…」 |
-| 危险区 | 转换存储类型（V1.1）/ 移除库 | 见 2.7.4 |
+| 存储方式 | `本地存储（文件夹）` / `数据库存储` | 只读 |
+| 位置 | 本地存储显示授权目录路径；数据库显示「Markwise 应用数据库」 | 本地目录可复制路径/在 Finder 中显示 |
+| 同步 | 本地存储显示「仅本机」；数据库按库显示「iCloud 关闭」「已同步」「同步中」「待同步」「需检查」及最近同步信息 | 数据库库可提供重试/查看详情（能力允许时） |
+| 规模 | 文稿数 / 文件夹数 / 总字数 / 占用空间 | — |
+| 安全说明 | 数据库 OFF 卸载风险；数据库 ON 云端保留说明；本地文件不随 App 移除 | 导出/备份入口 |
 
-**「目录与简介」Popover 三段式结构（`LibraryInfoPopover`，v1.1 定稿）**
+#### 2.7.3.1 数据安全与生命周期
 
-为消除「目录」一词的歧义，Popover 固定分三段，自上而下：
-
-```
-┌──────────────────────────────────────┐
-│ 个人笔记                        [编辑] │
-│ 存放日常随笔、读书摘录与灵感草稿。      │  ← ① 简介区（纯文本 ≤200 字，点击可原位编辑）
-├──────────────────────────────────────┤
-│ 结构目录概览                          │  ← ② 目录区（当前库根级文件夹与计数）
-│  📁 随笔                     2 篇    │
-│  📁 技术笔记                 4 篇    │
-│  📄 未归类文稿               2 篇    │
-├──────────────────────────────────────┤
-│ 存储：iCloud 文件夹 · 已同步           │  ← ③ 存储与状态区（见 2.7.3 上表）
-│ 路径：~/Library/Mobile Documents/...  │
-│ 规模：8 篇文稿 · 14,320 字            │
-│ 创建：2026-10-01 · 更新：今天 14:32   │
-├──────────────────────────────────────┤
-│ [导出此库]               [库设置...]  │
-└──────────────────────────────────────┘
-```
-
-- **① 简介区**：绑定 `Library.summary`，纯文本 ≤ 200 字；点「编辑」或直接点文本进入原位编辑，失焦或 `⌘Return` 自动保存，`Esc` 取消并回退。
-- **② 目录区**：只列**根级**文件夹与「未归类文稿」的计数（不展开子树，不做全量统计）。点任一行 → 关闭 Popover，B 区树展开并滚动定位到该节点；点「未归类文稿」= 定位到库根下的未归类分组。
-- **③ 存储与状态区**：与上表「目录与简介 → 存储区」共用同一个 `LibraryStatusCenter` 数据源，不另建查询；`authExpired` 时首行变橙色并就地显示「重新授权」。
-- 底部操作：「导出此库」走 3.4.2（V1.1 起带格式子菜单）；「库设置…」进入设置中心的「库与同步」上下文（2.8）。
-- 尺寸与定位：320×360，锚定 B 区头部 `info.circle`；内容超出时纵向滚动，底部操作条常驻不滚。
+- 本地文件夹：移除库、清除缓存或卸载 App 均不得删除用户目录中的 Markdown 文件和子文件夹。
+- 数据库存储 + iCloud OFF：卸载 App 会清除本机沙盒数据；危险操作前必须明确提示并建议导出或备份。
+- 数据库存储 + iCloud ON：卸载单台设备不得删除云端数据；删除云端库必须是独立、明确且有确认的用户操作。
+- 任何同步关闭、账户不可用、卸载或移除库场景都不得静默丢弃尚未同步的数据。
 
 #### 2.7.4 跨库移动与存储类型转换
 
@@ -1174,8 +1138,8 @@ WKWebView
 | | 显示标题左侧 H1–H6 徽标 | 开 | 关闭后仅保留折叠箭头，Gutter 槽宽不变（`showBadges`） |
 | | 拼写检查与自动纠错 | 关 | 编程场景默认关；iOS 同时置 `autocorrectionType = .no`，避免代码与拼音被误纠 |
 | | 导出时将标题写入首行 H1 | 关 | 避免与正文已有 H1 重复（3.4.2） |
-| 库与同步 | 默认新建库存储方式 | SwiftData（iCloud） | 可选 SwiftData / 本地文件夹 / iCloud 文件夹；**只决定新建库向导 ② 的预选卡片**，不改已有库（2.7.2） |
-| | iCloud 同步状态与立即同步 | 开 | 显示 CloudKit 与 `NSUbiquitousKeyValueStore` 状态，复用 3.3.2 观测 |
+| 库与同步 | 默认新建库存储方式 | 数据库存储（iCloud ON） | 可选数据库存储 / 本地存储；**只决定新建库的预选项**，不改已有库（2.7.2） |
+| | iCloud 同步状态与立即同步 | 按库独立 | 每个数据库库独立显示与维护 CloudKit 同步状态；不得使用全局单一状态代表所有库 |
 | | 冲突处理偏好 | 保留双方并生成副本 | 可选「每次询问」（`AppSettings.conflictPolicy`，3.3.3） |
 | 存储与安全 | 最近删除保留时长 | 30 天 | 支持「立即清空回收站」与「清理本地缓存快照」；改动只对**此后**新删除的记录生效（2.10） |
 | | 清理本地缓存快照 | — | 清理 merge-base 快照与缩略图缓存，不动正文与 `externalBlob` |
@@ -1284,11 +1248,10 @@ enum DocumentStorage: String, Codable { case inline, external }
 
 /// 库的存储后端（创建时定，转换走 2.7.4）
 enum LibraryStorageKind: String, Codable {
-    case swiftData        // 库内数据库
-    case localFolder      // 本地文件夹（安全书签）
-    case ubiquityFolder   // iCloud Drive 文件夹
+    case localFolder      // 本地存储：用户指定文件夹，Markdown 文件为真相
+    case database         // 数据库存储：应用统一管理
 }
-/// 仅对 swiftData 有意义
+/// 仅对 database 库生效，配置按 Library 独立维护
 enum CloudSyncMode: String, Codable { case none, cloudKit }
 enum LibraryAuthState: String, Codable { case valid, stale, denied, readOnly }
 
@@ -1313,8 +1276,8 @@ final class Library {
     var isArchived: Bool = false
 
     // MARK: 存储后端（见 2.7 / 3.8）
-    var storageKindRaw: String = LibraryStorageKind.swiftData.rawValue
-    var cloudSyncRaw: String = CloudSyncMode.cloudKit.rawValue   // 仅 swiftData 生效
+    var storageKindRaw: String = LibraryStorageKind.database.rawValue
+    var cloudSyncRaw: String = CloudSyncMode.cloudKit.rawValue   // 仅 database 生效，按库独立配置
     /// 文件库根目录的安全书签；CloudKit/纯 SwiftData 库为 nil
     var rootBookmark: Data?
     var displayPath: String = ""              // 供 UI 显示，不参与解析
@@ -1334,11 +1297,11 @@ final class Library {
     #Index<Library>([\.sortIndex], [\.isArchived], [\.isTrashed, \.sortIndex], [\.trashedAt], [\.storageKindRaw])
 
     var storageKind: LibraryStorageKind {
-        get { LibraryStorageKind(rawValue: storageKindRaw) ?? .swiftData }
+        get { LibraryStorageKind(rawValue: storageKindRaw) ?? .database }
         set { storageKindRaw = newValue.rawValue }
     }
     var cloudSync: CloudSyncMode {
-        get { CloudSyncMode(rawValue: cloudSyncRaw) ?? .none }
+        get { storageKind == .database ? (CloudSyncMode(rawValue: cloudSyncRaw) ?? .none) : .none }
         set { cloudSyncRaw = newValue.rawValue }
     }
     var authState: LibraryAuthState {
@@ -1346,7 +1309,7 @@ final class Library {
         set { authStateRaw = newValue.rawValue }
     }
     /// 文件支撑库才需要索引
-    var needsIndexing: Bool { storageKind != .swiftData }
+    var needsIndexing: Bool { storageKind == .localFolder }
 
     init(name: String, iconSymbol: String = "books.vertical", sortIndex: Int = 0) {
         self.name = name
