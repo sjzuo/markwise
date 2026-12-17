@@ -47,7 +47,7 @@ class CodeBlockHeaderWidget extends WidgetType {
 function extractCode(fencedText: string): string {
   const lines = fencedText.split("\n");
   if (lines.length) lines.shift();
-  if (lines.length && /^ {0,3}(?:\\x60{3,}|~{3,})\\s*$/.test(lines[lines.length - 1])) lines.pop();
+  if (lines.length && /^ {0,3}(?:\x60{3,}|~{3,})\s*$/.test(lines[lines.length - 1])) lines.pop();
   return lines.join("\n");
 }
 
