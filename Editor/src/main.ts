@@ -13,6 +13,12 @@ import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
 import { applyDocumentLoad, createContentChangeHandler } from "./bridge/contentSync";
 import { sendNativeEvent } from "./bridge/native";
 
+declare global {
+  interface Window {
+    __MARKWISE_BOOT__?: { docId: string };
+  }
+}
+
 installNativeBridge();
 
 const initialDocument = [
@@ -115,11 +121,15 @@ window.addEventListener("keydown", event => {
   }
 });
 
-void sendNativeEvent("editor.ready", {
-  protocolVersion: 1,
-  engineVersion: "codemirror-6",
-  capabilities: ["doc.load", "content.change", "content.commit"],
-}).catch(() => undefined);
+const bootDocumentID = window.__MARKWISE_BOOT__?.docId;
+if (bootDocumentID) {
+  void sendNativeEvent("editor.ready", {
+    protocolVersion: 1,
+    engineVersion: "codemirror-6",
+    capabilities: ["doc.load", "content.change", "content.commit"],
+    docId: bootDocumentID,
+  }).catch(() => undefined);
+}
 
 window.addEventListener("beforeunload", () => {
   unregisterNativeHandlers();
