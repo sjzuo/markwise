@@ -104,7 +104,7 @@ export async function requestNative<T = unknown>(
     if (!reply || reply.ok !== true) {
       throw new NativeBridgeError("INTERNAL", "Native request was not acknowledged");
     }
-    return reply as T;
+    return reply as unknown as T;
   } catch (error) {
     if (error instanceof NativeBridgeError) throw error;
     // WebKit rejects the Promise when replyHandler returns a native error code.
