@@ -38,10 +38,26 @@ function buildCodeBlockDecorations(state: EditorState): Range<Decoration>[] {
       const opening = /^( {0,3})(`{3,}|~{3,})([^\n]*)/.exec(text);
       if (!opening) return;
 
-      const openingEnd = node.from + opening[0].length;
-      const info = opening[3].trim().split(/\s+/, 1)[0] ?? "";
       const firstLine = state.doc.lineAt(node.from);
       const lastLine = state.doc.lineAt(node.to);
+      const active = state.selection.ranges.some((range) =>
+        range.empty
+          ? range.head >= node.from && range.head <= node.to
+          : range.from <= node.to && range.to >= node.from,
+      );
+
+      if (active) {
+        for (let number = firstLine.number; number <= lastLine.number; number += 1) {
+          const line = state.doc.line(number);
+          decorations.push(
+            Decoration.line({ attributes: { class: "cm-code-block-editing" } }).range(line.from),
+          );
+        }
+        return;
+      }
+
+      const openingEnd = node.from + opening[0].length;
+      const info = opening[3].trim().split(/\s+/, 1)[0] ?? "";
 
       decorations.push(
         Decoration.widget({
