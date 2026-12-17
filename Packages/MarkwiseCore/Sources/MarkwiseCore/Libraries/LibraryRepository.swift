@@ -23,22 +23,29 @@ public struct CreateLibrary: Sendable {
             throw LibraryCreationError.duplicateName
         }
 
+        let displayPath: String?
         switch request.storageKind {
         case .localFolder:
             guard let bookmark = request.rootBookmark, !bookmark.isEmpty else {
                 throw LibraryCreationError.missingFolderAuthorization
             }
+            guard let path = request.displayPath, !path.isEmpty else {
+                throw LibraryCreationError.missingFolderPath
+            }
+            displayPath = path
+
         case .database:
             guard request.rootBookmark == nil, request.displayPath == nil else {
                 throw LibraryCreationError.unexpectedFolderAuthorization
             }
+            displayPath = nil
         }
 
         let library = Library(
             name: name,
             storageKind: request.storageKind,
             rootBookmark: request.rootBookmark,
-            displayPath: request.storageKind == .localFolder ? displayPath : nil
+            displayPath: displayPath
         )
         try await repository.insert(library)
         return library
