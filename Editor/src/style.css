@@ -38,3 +38,60 @@ body {
     background: #1d1d1b;
   }
 }
+
+
+/* Single-canvas Live Preview */
+.cm-syntax-marker-ghost {
+  visibility: hidden;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.cm-syntax-marker-revealed {
+  opacity: 0.4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cm-heading {
+  font-weight: 600;
+}
+
+.cm-h1 { font-size: 2em; line-height: 1.35; }
+.cm-h2 { font-size: 1.55em; line-height: 1.4; }
+.cm-h3 { font-size: 1.25em; line-height: 1.5; }
+.cm-h4 { font-size: 1.1em; line-height: 1.6; }
+.cm-h5 { font-size: 1em; line-height: 1.7; }
+.cm-h6 { font-size: 0.95em; line-height: 1.7; }
+
+.cm-strong { font-weight: 700; }
+.cm-emphasis { font-style: italic; }
+.cm-inline-code {
+  padding: 0 0.22em;
+  border-radius: 3px;
+  background: var(--md-color-code-bg, rgba(0, 0, 0, 0.06));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.cm-markdown-link {
+  color: var(--md-color-accent, var(--editor-accent, #6657a8));
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.cm-strikethrough { text-decoration: line-through; }
+
+/* Keep the insertion point quiet and legible; selection follows theme tokens. */
+.cm-content { caret-color: var(--md-color-accent, var(--editor-accent, #6657a8)); }
+.cm-cursor, .cm-dropCursor {
+  border-left-color: var(--md-color-accent, var(--editor-accent, #6657a8));
+}
+.cm-selectionBackground, .cm-content ::selection {
+  background: var(--md-color-selection, rgba(102, 87, 168, 0.22));
+}
+.cm-focused .cm-selectionBackground {
+  background: var(--md-color-selection, rgba(102, 87, 168, 0.28));
+}
