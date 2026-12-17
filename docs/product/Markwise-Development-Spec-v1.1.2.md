@@ -4145,7 +4145,7 @@ extension EditorHost: WKNavigationDelegate {
 | M2.4 外部文件 | 导入（拷贝/链接）、写回、冲突询问 | 与 Obsidian/VS Code 同时编辑不撕裂 |
 | M2.5 会话与广播 | `EditorSession`、`AppearanceCenter`、多窗口共享 | 3 窗口同时编辑，无互相覆盖 |
 | M2.6 导入导出 | 单/批量、编码处理、文件名清洗 | 100 个真实 .md 样本回环无损 |
-| M2.7 库存储后端 | `LibraryStorageKind` / 云同步模式、`LibraryEditorSheet` 三步向导、`FileIndexer`（本地 FSEvents + iCloud NSMetadataQuery）、`FileLibraryService` 协调读写、`LibraryStatusCenter`、跨类型 `ContentTransferService` | 10,000 文件首次索引 < 3s；外部改文件后 2s 内树与画布提示；书签失效降级为只读且可重新授权；跨类型移动 200 篇逐一校验 hash 无丢失 |
+| M2.7 库存储后端 | `LibraryStorageKind` / 每库独立云同步配置、`LibraryEditorSheet` 两种存储模式与动态联动、`FileIndexer`（本地 FSEvents / NSFilePresenter）、`FileLibraryService` 协调读写、按 Library ID 隔离的 `LibraryStatusCenter`、跨类型 `ContentTransferService` | 10,000 文件首次索引 < 3s；外部改文件后 2s 内树与画布提示；书签失效降级为只读且可重新授权；跨类型移动 200 篇逐一校验 hash 无丢失 |
 
 ### M3 · 三端 UI（第 6–11 周）
 
