@@ -12,7 +12,7 @@ test("accepts protocol channel names and rejects malformed names", () => {
   for (const channel of ["codeblock.copy", "editor.ready", "selection.change", "theme.apply"]) {
     assert.equal(BRIDGE_CHANNEL_PATTERN.test(channel), true, channel);
   }
-  for (const channel of ["", "editor", ".ready", "Editor.ready", "editor.ready.extra.dot"]) {
+  for (const channel of ["", "editor", ".ready", "Editor.ready", "editor.ready extra"]) {
     assert.equal(BRIDGE_CHANNEL_PATTERN.test(channel), false, channel);
   }
 });
