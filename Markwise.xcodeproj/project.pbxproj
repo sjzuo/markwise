@@ -6,6 +6,7 @@
   objects = {
 
 /* Begin PBXBuildFile section */
+    A10000000000000000000004 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000001 /* MarkwiseCore */; };
     A10000000000000000000001 /* MarkwiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* MarkwiseApp.swift */; };
     A10000000000000000000002 /* EditorHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* EditorHostView.swift */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
@@ -19,7 +20,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-    A40000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    A40000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000004 /* MarkwiseCore in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -81,7 +82,7 @@
       name = MarkwiseMac;
       productName = MarkwiseMac;
       productReference = A30000000000000000000001 /* MarkwiseMac.app */;
-      productType = "com.apple.product-type.application";
+      packageProductDependencies = (AC0000000000000000000001 /* MarkwiseCore */,);\n      productType = "com.apple.product-type.application";
     };
 /* End PBXNativeTarget section */
 
@@ -104,7 +105,7 @@
       productRefGroup = A50000000000000000000003 /* Products */;
       projectDirPath = "";
       projectRoot = "";
-      targets = (A60000000000000000000001 /* MarkwiseMac */,);
+      packageReferences = (AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,);\n      targets = (A60000000000000000000001 /* MarkwiseMac */,);
     };
 /* End PBXProject section */
 
@@ -130,6 +131,24 @@
       runOnlyForDeploymentPostprocessing = 0;
     };
 /* End PBXSourcesBuildPhase section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCLocalSwiftPackageReference section */
+    AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */ = {
+      isa = XCLocalSwiftPackageReference;
+      relativePath = Packages/MarkwiseCore;
+    };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+    AC0000000000000000000001 /* MarkwiseCore */ = {
+      isa = XCSwiftPackageProductDependency;
+      package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
+      productName = MarkwiseCore;
+    };
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
     AB0000000000000000000001 /* Debug project */ = {
