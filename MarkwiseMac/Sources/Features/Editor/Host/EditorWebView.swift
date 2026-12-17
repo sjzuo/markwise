@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import WebKit
 import MarkwiseCore
@@ -26,6 +27,15 @@ struct EditorWebView: NSViewRepresentable {
             text: initialText
         )
         let sessionCoordinator = EditorSessionCoordinator(snapshot: snapshot)
+        let bootstrapPayload = ["docId": sessionCoordinator.documentID]
+        let bootstrapData = try! JSONSerialization.data(withJSONObject: bootstrapPayload)
+        let bootstrapJSON = String(decoding: bootstrapData, as: UTF8.self)
+        let bootstrapScript = WKUserScript(
+            source: "window.__MARKWISE_BOOT__ = \\(bootstrapJSON);",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        )
+        configuration.userContentController.addUserScript(bootstrapScript)
         let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
         configuration.userContentController.addScriptMessageHandler(
             bridge,
