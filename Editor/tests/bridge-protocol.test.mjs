@@ -24,7 +24,7 @@ test("generates 16-character lowercase hexadecimal request IDs", () => {
 });
 
 test("measures payload size as UTF-8 bytes, not JavaScript characters", () => {
-  assert.equal(serializedPayloadSize({ text: "中" }), 12);
+  assert.equal(serializedPayloadSize({ text: "中" }), 14);
   assert.equal(serializedPayloadSize({ text: "abc" }), 14);
 });
 
