@@ -28,8 +28,8 @@ struct EditorWebView: NSViewRepresentable {
         )
         let sessionCoordinator = EditorSessionCoordinator(snapshot: snapshot)
         let bootstrapPayload = ["docId": sessionCoordinator.documentID]
-        let bootstrapData = try! JSONSerialization.data(withJSONObject: bootstrapPayload)
-        let bootstrapJSON = String(decoding: bootstrapData, as: UTF8.self)
+        let bootstrapJSON = (try? JSONSerialization.data(withJSONObject: bootstrapPayload))
+            .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         let bootstrapScript = WKUserScript(
             source: "window.__MARKWISE_BOOT__ = \\(bootstrapJSON);",
             injectionTime: .atDocumentStart,
