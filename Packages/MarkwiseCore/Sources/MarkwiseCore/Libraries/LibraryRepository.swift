@@ -38,7 +38,7 @@ public struct CreateLibrary: Sendable {
             name: name,
             storageKind: request.storageKind,
             rootBookmark: request.rootBookmark,
-            displayPath: request.storageKind == .localFolder ? request.displayPath : nil
+            displayPath: request.storageKind == .localFolder ? displayPath : nil
         )
         try await repository.insert(library)
         return library
