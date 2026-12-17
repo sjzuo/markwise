@@ -1,0 +1,52 @@
+import { EditorState } from "@codemirror/state";
+import { EditorView, keymap } from "@codemirror/view";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { markdown } from "@codemirror/lang-markdown";
+import "./style.css";
+
+const initialDocument = [
+  "# 欢迎使用 Markwise",
+  "",
+  "这是一个单画布 Markdown 编辑器技术验证版本。",
+  "",
+  "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
+  "",
+  "## 开始写作",
+  "",
+  "- 输入 Markdown 内容",
+  "- 使用标准编辑快捷键",
+  "- 验证中文输入法与光标行为"
+].join("\n");
+
+const state = EditorState.create({
+  doc: initialDocument,
+  extensions: [
+    history(),
+    markdown(),
+    keymap.of([...defaultKeymap, ...historyKeymap]),
+    EditorView.lineWrapping,
+    EditorView.theme({
+      "&": { height: "100%", backgroundColor: "transparent" },
+      ".cm-scroller": {
+        overflow: "auto",
+        fontFamily: "ui-serif, Georgia, serif",
+        fontSize: "16px",
+        lineHeight: "1.8"
+      },
+      ".cm-content": {
+        maxWidth: "760px",
+        margin: "0 auto",
+        padding: "48px 28px 96px"
+      },
+      ".cm-gutters": { display: "none" },
+      ".cm-focused": { outline: "none" }
+    })
+  ]
+});
+
+const view = new EditorView({
+  state,
+  parent: document.querySelector<HTMLElement>("#editor-root")!
+});
+
+window.addEventListener("beforeunload", () => view.destroy());
