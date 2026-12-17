@@ -116,7 +116,7 @@ export const livePreview = ViewPlugin.fromClass(
               marker(this.view, node.to - 2, node.to, active, hiddenRanges, visibleRanges);
             }
             visibleRanges.push(
-              Decoration.mark({ class: "cm-strong" }).range(node.from, node.to),
+              Decoration.mark({ class: "cm-strong" }).range(node.from + 2, node.to - 2),
             );
             return;
           }
@@ -127,7 +127,7 @@ export const livePreview = ViewPlugin.fromClass(
               marker(this.view, node.to - 1, node.to, active, hiddenRanges, visibleRanges);
             }
             visibleRanges.push(
-              Decoration.mark({ class: "cm-emphasis" }).range(node.from, node.to),
+              Decoration.mark({ class: "cm-emphasis" }).range(node.from + 1, node.to - 1),
             );
             return;
           }
@@ -139,7 +139,7 @@ export const livePreview = ViewPlugin.fromClass(
               marker(this.view, node.to - ticks.length, node.to, active, hiddenRanges, visibleRanges);
             }
             visibleRanges.push(
-              Decoration.mark({ class: "cm-inline-code" }).range(node.from, node.to),
+              Decoration.mark({ class: "cm-inline-code" }).range(node.from + ticks.length, node.to - ticks.length),
             );
             return;
           }
@@ -160,7 +160,7 @@ export const livePreview = ViewPlugin.fromClass(
             marker(this.view, node.from, node.from + 2, active, hiddenRanges, visibleRanges);
             marker(this.view, node.to - 2, node.to, active, hiddenRanges, visibleRanges);
             visibleRanges.push(
-              Decoration.mark({ class: "cm-strikethrough" }).range(node.from, node.to),
+              Decoration.mark({ class: "cm-strikethrough" }).range(node.from + 2, node.to - 2),
             );
           }
         },
