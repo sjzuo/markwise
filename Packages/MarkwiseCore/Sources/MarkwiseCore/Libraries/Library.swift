@@ -40,12 +40,3 @@ public struct Library: Codable, Hashable, Sendable, Identifiable {
         self.displayPath = displayPath
     }
 }
-
-/// A single app-wide preference. It is deliberately not stored on Library.
-public struct CloudSyncSettings: Codable, Hashable, Sendable {
-    public var isEnabled: Bool
-
-    public init(isEnabled: Bool = false) {
-        self.isEnabled = isEnabled
-    }
-}
