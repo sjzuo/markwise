@@ -32,7 +32,7 @@ public enum LibraryNameValidator {
         let value = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { throw LibraryCreationError.emptyName }
         guard !value.contains("/"), !value.contains("\\"),
-              !value.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) else {
+              !value.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else {
             throw LibraryCreationError.invalidName
         }
         return value
