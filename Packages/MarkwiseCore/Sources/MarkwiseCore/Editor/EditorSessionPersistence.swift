@@ -1,0 +1,102 @@
+import Foundation
+
+public enum EditorSessionPersistenceError: Error, Equatable, Sendable {
+    case revisionConflict
+    case persistenceFailure
+}
+
+/// Serializes editor mutations around the asynchronous repository boundary.
+/// Actor isolation alone is insufficient here: actors are reentrant while an
+/// awaited repository operation is suspended.
+public actor EditorSessionPersistence {
+    private var document: MarkwiseDocument
+    private let repository: any DocumentRepository
+    private var session: EditorSession
+    private var isProcessing = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    public init(document: MarkwiseDocument, repository: any DocumentRepository) {
+        self.document = document
+        self.repository = repository
+        session = EditorSession(snapshot: EditorDocumentSnapshot(
+            id: EditorDocumentID(rawValue: document.id.rawValue),
+            title: document.title,
+            text: document.body,
+            contentRevision: document.contentRevision,
+            lastSyncedRevision: document.lastSyncedRevision,
+            folds: document.folds.map {
+                EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
+            }
+        ))
+    }
+
+    public func snapshot() -> EditorDocumentSnapshot {
+        session.snapshot
+    }
+
+    @discardableResult
+    public func apply(_ change: EditorContentChange) async throws -> EditorSessionUpdate {
+        await acquire()
+        defer { release() }
+
+        var candidate = session
+        let update = candidate.apply(change)
+        guard case .applied = update else { return update }
+        try await persist(candidate)
+        return update
+    }
+
+    @discardableResult
+    public func apply(_ commit: EditorContentCommit) async throws -> EditorSessionUpdate {
+        await acquire()
+        defer { release() }
+
+        var candidate = session
+        let update = candidate.apply(commit)
+        guard case .applied = update else { return update }
+        try await persist(candidate)
+        return update
+    }
+
+    private func persist(_ candidate: EditorSession) async throws {
+        var updated = document
+        updated.body = candidate.snapshot.text
+        updated.folds = candidate.snapshot.folds.map {
+            DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
+        }
+
+        do {
+            let saved = try await repository.saveDocument(
+                updated,
+                expectedRevision: document.contentRevision
+            )
+            document = saved
+            session = candidate
+        } catch let error as DocumentRepositoryError {
+            if case .revisionConflict = error {
+                throw EditorSessionPersistenceError.revisionConflict
+            }
+            throw EditorSessionPersistenceError.persistenceFailure
+        } catch {
+            throw EditorSessionPersistenceError.persistenceFailure
+        }
+    }
+
+    private func acquire() async {
+        if !isProcessing {
+            isProcessing = true
+            return
+        }
+        await withCheckedContinuation { continuation in
+            waiters.append(continuation)
+        }
+    }
+
+    private func release() {
+        if waiters.isEmpty {
+            isProcessing = false
+        } else {
+            waiters.removeFirst().resume()
+        }
+    }
+}
