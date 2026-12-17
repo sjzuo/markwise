@@ -124,7 +124,6 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         didReceive message: WKScriptMessage,
         replyHandler: @escaping (Any?, String?) -> Void
     ) {
-        // The bridge is intentionally available only to the top-level editor document.
         guard message.frameInfo.isMainFrame else {
             replyHandler(nil, "BAD_REQUEST")
             return
@@ -179,47 +178,58 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(nil, "BAD_REQUEST")
                 return
             }
-            guard isReady == false,
-                  channel == "editor.ready",
-                  let protocolVersion = payload["protocolVersion"] as? Int,
-                  protocolVersion == 1,
-                  let engineVersion = payload["engineVersion"] as? String,
-                  !engineVersion.isEmpty,
-                  let capabilities = payload["capabilities"] as? [String],
-                  !capabilities.isEmpty,
-                  let docId = payload["docId"] as? String,
-                  docId == sessionCoordinator.documentID else {
-                guard isReady else {
+
+            if channel == "editor.ready" {
+                guard !isReady,
+                      let protocolVersion = payload["protocolVersion"] as? Int,
+                      protocolVersion == 1,
+                      let engineVersion = payload["engineVersion"] as? String,
+                      !engineVersion.isEmpty,
+                      let capabilities = payload["capabilities"] as? [String],
+                      !capabilities.isEmpty,
+                      let docId = payload["docId"] as? String,
+                      docId == sessionCoordinator.documentID else {
                     replyHandler(nil, "BAD_REQUEST")
                     return
                 }
+
+                isReady = true
+                replyHandler(["ok": true], nil)
+                flushQueue()
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    do {
+                        let payload = try sessionCoordinator.documentLoadPayload()
+                        _ = try await send("doc.load", payload: payload, expectsReply: true)
+                    } catch {
+                        // The Web side remains unbound; a reload can retry doc.load.
+                    }
+                }
+                return
+            }
+
+            guard isReady else {
+                replyHandler(nil, "NOT_READY")
+                return
+            }
+
+            Task { @MainActor [sessionCoordinator] in
                 do {
                     let result: [String: Any]
                     switch channel {
                     case "content.change":
-                        result = try sessionCoordinator.applyContentChange(payload)
+                        result = try await sessionCoordinator.applyContentChange(payload)
                     case "content.commit":
-                        result = try sessionCoordinator.applyContentCommit(payload)
+                        result = try await sessionCoordinator.applyContentCommit(payload)
                     default:
                         replyHandler(nil, "UNKNOWN_CHANNEL")
                         return
                     }
                     replyHandler(result, nil)
+                } catch let error as BridgePayloadError {
+                    replyHandler(nil, error.code)
                 } catch {
-                    replyHandler(nil, "CONFLICT")
-                }
-                return
-            }
-            isReady = true
-            replyHandler(["ok": true], nil)
-            flushQueue()
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                do {
-                    let payload = try sessionCoordinator.documentLoadPayload()
-                    _ = try await send("doc.load", payload: payload, expectsReply: true)
-                } catch {
-                    // The Web side will remain unbound; the next editor reload retries.
+                    replyHandler(nil, "INTERNAL")
                 }
             }
 
