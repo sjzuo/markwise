@@ -14,7 +14,7 @@ private struct EditorWebView: NSViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = false
 
-        if let editorURL = Bundle.module.url(
+        if let editorURL = Bundle.main.url(
             forResource: "index",
             withExtension: "html",
             subdirectory: "editor-dist"
