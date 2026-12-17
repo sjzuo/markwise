@@ -5,8 +5,7 @@ import SwiftData
 enum LibraryPersistenceController {
     static func makeContainer() throws -> ModelContainer {
         let schema = Schema([
-            LibraryRecord.self,
-            CloudSyncSettingsRecord.self
+            LibraryRecord.self
         ])
         let configuration = ModelConfiguration(
             "MarkwiseLocal",
