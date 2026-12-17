@@ -43,6 +43,9 @@ jobs:
       - name: Resolve local Swift packages
         run: xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseMac
 
+      - name: Test shared Swift Package
+        run: swift test --package-path Packages/MarkwiseCore
+
       - name: Build Xcode macOS application
         run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 
