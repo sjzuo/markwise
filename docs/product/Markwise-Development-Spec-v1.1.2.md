@@ -2249,13 +2249,14 @@ func write(_ text: String, to relativePath: String, expectedHash: String?) throw
 #### 3.8.4 状态计算（派生，不落库）
 
 ```swift
+enum LibrarySyncStatus: Equatable {
+    case current, syncing, pending, offline, needsAttention
+}
+
 enum LibraryStatus: Equatable {
-    case localOnly                 // 本地文件夹库，Markwise 不负责跨设备同步
-    case current                   // 该数据库库已同步且无待处理变更
-    case syncing                   // 该库正在同步
-    case pending                   // 该库存在待上传/下载变更
-    case offline                   // 该库暂时无法连接 iCloud
-    case needsAttention            // 该库同步失败或状态需检查
+    case localOnly                 // 本地文件夹库，或数据库库关闭 iCloud
+    case current                   // 该库已同步且无待处理变更
+    case syncing, pending, offline, needsAttention
     case authExpired, readOnly
     case indexing(done: Int, total: Int)
     case conflict(Int)
@@ -2265,14 +2266,20 @@ enum LibraryStatus: Equatable {
 final class LibraryStatusCenter {
     private(set) var status: [UUID: LibraryStatus] = [:]   // libraryID → status
 
-    func refresh(_ library: Library, syncStatus: LibrarySyncStatus, conflicts: Int) {
+    func refresh(_ library: Library, syncStatus: LibrarySyncStatus?, conflicts: Int) {
         let auth = LibraryAuthState(rawValue: library.authStateRaw) ?? .valid
-        status[library.id] = switch (auth, library.storageKind, library.cloudSync) {
-        case (.stale, _, _), (.denied, _, _): .authExpired
-        case (.readOnly, _, _):               .readOnly
-        case (_, .localFolder, _):             .localOnly
-        case (_, .database, .none):            .localOnly
-        case (_, .database, .cloudKit):        map(syncStatus, conflicts: conflicts)
+        status[library.id] = switch (auth, library.storageKind, library.cloudSync, syncStatus) {
+        case (.stale, _, _, _), (.denied, _, _, _): .authExpired
+        case (.readOnly, _, _, _):                  .readOnly
+        case (_, .localFolder, _, _):                .localOnly
+        case (_, .database, .none, _):               .localOnly
+        case (_, .database, .cloudKit, nil):         .needsAttention
+        case (_, .database, .cloudKit, .some(.current)) where conflicts > 0: .conflict(conflicts)
+        case (_, .database, .cloudKit, .some(.current)): .current
+        case (_, .database, .cloudKit, .some(.syncing)): .syncing
+        case (_, .database, .cloudKit, .some(.pending)): .pending
+        case (_, .database, .cloudKit, .some(.offline)): .offline
+        case (_, .database, .cloudKit, .some(.needsAttention)): .needsAttention
         }
     }
 }
