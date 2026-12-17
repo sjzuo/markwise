@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import MarkwiseCore
 
 @main
 struct MarkwiseApp: App {
