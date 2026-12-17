@@ -2,6 +2,7 @@ import type { ChangeSet } from "@codemirror/state";
 import type { ViewUpdate } from "@codemirror/view";
 import { sendNativeEvent } from "./native";
 import { contentChangeIntegrity } from "./integrity";
+import { serializedPayloadSize } from "./protocol";
 
 type ChangePatch = { from: number; to: number; insert: string };
 
@@ -63,12 +64,16 @@ export function createContentChangeHandler(
       const { documentId, baseVersion } = getDocument();
       if (!documentId) return;
       try {
-        const reply = await sendNativeEvent("content.change", {
+        const changePayload = {
           docId: documentId,
           baseVersion,
           patches,
           ...contentChangeIntegrity(text),
-        });
+        };
+        const payload = serializedPayloadSize(changePayload) > 200 * 1024
+          ? { docId: documentId, baseVersion, needsFullText: true }
+          : changePayload;
+        const reply = await sendNativeEvent("content.change", payload);
         if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
       } catch {
         await sendCommit(documentId, baseVersion, text);
