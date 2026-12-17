@@ -34,6 +34,9 @@ jobs:
       - name: Type-check and build CodeMirror editor
         run: npm run build
 
+      - name: Test JSBridge protocol primitives
+        run: npm run test:bridge
+
       - name: Validate Xcode project file
         run: plutil -lint Markwise.xcodeproj/project.pbxproj
 
