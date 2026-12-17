@@ -1,0 +1,188 @@
+import Foundation
+import SwiftData
+import MarkwiseCore
+
+@MainActor
+final class SwiftDataDocumentRepository: DocumentRepository {
+    private let context: ModelContext
+
+    init(container: ModelContainer) {
+        context = ModelContext(container)
+    }
+
+    func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            return nil
+        }
+        return record.value()
+    }
+
+    func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
+        let records = try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        return records
+            .filter { includingTrashed || !$0.isTrashed }
+            .compactMap { $0.value() }
+            .sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument {
+        guard try documentRecord(id: document.id.rawValue, libraryID: document.libraryID) == nil else {
+            throw DocumentRepositoryError.duplicateName
+        }
+        try validateFolder(document.folderID, libraryID: document.libraryID)
+        do {
+            context.insert(try DocumentRecord(document: document))
+            try context.save()
+            return document
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
+    func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
+        guard let record = try documentRecord(id: document.id.rawValue, libraryID: document.libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        guard record.contentRevision == expectedRevision else {
+            throw DocumentRepositoryError.revisionConflict(expected: expectedRevision, actual: record.contentRevision)
+        }
+        try validateFolder(document.folderID, libraryID: document.libraryID)
+
+        var accepted = document
+        accepted.contentRevision = expectedRevision + 1
+        accepted.updatedAt = .now
+        accepted.byteCount = accepted.body.lengthOfBytes(using: .utf8)
+        accepted.lineCount = accepted.body.isEmpty ? 1 : accepted.body.components(separatedBy: .newlines).count
+        accepted.searchText = [accepted.title, accepted.body].joined(separator: "\n")
+
+        do {
+            try record.update(from: accepted)
+            try context.save()
+            return accepted
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
+    func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        try validateFolder(folderID, libraryID: libraryID)
+        record.folderID = folderID?.rawValue
+        record.updatedAt = .now
+        try saveContext()
+    }
+
+    func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws {
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        record.isTrashed = isTrashed
+        record.trashedAt = isTrashed ? (date ?? .now) : nil
+        record.updatedAt = .now
+        try saveContext()
+    }
+
+    func fetchFolder(id: FolderID, libraryID: UUID) async throws -> DocumentFolder? {
+        try folderRecord(id: id.rawValue, libraryID: libraryID)?.value()
+    }
+
+    func fetchFolders(libraryID: UUID, includingTrashed: Bool) async throws -> [DocumentFolder] {
+        let records = try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID },
+            sortBy: [SortDescriptor(\.sortIndex), SortDescriptor(\.createdAt)]
+        ))
+        return records.filter { includingTrashed || !$0.isTrashed }.map { $0.value() }
+    }
+
+    func createFolder(_ folder: DocumentFolder) async throws -> DocumentFolder {
+        guard try folderRecord(id: folder.id.rawValue, libraryID: folder.libraryID) == nil else {
+            throw DocumentRepositoryError.duplicateName
+        }
+        try validateParent(folder.parentID, libraryID: folder.libraryID)
+        do {
+            context.insert(FolderRecord(folder: folder))
+            try context.save()
+            return folder
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
+    func renameFolder(id: FolderID, libraryID: UUID, to name: String) async throws -> DocumentFolder {
+        guard let record = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        let normalized = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty else { throw DocumentRepositoryError.duplicateName }
+        record.name = normalized
+        record.updatedAt = .now
+        try saveContext()
+        return record.value()
+    }
+
+    func moveFolder(id: FolderID, libraryID: UUID, to parentID: FolderID?) async throws {
+        guard let record = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        try validateParent(parentID, libraryID: libraryID)
+        if let parentID {
+            var ancestorID: UUID? = parentID.rawValue
+            while let currentID = ancestorID {
+                if currentID == id.rawValue { throw DocumentRepositoryError.invalidParent }
+                ancestorID = try folderRecord(id: currentID, libraryID: libraryID)?.parentID
+            }
+        }
+        record.parentID = parentID?.rawValue
+        record.updatedAt = .now
+        try saveContext()
+    }
+
+    func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
+        guard let record = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        record.isTrashed = isTrashed
+        record.trashedAt = isTrashed ? (date ?? .now) : nil
+        record.updatedAt = .now
+        try saveContext()
+    }
+
+    private func documentRecord(id: UUID, libraryID: UUID) throws -> DocumentRecord? {
+        try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.id == id && $0.libraryID == libraryID }
+        )).first
+    }
+
+    private func folderRecord(id: UUID, libraryID: UUID) throws -> FolderRecord? {
+        try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.id == id && $0.libraryID == libraryID }
+        )).first
+    }
+
+    private func validateFolder(_ folderID: FolderID?, libraryID: UUID) throws {
+        guard let folderID else { return }
+        guard try folderRecord(id: folderID.rawValue, libraryID: libraryID) != nil else {
+            throw DocumentRepositoryError.folderMismatch
+        }
+    }
+
+    private func validateParent(_ parentID: FolderID?, libraryID: UUID) throws {
+        try validateFolder(parentID, libraryID: libraryID)
+    }
+
+    private func saveContext() throws {
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+}
