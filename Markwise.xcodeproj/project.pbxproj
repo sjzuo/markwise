@@ -82,7 +82,8 @@
       name = MarkwiseMac;
       productName = MarkwiseMac;
       productReference = A30000000000000000000001 /* MarkwiseMac.app */;
-      packageProductDependencies = (AC0000000000000000000001 /* MarkwiseCore */,);\n      productType = "com.apple.product-type.application";
+      packageProductDependencies = (AC0000000000000000000001 /* MarkwiseCore */,);
+      productType = "com.apple.product-type.application";
     };
 /* End PBXNativeTarget section */
 
@@ -105,7 +106,8 @@
       productRefGroup = A50000000000000000000003 /* Products */;
       projectDirPath = "";
       projectRoot = "";
-      packageReferences = (AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,);\n      targets = (A60000000000000000000001 /* MarkwiseMac */,);
+      packageReferences = (AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,);
+      targets = (A60000000000000000000001 /* MarkwiseMac */,);
     };
 /* End PBXProject section */
 
