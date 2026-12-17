@@ -69,7 +69,9 @@ final class EditorDocumentSnapshotTests: XCTestCase {
             patches: [
                 EditorTextPatch(from: 0, to: 1, insert: "B"),
                 EditorTextPatch(from: 3, to: 4, insert: "D")
-            ]
+            ],
+            fullTextLength: 4,
+            crc32: EditorContentIntegrity.crc32Hex("B😀D")
         ))
 
         XCTAssertEqual(result, .applied(contentRevision: 5))
@@ -86,7 +88,9 @@ final class EditorDocumentSnapshotTests: XCTestCase {
         let result = session.apply(EditorContentChange(
             docId: id.rawValue.uuidString,
             baseVersion: 7,
-            patches: [EditorTextPatch(from: 0, to: 2, insert: "新文")]
+            patches: [EditorTextPatch(from: 0, to: 2, insert: "新文")],
+            fullTextLength: 2,
+            crc32: EditorContentIntegrity.crc32Hex("新文")
         ))
 
         XCTAssertEqual(result, .versionConflict(expected: 8, received: 7))
@@ -104,7 +108,9 @@ final class EditorDocumentSnapshotTests: XCTestCase {
             patches: [
                 EditorTextPatch(from: 0, to: 3, insert: "x"),
                 EditorTextPatch(from: 2, to: 4, insert: "y")
-            ]
+            ],
+            fullTextLength: 1,
+            crc32: EditorContentIntegrity.crc32Hex("xy")
         ))
 
         XCTAssertEqual(result, .invalidPatch)
