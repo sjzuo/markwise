@@ -1,4 +1,4 @@
-import { nativeBridgeRouter, onNativeMessage } from "./router";
+import { nativeBridgeRouter, onNativeMessage } from "./router.ts";
 
 export type EditorBridgeTarget = {
   focus: () => void;
