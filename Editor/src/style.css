@@ -120,7 +120,7 @@ body {
 }
 
 .cm-task-complete { color: var(--md-color-text-secondary, #77736d); }
-.cm-task-complete .cm-line { text-decoration: line-through; }
+.cm-task-complete { text-decoration: line-through; }
 
 
 /* Fenced code block card: active blocks return to plain editable text. */
