@@ -42,6 +42,50 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(saved.lastSyncedRevision, 3)
     }
 
+    func testIncrementalChangePersistsValidatedUTF16Patch() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "A😀C", contentRevision: 9)
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        let updatedText = "B😀D"
+        let result = try await persistence.apply(EditorContentChange(
+            docId: initial.id.rawValue.uuidString,
+            baseVersion: 9,
+            patches: [
+                EditorTextPatch(from: 0, to: 1, insert: "B"),
+                EditorTextPatch(from: 3, to: 4, insert: "D")
+            ],
+            fullTextLength: EditorContentIntegrity.fullTextLength(updatedText),
+            crc32: EditorContentIntegrity.crc32Hex(updatedText)
+        ))
+
+        XCTAssertEqual(result, .applied(contentRevision: 10))
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(snapshot.text, updatedText)
+        XCTAssertEqual(saved.body, updatedText)
+        XCTAssertEqual(saved.contentRevision, 10)
+    }
+
+    func testDocumentMismatchDoesNotPersist() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 3)
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        let result = try await persistence.apply(EditorContentCommit(
+            docId: UUID().uuidString,
+            baseVersion: 3,
+            text: "其他文稿"
+        ))
+
+        XCTAssertEqual(result, .documentMismatch)
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(snapshot.text, "原文")
+        XCTAssertEqual(saved.body, "原文")
+        XCTAssertEqual(saved.contentRevision, 3)
+    }
+
     func testPersistenceFailureDoesNotPublishCandidateSession() async throws {
         let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 2)
         let repository = InMemoryDocumentRepository(document: initial, shouldFailSave: true)
