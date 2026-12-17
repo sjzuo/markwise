@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:bridge": "node --experimental-strip-types --test Editor/tests/bridge-protocol.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
