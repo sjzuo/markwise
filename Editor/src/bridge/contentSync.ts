@@ -1,8 +1,8 @@
 import type { ChangeSet } from "@codemirror/state";
 import type { ViewUpdate } from "@codemirror/view";
-import { sendNativeEvent } from "./native";
-import { contentChangeIntegrity } from "./integrity";
-import { serializedPayloadSize } from "./protocol";
+import { sendNativeEvent } from "./native.ts";
+import { contentChangeIntegrity } from "./integrity.ts";
+import { serializedPayloadSize } from "./protocol.ts";
 
 type ChangePatch = { from: number; to: number; insert: string };
 
