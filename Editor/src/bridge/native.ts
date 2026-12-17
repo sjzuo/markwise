@@ -1,36 +1,115 @@
-type NativeReply = { ok?: boolean; errorCode?: string };
-type WebKitBridgeHandler = { postMessage(message: unknown): Promise<NativeReply> };
+export type BridgeErrorCode =
+  | "BAD_REQUEST"
+  | "UNKNOWN_CHANNEL"
+  | "NOT_READY"
+  | "TIMEOUT"
+  | "CONFLICT"
+  | "IO_ERROR"
+  | "PAYLOAD_TOO_LARGE"
+  | "INTERNAL"
+  | "NATIVE_UNAVAILABLE";
 
-function getNativeHandler(): WebKitBridgeHandler | undefined {
-  return (window as any).webkit?.messageHandlers?.bridge as WebKitBridgeHandler | undefined;
+export class NativeBridgeError extends Error {
+  constructor(
+    readonly code: BridgeErrorCode | string,
+    message = code,
+  ) {
+    super(message);
+    this.name = "NativeBridgeError";
+  }
 }
 
-/** Web -> Native request; native code owns all system clipboard access. */
+type NativeReply = { ok?: boolean };
+type WebKitBridgeHandler = {
+  postMessage(message: BridgeRequestEnvelope): Promise<NativeReply>;
+};
+
+type BridgeRequestEnvelope = {
+  v: 1;
+  type: "request";
+  id: string;
+  channel: string;
+  ts: number;
+  payload: Record<string, unknown>;
+};
+
+const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
+const DEFAULT_TIMEOUT_MS = 3000;
+const CHANNEL_PATTERN = /^[a-z]+(?:\\.[a-zA-Z]+)+$/;
+
+function getNativeHandler(): WebKitBridgeHandler | undefined {
+  return (window as any).webkit?.messageHandlers?.bridge as
+    | WebKitBridgeHandler
+    | undefined;
+}
+
+function makeRequestID(): string {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Web -> Native request.
+ *
+ * WKScriptMessageHandlerWithReply maps the native reply handler to this
+ * Promise. Native owns clipboard and other operating-system capabilities.
+ */
 export async function requestNative<T = unknown>(
   channel: string,
   payload: Record<string, unknown>,
-  timeout = 3000,
+  timeout = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
-  const handler = getNativeHandler();
-  if (!handler) throw new Error("NATIVE_UNAVAILABLE");
-  const bytes = new TextEncoder().encode(JSON.stringify(payload)).byteLength;
-  if (bytes > 2 * 1024 * 1024) throw new Error("PAYLOAD_TOO_LARGE");
+  if (!CHANNEL_PATTERN.test(channel)) {
+    throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge channel");
+  }
+  if (!Number.isFinite(timeout) || timeout <= 0) {
+    throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge timeout");
+  }
 
-  const idBytes = new Uint8Array(8);
-  crypto.getRandomValues(idBytes);
-  const id = Array.from(idBytes, value => value.toString(16).padStart(2, "0")).join("");
-  const envelope = { v: 1, type: "request", id, channel, ts: Date.now(), payload };
+  const handler = getNativeHandler();
+  if (!handler) throw new NativeBridgeError("NATIVE_UNAVAILABLE");
+
+  const envelope: BridgeRequestEnvelope = {
+    v: 1,
+    type: "request",
+    id: makeRequestID(),
+    channel,
+    ts: Date.now(),
+    payload,
+  };
+
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(envelope);
+  } catch {
+    throw new NativeBridgeError("BAD_REQUEST", "Payload is not JSON serializable");
+  }
+  if (new TextEncoder().encode(serialized).byteLength > MAX_PAYLOAD_BYTES) {
+    throw new NativeBridgeError("PAYLOAD_TOO_LARGE");
+  }
+
   let timer = 0;
   try {
     const reply = await Promise.race([
       handler.postMessage(envelope),
       new Promise<never>((_, reject) => {
-        timer = window.setTimeout(() => reject(new Error("TIMEOUT")), timeout);
+        timer = window.setTimeout(
+          () => reject(new NativeBridgeError("TIMEOUT")),
+          timeout,
+        );
       }),
     ]);
-    if (reply?.errorCode) throw new Error(reply.errorCode);
-    if (!reply || reply.ok !== true) throw new Error("NATIVE_REQUEST_FAILED");
+
+    if (!reply || reply.ok !== true) {
+      throw new NativeBridgeError("INTERNAL", "Native request was not acknowledged");
+    }
     return reply as T;
+  } catch (error) {
+    if (error instanceof NativeBridgeError) throw error;
+    // WebKit rejects the Promise when replyHandler returns a native error code.
+    const message = error instanceof Error ? error.message : "Native bridge failed";
+    throw new NativeBridgeError(message || "INTERNAL", message);
   } finally {
     window.clearTimeout(timer);
   }
