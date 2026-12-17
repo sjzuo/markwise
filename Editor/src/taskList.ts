@@ -50,6 +50,9 @@ function taskDecorations(state: EditorState) {
       if (!match) return;
       const from = line.from + match.index;
       const to = from + match[0].length;
+      if (match[0].toLowerCase() === "[x]") {
+        ranges.push(Decoration.line({ attributes: { class: "cm-task-complete" } }).range(line.from));
+      }
       ranges.push(
         Decoration.replace({
           widget: new TaskCheckboxWidget(match[0].toLowerCase() === "[x]", from, to),
