@@ -80,3 +80,11 @@ BAD_REQUEST、UNKNOWN_CHANNEL、NOT_READY、TIMEOUT、CONFLICT、IO_ERROR、PAYL
 ## 契约测试要求
 
 每个 channel 均需覆盖 schema 校验、成功响应、错误响应、超时、版本不匹配、超大载荷与 ready 前排队。破坏性变更提升协议版本；不得只改正文示例而不更新接口表与测试。
+
+
+### content.change 校验字段（强制）
+
+- `fullTextLength`：非负整数，单位 UTF-16 code units；TypeScript 使用 `string.length`，Swift 使用 `string.utf16.count`。
+- `crc32`：固定 8 位小写十六进制字符串，正则 `^[0-9a-f]{8}$`；算法 CRC-32/ISO-HDLC（CRC-32/IEEE 802.3），输入为完整文稿的 UTF-8 字节序列，结果左侧补零。
+- 固定参数：width=32、poly=0x04C11DB7（反射实现常量 0xEDB88320）、init=0xFFFFFFFF、refin/refout=true、xorout=0xFFFFFFFF；校验向量 `123456789` → `cbf43926`。
+- 接收端应用 patches 后必须同时校验 UTF-16 长度和 CRC32；失败时不得确认同步，转请求全量 commit / 冲突恢复。
