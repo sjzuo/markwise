@@ -34,6 +34,11 @@ public actor EditorSessionPersistence {
         session.snapshot
     }
 
+    // Internal observation point for deterministic serialization tests.
+    func queuedMutationCountForTesting() -> Int {
+        waiters.count
+    }
+
     @discardableResult
     public func apply(_ change: EditorContentChange) async throws -> EditorSessionUpdate {
         await acquire()
