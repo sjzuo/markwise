@@ -18,6 +18,7 @@
     A1000000000000000000000B /*  */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /*  */; };
     A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* LibraryPersistenceController.swift */; };
     A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* LocalFolderAuthorization.swift */; };
+    A1000000000000000000000E /* LibraryCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* LibraryCreationService.swift */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
 /* End PBXBuildFile section */
 
@@ -32,6 +33,7 @@
     A2000000000000000000000A /* SwiftDataLibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataLibraryRepository.swift; sourceTree = "<group>"; };
         A2000000000000000000000C /* LibraryPersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPersistenceController.swift; sourceTree = "<group>"; };
     A2000000000000000000000D /* LocalFolderAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderAuthorization.swift; sourceTree = "<group>"; };
+    A2000000000000000000000E /* LibraryCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCreationService.swift; sourceTree = "<group>"; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -82,6 +84,15 @@
       sourceTree = "<group>";
       children = (
         A5000000000000000000000B /* Persistence */,
+        A5000000000000000000000C /* Creation */,
+      );
+    };
+    A5000000000000000000000C /* Creation */ = {
+      isa = PBXGroup;
+      path = Creation;
+      sourceTree = "<group>";
+      children = (
+        A2000000000000000000000E /* LibraryCreationService.swift */,
       );
     };
     A5000000000000000000000B /* Persistence */ = {
@@ -212,6 +223,7 @@
         A1000000000000000000000B /*  */,
         A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */,
         A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */,
+        A1000000000000000000000E /* LibraryCreationService.swift in Sources */,
       );
       runOnlyForDeploymentPostprocessing = 0;
     };
