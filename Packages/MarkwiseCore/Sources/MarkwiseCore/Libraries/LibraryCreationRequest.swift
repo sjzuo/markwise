@@ -24,6 +24,7 @@ public enum LibraryCreationError: Error, Equatable, Sendable {
     case invalidName
     case duplicateName
     case missingFolderAuthorization
+    case missingFolderPath
     case unexpectedFolderAuthorization
 }
 
