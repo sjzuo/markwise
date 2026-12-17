@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import WebKit
 
@@ -9,8 +10,18 @@ struct EditorHostView: View {
 }
 
 private struct EditorWebView: NSViewRepresentable {
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
+        let bridge = EditorBridge()
+        configuration.userContentController.addScriptMessageHandler(
+            bridge,
+            contentWorld: .page,
+            name: EditorBridge.channelName
+        )
+        context.coordinator.bridge = bridge
+
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = false
 
@@ -25,7 +36,7 @@ private struct EditorWebView: NSViewRepresentable {
             )
         } else {
             webView.loadHTMLString(
-                "<main style='font: 15px -apple-system; padding: 32px'>Editor assets not found. Run npm install && npm run build first.</main>",
+                #"<main style="font: 15px -apple-system; padding: 32px">Editor assets not found. Run npm install && npm run build first.</main>"#,
                 baseURL: nil
             )
         }
@@ -33,4 +44,52 @@ private struct EditorWebView: NSViewRepresentable {
     }
 
     func updateNSView(_ nsView: WKWebView, context: Context) {}
+
+    final class Coordinator {
+        // Keep an explicit owner for the message handler's lifetime.
+        var bridge: EditorBridge?
+    }
+}
+
+@MainActor
+private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
+    static let channelName = "bridge"
+    private let maximumPayloadBytes = 2 * 1024 * 1024
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage,
+        replyHandler: @escaping (Any?, String?) -> Void
+    ) {
+        guard let envelope = message.body as? [String: Any],
+              let version = envelope["v"] as? Int, version == 1,
+              let type = envelope["type"] as? String, type == "request",
+              let channel = envelope["channel"] as? String,
+              let payload = envelope["payload"] as? [String: Any] else {
+            replyHandler(nil, "BAD_REQUEST")
+            return
+        }
+
+        guard let data = try? JSONSerialization.data(withJSONObject: payload),
+              data.count <= maximumPayloadBytes else {
+            replyHandler(nil, "PAYLOAD_TOO_LARGE")
+            return
+        }
+
+        switch channel {
+        case "codeblock.copy":
+            guard let text = payload["text"] as? String else {
+                replyHandler(nil, "BAD_REQUEST")
+                return
+            }
+            NSPasteboard.general.clearContents()
+            if NSPasteboard.general.setString(text, forType: .string) {
+                replyHandler(["ok": true], nil)
+            } else {
+                replyHandler(nil, "IO_ERROR")
+            }
+        default:
+            replyHandler(nil, "UNKNOWN_CHANNEL")
+        }
+    }
 }
