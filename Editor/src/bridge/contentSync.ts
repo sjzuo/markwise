@@ -37,6 +37,7 @@ export function createContentChangeHandler(
 ): ContentChangeSync {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let accumulatedChanges: ChangeSet | undefined;
+  let accumulatedDocumentId: string | undefined;
   let latestText = "";
   let lastCommittedText: string | undefined;
   let commitQueue = Promise.resolve();
@@ -72,8 +73,10 @@ export function createContentChangeHandler(
     timer = undefined;
     const changes = accumulatedChanges;
     const text = latestText;
+    const documentId = accumulatedDocumentId;
     accumulatedChanges = undefined;
-    if (!changes) return;
+    accumulatedDocumentId = undefined;
+    if (!changes || !documentId) return;
 
     const patches: ChangePatch[] = [];
     changes.iterChanges((from, to, _fromB, _toB, inserted) => {
@@ -81,8 +84,11 @@ export function createContentChangeHandler(
     });
 
     pending = pending.catch(() => undefined).then(async () => {
-      const { documentId, baseVersion } = getDocument();
-      if (!documentId) return;
+      // Keep each ChangeSet bound to the document that produced it. A queued
+      // flush must never be reassigned to whichever document is active later.
+      const current = getDocument();
+      if (current.documentId !== documentId) return;
+      const baseVersion = current.baseVersion;
       try {
         const changePayload = {
           docId: documentId,
@@ -104,6 +110,14 @@ export function createContentChangeHandler(
   return {
     onUpdate: update => {
       if (!update.docChanged || !getDocument().documentId) return;
+      const currentDocumentId = getDocument().documentId;
+      if (!currentDocumentId) return;
+      if (accumulatedDocumentId && accumulatedDocumentId !== currentDocumentId) {
+        // A document switch without an intervening doc.load reset is not a
+        // valid basis for composing ChangeSets from different documents.
+        accumulatedChanges = undefined;
+      }
+      accumulatedDocumentId = currentDocumentId;
       accumulatedChanges = accumulatedChanges
         ? accumulatedChanges.compose(update.changes)
         : update.changes;
@@ -121,6 +135,7 @@ export function createContentChangeHandler(
       if (timer) clearTimeout(timer);
       timer = undefined;
       accumulatedChanges = undefined;
+      accumulatedDocumentId = undefined;
       latestText = text;
       lastCommittedText = text;
     },
