@@ -83,6 +83,9 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
   },
   loadDocument: payload => {
     const documentId = applyDocumentLoad(view, payload);
+    if (typeof payload.readOnly === "boolean") {
+      view.dispatch({ effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly)) });
+    }
     activeDocumentId = documentId;
     return documentId;
   },
