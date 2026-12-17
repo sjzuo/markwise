@@ -126,7 +126,7 @@ if (bootDocumentID) {
   void sendNativeEvent("editor.ready", {
     protocolVersion: 1,
     engineVersion: "codemirror-6",
-    capabilities: ["doc.load", "content.change", "content.commit"],
+    capabilities: ["livePreview", "fold", "codeHighlight", "taskList"],
     docId: bootDocumentID,
   }).catch(() => undefined);
 }
