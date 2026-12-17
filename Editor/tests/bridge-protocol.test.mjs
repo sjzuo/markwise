@@ -7,7 +7,7 @@ import {
   createRequestID,
   serializedPayloadSize,
 } from "../src/bridge/protocol.ts";
-import { crc32Hex, fullTextLength } from "../src/bridge/integrity.ts";
+import { crc32Hex, fullTextLength, contentChangeIntegrity } from "../src/bridge/integrity.ts";
 
 test("accepts protocol channel names and rejects malformed names", () => {
   for (const channel of ["codeblock.copy", "editor.ready", "selection.change", "theme.apply"]) {
@@ -44,4 +44,12 @@ test("computes CRC-32/ISO-HDLC with the standard check vector", () => {
 
 test("uses UTF-16 code units for editor document length", () => {
   assert.equal(fullTextLength("A😀中"), 4);
+});
+
+
+test("builds both required content.change integrity fields", () => {
+  assert.deepEqual(contentChangeIntegrity("A😀中"), {
+    fullTextLength: 4,
+    crc32: crc32Hex("A😀中"),
+  });
 });
