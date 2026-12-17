@@ -100,3 +100,52 @@ test("does not apply an old document commit response to a newly active document"
     restore();
   }
 });
+
+
+test("does not reassign a queued change set to a newly active document", async () => {
+  let activeDocumentId = "doc-old";
+  let baseVersion = 1;
+  let releaseFirst;
+  const received = [];
+  const restore = installBridge(async envelope => {
+    received.push(envelope.payload);
+    if (received.length === 1) {
+      await new Promise(resolve => { releaseFirst = resolve; });
+    }
+    return { ok: true, contentRevision: envelope.payload.baseVersion + 1 };
+  });
+
+  const update = (text, from) => ({
+    docChanged: true,
+    changes: {
+      compose(next) { return next; },
+      iterChanges(callback) { callback(from, from + 1, from, from + 1, { toString: () => text }); },
+    },
+    state: { doc: { toString: () => text } },
+  });
+
+  try {
+    const sync = createContentChangeHandler(
+      () => ({ documentId: activeDocumentId, baseVersion }),
+      revision => { baseVersion = revision; },
+    );
+    sync.setBaseText("initial");
+    sync.onUpdate(update("old edit", 0));
+    await new Promise(resolve => setTimeout(resolve, 350));
+    assert.equal(received.length, 1);
+
+    sync.onUpdate(update("queued old edit", 1));
+    await new Promise(resolve => setTimeout(resolve, 350));
+
+    activeDocumentId = "doc-new";
+    baseVersion = 20;
+    sync.setBaseText("new document");
+    releaseFirst();
+    await new Promise(resolve => setTimeout(resolve, 20));
+
+    assert.equal(received.length, 1);
+    assert.equal(baseVersion, 20);
+  } finally {
+    restore();
+  }
+});
