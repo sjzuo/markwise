@@ -34,3 +34,13 @@ This changelog tracks repository-level changes. It does not replace product rele
 - 明确同一时刻最多展开一个菜单、危险操作使用警示色文字而非实心重色块。
 - 明确移动、复制、导出、软删除及本地文件不被回收站物理删除的边界。
 - 保留黑白极简视觉与单一连续 WYSIWYG 编辑画布，不引入源码/预览分屏或模式切换。
+
+
+## Unreleased
+
+### Added
+- 建立 Library 领域模型、创建用例与 Repository 抽象。
+- 增加 macOS SwiftData 本机文库元数据持久化、全局 iCloud 设置存储及本地文件夹安全授权基础。
+
+### Changed
+- iCloud 同步决策调整为应用级全局开关；新建库不再承载单库同步选项。
