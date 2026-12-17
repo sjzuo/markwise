@@ -39,25 +39,33 @@ export function createContentChangeHandler(
   let accumulatedChanges: ChangeSet | undefined;
   let latestText = "";
   let lastCommittedText: string | undefined;
-  let commitInFlight: Promise<void> | undefined;
+  let commitQueue = Promise.resolve();
   let pending = Promise.resolve();
 
-  const sendCommit = async (documentId: string, baseVersion: number, text: string) => {
-    if (text === lastCommittedText) return;
-    if (commitInFlight) await commitInFlight;
-    if (text === lastCommittedText) return;
+  // Serialize commits and read the base revision only when each commit reaches
+  // the head of the queue. This prevents concurrent blur/save events from
+  // submitting the same stale baseVersion.
+  const sendCommit = (documentId: string, text: string): Promise<void> => {
+    const operation = commitQueue.catch(() => undefined).then(async () => {
+      const current = getDocument();
+      if (current.documentId !== documentId || text === lastCommittedText) return;
 
-    const operation = (async () => {
-      const reply = await sendNativeEvent("content.commit", { docId: documentId, baseVersion, text });
-      if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
+      const reply = await sendNativeEvent("content.commit", {
+        docId: documentId,
+        baseVersion: current.baseVersion,
+        text,
+      });
+
+      // Do not let a response for a document that is no longer active mutate
+      // the newly active document's revision state.
+      if (getDocument().documentId !== documentId) return;
+      if (typeof reply.contentRevision === "number") {
+        setBaseVersion(reply.contentRevision);
+      }
       lastCommittedText = text;
-    })();
-    commitInFlight = operation;
-    try {
-      await operation;
-    } finally {
-      if (commitInFlight === operation) commitInFlight = undefined;
-    }
+    });
+    commitQueue = operation;
+    return operation;
   };
 
   const flush = () => {
@@ -88,7 +96,7 @@ export function createContentChangeHandler(
         const reply = await sendNativeEvent("content.change", payload);
         if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
       } catch {
-        await sendCommit(documentId, baseVersion, text);
+        await sendCommit(documentId, text);
       }
     });
   };
@@ -106,8 +114,8 @@ export function createContentChangeHandler(
     commit: async text => {
       if (timer) flush();
       await pending.catch(() => undefined);
-      const { documentId, baseVersion } = getDocument();
-      if (documentId) await sendCommit(documentId, baseVersion, text);
+      const { documentId } = getDocument();
+      if (documentId) await sendCommit(documentId, text);
     },
     setBaseText: text => {
       if (timer) clearTimeout(timer);
