@@ -72,11 +72,17 @@ final class DocumentRecord {
     }
 
     func value() -> MarkwiseDocument? {
-        guard
-            let bodyStorage = DocumentBodyStorage(rawValue: bodyStorageRaw),
-            let folds = try? foldsData.map({ try JSONDecoder().decode([DocumentFoldState].self, from: $0) }) ?? []
-        else {
+        guard let bodyStorage = DocumentBodyStorage(rawValue: bodyStorageRaw) else {
             return nil
+        }
+        let folds: [DocumentFoldState]
+        if let foldsData {
+            guard let decoded = try? JSONDecoder().decode([DocumentFoldState].self, from: foldsData) else {
+                return nil
+            }
+            folds = decoded
+        } else {
+            folds = []
         }
 
         return MarkwiseDocument(
