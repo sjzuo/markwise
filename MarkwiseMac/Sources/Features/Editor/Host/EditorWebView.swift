@@ -19,7 +19,7 @@ struct EditorWebView: NSViewRepresentable {
             "- 输入 Markdown 内容",
             "- 使用标准编辑快捷键",
             "- 验证中文输入法与光标行为"
-        ].joined(separator: "\\n")
+        ].joined(separator: "\n")
         let snapshot = EditorDocumentSnapshot(
             id: EditorDocumentID(),
             title: "欢迎使用 Markwise",
