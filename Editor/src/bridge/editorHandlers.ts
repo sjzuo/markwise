@@ -11,11 +11,11 @@ export function registerEditorBridgeHandlers(
   target: EditorBridgeTarget,
 ): () => void {
   const removeLoad = onNativeMessage("doc.load", (payload) => {
-    const documentId = target.loadDocument(payload);
     const version = payload.version;
     if (typeof version !== "number" || !Number.isSafeInteger(version) || version < 0) {
       throw new Error("BAD_REQUEST");
     }
+    const documentId = target.loadDocument(payload);
     target.setDocumentVersion(documentId, version);
     return { ok: true };
   });
