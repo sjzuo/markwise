@@ -3689,6 +3689,14 @@ enum BridgeWorld {
 | 1 | `editor.ready` | event | `{ engineVersion, protocolVersion, capabilities: ["livePreview","fold","codeHighlight",…], docId }` | WebView 初始化完成、可接受命令。**原生收到前所有下发命令排队** |
 | 2 | `content.change` | event | `{ docId, baseVersion, patches: [{from,to,insert}], fullTextLength, crc32 }` | 用户输入。**300ms trailing 防抖**；`patches` 为 `ChangeSet` 压缩结果；单条 > 200KB 时改为 `{ needsFullText: true }`，由原生请求全量 |
 | 3 | `content.commit` | event | `{ docId, baseVersion, text }` | 全量提交（失焦 / `⌘S` / 页面隐藏 / 进程即将回收）。**必达语义** |
+
+**`content.change` 校验字段的类型与算法（跨端强制约定）**：
+
+- `fullTextLength`：非负整数，单位为 UTF-16 code units；TypeScript 使用字符串 `.length，Swift 使用 `.utf16.count。不得使用 Unicode scalar 数或 UTF-8 字节数代替。
+- `crc32`：固定 8 位小写十六进制字符串（`[0-9a-f]{8}`），采用 CRC-32/ISO-HDLC（亦称 CRC-32/IEEE 802.3）算法，对 `text` 的 UTF-8 字节序列计算，结果左侧补零至 8 位。
+- CRC 参数固定：width=32、poly=0x04C11DB7（反射实现常量 0xEDB88320）、init=0xFFFFFFFF、refin=true、refout=true、xorout=0xFFFFFFFF。标准校验向量 `123456789` 的结果必须为 `cbf43926`。
+- 两字段用于校验增量应用后的全文长度与内容完整性；任一校验失败均不得确认该增量已同步，应请求全量 `content.commit` 或按冲突恢复流程处理。
+
 | 4 | `selection.change` | event | `{ from, to, line, column, syntaxContext: { headingLevel, marks: string[], inCodeBlock, inTable, inQuote, listKind, paragraphFolded, canUndo, canRedo }, tableContext?: TableContext }` | 光标/选区。**60ms 节流**，`syntaxContext` 直接驱动底部工具栏 20 个按钮的高亮（见 2.3.3）；`marks ⊆ ["bold","italic","strike","inlineCode","link"]`；`tableContext` 仅在 `inTable` 时携带 |
 | 5 | `outline.change` | event | `{ docId, nodes: OutlineNode[], truncated: boolean }` | 文档变化后 150ms 防抖；`truncated=true`（>2000 标题）时节点仅到 3 级 |
 | 6 | `fold.change` | event | `{ docId, folds: FoldRange[] }` | 用户折叠动作后 300ms 防抖，全量折叠集（数量小，全量更简单可靠） |
