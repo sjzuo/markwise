@@ -69,12 +69,11 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
 
         guard let envelope = message.body as? [String: Any],
+              Set(envelope.keys).isSubset(of: Set(["v", "type", "id", "channel", "ts", "payload", "error"])),
               let version = envelope["v"] as? Int, version == 1,
-              let type = envelope["type"] as? String, type == "request",
-              let id = envelope["id"] as? String,
-              id.range(of: #"^[0-9a-f]{16}$"#, options: .regularExpression) != nil,
+              let type = envelope["type"] as? String,
               let channel = envelope["channel"] as? String,
-              channel.range(of: #"^[a-z]+(?:\.[a-zA-Z]+)+$"#, options: .regularExpression) != nil,
+              channel.range(of: #"^[a-z]+(?:\\.[a-zA-Z]+)+$"#, options: .regularExpression) != nil,
               let timestamp = envelope["ts"] as? Double,
               timestamp.isFinite,
               abs(Date().timeIntervalSince1970 * 1000 - timestamp) <= maximumClockSkewMilliseconds,
@@ -89,20 +88,52 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
             return
         }
 
-        switch channel {
-        case "codeblock.copy":
-            guard let text = payload["text"] as? String else {
+        switch type {
+        case "request":
+            guard let id = envelope["id"] as? String,
+                  id.range(of: #"^[0-9a-f]{16}$"#, options: .regularExpression) != nil,
+                  envelope["error"] == nil else {
                 replyHandler(nil, "BAD_REQUEST")
                 return
             }
-            NSPasteboard.general.clearContents()
-            if NSPasteboard.general.setString(text, forType: .string) {
-                replyHandler(["ok": true], nil)
-            } else {
-                replyHandler(nil, "IO_ERROR")
+            switch channel {
+            case "codeblock.copy":
+                guard let text = payload["text"] as? String else {
+                    replyHandler(nil, "BAD_REQUEST")
+                    return
+                }
+                NSPasteboard.general.clearContents()
+                if NSPasteboard.general.setString(text, forType: .string) {
+                    replyHandler(["ok": true], nil)
+                } else {
+                    replyHandler(nil, "IO_ERROR")
+                }
+            default:
+                replyHandler(nil, "UNKNOWN_CHANNEL")
             }
+
+        case "event":
+            guard envelope["id"] == nil, envelope["error"] == nil else {
+                replyHandler(nil, "BAD_REQUEST")
+                return
+            }
+            // The ready event is the first lifecycle signal. Other events are
+            // intentionally rejected until their EditorSession routes exist.
+            guard channel == "editor.ready",
+                  let protocolVersion = payload["protocolVersion"] as? Int,
+                  protocolVersion == 1,
+                  let engineVersion = payload["engineVersion"] as? String,
+                  !engineVersion.isEmpty,
+                  let capabilities = payload["capabilities"] as? [String],
+                  let docId = payload["docId"] as? String,
+                  !docId.isEmpty else {
+                replyHandler(nil, "BAD_REQUEST")
+                return
+            }
+            replyHandler(["ok": true], nil)
+
         default:
-            replyHandler(nil, "UNKNOWN_CHANNEL")
+            replyHandler(nil, "BAD_REQUEST")
         }
     }
 }
