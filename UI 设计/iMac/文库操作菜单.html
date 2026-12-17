@@ -1,0 +1,1245 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markwise — macOS 主工作区</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6E6E6',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#555555',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E2E2',
+        'light-on-secondary-container': '#111111',
+        'light-tertiary': '#333333',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBEBEB',
+        'light-on-tertiary-container': '#111111',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#F4F4F4',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F7F7F7',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E2E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F4',
+        'light-surface-container': '#F3F3F3',
+        'light-surface-container-high': '#EFEFEF',
+        'light-surface-container-highest': '#E6E6E6',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#F3F3F3',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E2',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#F5F5F5',
+        'light-inverse-primary': '#F5F5F5',
+        'dark-primary': '#F5F5F5',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2A2A2A',
+        'dark-on-primary-container': '#F5F5F5',
+        'dark-secondary': '#A3A3A3',
+        'dark-on-secondary': '#111111',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#F5F5F5',
+        'dark-tertiary': '#D4D4D4',
+        'dark-on-tertiary': '#111111',
+        'dark-tertiary-container': '#262626',
+        'dark-on-tertiary-container': '#F5F5F5',
+        'dark-error': '#F87171',
+        'dark-on-error': '#111111',
+        'dark-error-container': '#262626',
+        'dark-on-error-container': '#F87171',
+        'dark-background': '#111111',
+        'dark-on-background': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-dim': '#0D0D0E',
+        'dark-surface-bright': '#262626',
+        'dark-surface-container-lowest': '#171717',
+        'dark-surface-container-low': '#121212',
+        'dark-surface-container': '#151515',
+        'dark-surface-container-high': '#0D0D0E',
+        'dark-surface-container-highest': '#2A2A2A',
+        'dark-on-surface': '#F5F5F5',
+        'dark-surface-variant': '#151515',
+        'dark-on-surface-variant': '#A3A3A3',
+        'dark-outline': '#6E6E6E',
+        'dark-outline-variant': '#262626',
+        'dark-inverse-surface': '#F5F5F5',
+        'dark-inverse-on-surface': '#171717',
+        'dark-inverse-primary': '#111111',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Epilogue"', 'sans-serif'],
+        'headline': ['"Epilogue"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .syntax-marker {
+      font-family: "Geist Mono", monospace;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    [data-focused-line="false"] .syntax-marker,
+    body.hide-syntax-markers .syntax-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-surface">
+
+  <div class="min-h-[1024px] w-full flex bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Zone A: Far-Left Library Rail (160px wide, horizontal list rows consistent with middle sidebar, #F3F3F3) -->
+    <aside class="min-h-[1024px] w-40 shrink-0 bg-light-surface-container border-r border-light-outline-variant flex flex-col justify-between select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Monochrome macOS Window Traffic Lights -->
+        <div class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-center gap-gutter-sm" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline/40"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline/40"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-light-outline/40"></span>
+        </div>
+
+        <!-- Library List Header -->
+        <div class="px-gutter-lg pb-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">文库</span>
+        </div>
+
+        <!-- Horizontal Library Rows -->
+        <nav aria-label="文库栏" class="px-gutter-md">
+          <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="flex flex-col gap-0.5">
+            <!-- Active Library: 个人笔记 (Local Folder) -->
+            <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded bg-light-surface-container-highest text-light-on-surface">
+              <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">book_2</span>
+                </span>
+                <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">个人笔记</span>
+              </button>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <span title="本地存储 · 不同步（仅本机）" aria-label="本地存储" class="inline-flex items-center justify-center w-4 h-4 text-light-on-surface-variant/75">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">folder_open</span>
+                </span>
+                <div class="relative shrink-0">
+                  <button type="button" aria-label="个人笔记库操作" aria-expanded="true" aria-haspopup="menu" data-popover-trigger="library-menu" class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                  </button>
+
+                  <!-- Anchored Native-Style Library Context Menu -->
+                  <div role="menu" aria-label="文库操作菜单" class="absolute left-0 top-full mt-1.5 z-40 w-44 p-gutter-xs rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-md">
+                    <button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">目录与简介</button>
+                    <button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">重命名库</button>
+                    <button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">存储与同步</button>
+                    <div role="separator" class="my-gutter-xs border-t border-light-outline-variant/60"></div>
+                    <button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">新建库</button>
+                    <div role="separator" class="my-gutter-xs border-t border-light-outline-variant/60"></div>
+                    <button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-1.5 rounded font-body text-body-md text-light-error hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">移除库</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Secondary Library: 工作库 (Database + iCloud Sync) -->
+            <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">work_outline</span>
+                </span>
+                <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">工作库</span>
+              </button>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <span title="数据库存储 · iCloud 自动同步" aria-label="数据库存储 · iCloud 同步" class="inline-flex items-center justify-center w-4 h-4 text-light-on-surface-variant/65">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">cloud_queue</span>
+                </span>
+                <button type="button" aria-label="工作库操作" data-popover-trigger="library-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </li>
+
+            <!-- Secondary Library: 阅读库 (Local Database) -->
+            <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_stories</span>
+                </span>
+                <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">阅读库</span>
+              </button>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <span title="数据库存储 · 仅本机" aria-label="数据库存储" class="inline-flex items-center justify-center w-4 h-4 text-light-on-surface-variant/65">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">database</span>
+                </span>
+                <button type="button" aria-label="阅读库操作" data-popover-trigger="library-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom "+ 新建库" & "设置" -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-0.5">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">新建库</span>
+        </button>
+        <button type="button" data-settings-trigger aria-label="打开设置" class="w-full inline-flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">设置</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Zone B: Adjacent File Tree Sidebar (240px wide, #F3F3F3, 0.5pt hairline #E2E2E2) -->
+    <aside class="min-h-[1024px] w-[240px] shrink-0 bg-light-surface-container border-r border-light-outline-variant flex flex-col justify-between select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Active Library Header with Info Button ("ⓘ") & Single "+" Add Popover Trigger -->
+        <div class="px-gutter-lg pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface truncate">个人笔记</h2>
+            <button type="button" data-library-info-trigger title="目录与简介" aria-label="目录与简介" class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">info</span>
+            </button>
+          </div>
+          <button type="button" title="新建文稿或文件夹" aria-label="新建文稿或文件夹" data-popover-trigger="add-menu" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- "目录与简介" Quick Action Row -->
+        <div class="px-gutter-md pb-gutter-sm">
+          <button type="button" data-library-info-trigger class="w-full flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">toc</span>
+            </span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">目录与简介</span>
+          </button>
+        </div>
+
+        <div class="mx-gutter-lg mb-gutter-sm border-t border-light-outline-variant"></div>
+
+        <!-- Collapsible Folder & Document Tree -->
+        <nav aria-label="文稿目录树" class="px-gutter-md">
+          <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="flex flex-col gap-0.5">
+            <!-- Expanded Folder: 产品与设计 -->
+            <li>
+              <div class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-highest transition-colors duration-state-change ease-state-change">
+                <button type="button" data-folder-toggle="folder-design" class="flex items-center min-w-0 flex-1 text-left">
+                  <span class="w-4 h-4 mr-gutter-xs inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px] text-light-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                  </span>
+                  <span class="w-4 h-4 mr-gutter-sm inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px] text-light-on-surface-variant" aria-hidden="true">folder</span>
+                  </span>
+                  <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">产品与设计</span>
+                </button>
+                <button type="button" aria-label="产品与设计文件夹操作" data-popover-trigger="folder-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+
+              <!-- Nested Documents inside 产品与设计 -->
+              <ul id="folder-design" class="mt-0.5 pl-5 flex flex-col gap-0.5">
+                <!-- Active Document -->
+                <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded bg-light-primary-container text-light-on-primary-container">
+                  <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                    <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">description</span>
+                    </span>
+                    <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">极简写作与专注力</span>
+                  </button>
+                  <button type="button" aria-label="极简写作与专注力文稿操作" data-popover-trigger="doc-menu" class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-primary-container hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                  </button>
+                </li>
+
+                <!-- Sibling Document 1 -->
+                <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                  <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                    <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">description</span>
+                    </span>
+                    <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">排版与字体节奏</span>
+                  </button>
+                  <button type="button" aria-label="排版与字体节奏文稿操作" data-popover-trigger="doc-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                  </button>
+                </li>
+
+                <!-- Sibling Document 2 -->
+                <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                  <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                    <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">description</span>
+                    </span>
+                    <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">快捷键映射清单</span>
+                  </button>
+                  <button type="button" aria-label="快捷键映射清单文稿操作" data-popover-trigger="doc-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                  </button>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Collapsed Folder: 随笔与草稿 -->
+            <li>
+              <div class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <button type="button" data-folder-toggle="folder-essays" class="flex items-center min-w-0 flex-1 text-left">
+                  <span class="w-4 h-4 mr-gutter-xs inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px] transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+                  </span>
+                  <span class="w-4 h-4 mr-gutter-sm inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">folder</span>
+                  </span>
+                  <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">随笔与草稿</span>
+                </button>
+                <button type="button" aria-label="随笔与草稿文件夹操作" data-popover-trigger="folder-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+              <ul id="folder-essays" hidden class="mt-0.5 pl-5 flex flex-col gap-0.5">
+                <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface">
+                  <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                    <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">description</span>
+                    </span>
+                    <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">十月阅读札记</span>
+                  </button>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Root-level Document -->
+            <li class="group flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <button type="button" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+                <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">description</span>
+                </span>
+                <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">年度书单与摘录</span>
+              </button>
+              <button type="button" aria-label="年度书单与摘录文稿操作" data-popover-trigger="doc-menu" class="opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">more_horiz</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom "最近删除" -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <button type="button" class="w-full inline-flex items-center justify-between px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-highest hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="w-4 h-4 inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+            </span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">最近删除</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">3</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Zone C: Central Single-Canvas WYSIWYG Editor (#FFFFFF) -->
+    <main class="flex-1 min-w-0 bg-light-surface-container-lowest flex flex-col justify-between">
+      <div>
+        <!-- Clean macOS Window Header (Subtle breadcrumb + quiet right toolbar icons, NO source/preview toggle) -->
+        <header class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <button type="button" aria-label="切换侧边栏" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dock_to_right</span>
+            </button>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">个人笔记</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">产品与设计</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="搜索文稿" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">search</span>
+            </button>
+            <button type="button" data-inspector-toggle aria-label="切换右侧检查器" aria-expanded="true" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_list_bulleted</span>
+            </button>
+            <button type="button" aria-label="更多文稿操作" data-popover-trigger="doc-menu" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">more_horiz</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Document Body Container (centered reading column + unified 56px left gutter) -->
+        <article class="w-full max-w-[78ch] mx-auto px-gutter-xl pt-section pb-20">
+
+          <!-- Document Title Area & Quiet Metadata (Aligned with document column, leaving 56px left gutter empty) -->
+          <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-baseline mb-section">
+            <div></div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 contenteditable="true" spellcheck="false" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance outline-none">极简写作与专注力</h1>
+              <div class="flex items-center gap-gutter-md text-light-on-surface-variant">
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1,280 字</span>
+                <span class="font-label text-label-sm text-light-outline" aria-hidden="true">·</span>
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">更新于 今天 09:42</span>
+              </div>
+            </div>
+          </div>
+
+        <!-- Section 1: H1 Heading + Section Body -->
+        <section id="heading-h1" class="flex flex-col gap-gutter-lg mb-section">
+          <!-- H1 Row with Gutter Badge + Fold Chevron -->
+          <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-center">
+            <div class="grid grid-cols-[14px_20px] md:grid-cols-[16px_28px] items-center justify-end gap-0.5 pr-1 md:pr-gutter-sm select-none">
+              <button type="button" data-heading-toggle="sec-1-body" aria-label="折叠或展开一级标题章节" class="col-span-2 grid grid-cols-subgrid items-center py-0.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[14px] inline-flex items-center justify-center" data-chevron aria-hidden="true">expand_more</span>
+                <span class="font-mono text-mono-sm text-center">H1</span>
+              </button>
+            </div>
+            <h2 contenteditable="true" spellcheck="false" class="font-headline text-headline-lg text-light-on-surface outline-none">核心原则与所见即所得</h2>
+          </div>
+
+          <div id="sec-1-body" class="flex flex-col gap-gutter-lg">
+            <!-- Clean Non-Focused Paragraph -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]">
+              <div></div>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose">
+                Markwise 始终坚持单一连续的实时预览画布。非聚焦的段落保持纯净的印刷级排版，不夹杂任何多余的源码符号，让作者像在纸张上一样平静思考。
+              </p>
+            </div>
+
+            <!-- Focused Paragraph Line: Clean left gutter + muted syntax markers without measure shift -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]" data-focused-line="true">
+              <div></div>
+              <p contenteditable="true" spellcheck="false" class="max-w-prose font-body text-body-lg text-light-on-surface text-pretty outline-none">当光标停留在某一行时，仅轻声浮现 <span class="syntax-marker text-light-on-surface-variant">**</span><strong class="font-semibold text-light-on-surface">行内强调</strong><span class="syntax-marker text-light-on-surface-variant">**</span>、<span class="syntax-marker text-light-on-surface-variant">*</span><em class="italic">斜体批注</em><span class="syntax-marker text-light-on-surface-variant">*</span> 与 <span class="syntax-marker text-light-on-surface-variant">`</span><code class="font-mono text-mono-md px-1.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">LivePreview</code><span class="syntax-marker text-light-on-surface-variant">`</span> 等语法标记，字号、行高与版心宽度纹丝不动。
+              </p>
+            </div>
+
+            <!-- Blockquote -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]">
+              <div></div>
+              <blockquote class="max-w-prose pl-gutter-lg border-l-2 border-light-outline-variant text-light-on-surface-variant font-body text-body-lg italic text-pretty">
+                「好的编辑工具应当在写作时隐去自身的存在，只在你需要整理结构时轻轻出现。」
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: H2 Heading + Task List + Code Block -->
+        <section id="heading-h2" class="flex flex-col gap-gutter-lg mb-section">
+          <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-center">
+            <div class="grid grid-cols-[14px_20px] md:grid-cols-[16px_28px] items-center justify-end gap-0.5 pr-1 md:pr-gutter-sm select-none">
+              <button type="button" data-heading-toggle="sec-2-body" aria-label="折叠或展开二级标题章节" class="col-span-2 grid grid-cols-subgrid items-center py-0.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[14px] inline-flex items-center justify-center" data-chevron aria-hidden="true">expand_more</span>
+                <span class="font-mono text-mono-sm text-center">H2</span>
+              </button>
+            </div>
+            <h3 contenteditable="true" spellcheck="false" class="font-headline text-headline-md text-light-on-surface outline-none">任务清单与代码块</h3>
+          </div>
+
+          <div id="sec-2-body" class="flex flex-col gap-gutter-lg">
+            <!-- Task List -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]">
+              <div></div>
+              <ul class="flex flex-col gap-gutter-sm max-w-prose">
+                <li class="flex items-center gap-gutter-sm">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+                  <span class="font-body text-body-lg text-light-on-surface-variant line-through">统一 56px 左侧边槽与标题折叠轴线</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+                  <span class="font-body text-body-lg text-light-on-surface">验证表格边槽操作菜单与行内编辑流畅度</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+                  <span class="font-body text-body-lg text-light-on-surface">补充「移动到…」文库路径选择器细节</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Fenced Code Block with Language Label & Copy Button -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]">
+              <div></div>
+              <div class="max-w-prose rounded-md border border-light-outline-variant/50 bg-light-surface-container-low overflow-hidden">
+                <div class="px-gutter-lg py-gutter-xs border-b border-light-outline-variant/40 flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">typescript</span>
+                  <button type="button" data-copy-code class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">复制</span>
+                  </button>
+                </div>
+                <pre class="p-gutter-lg overflow-x-auto font-mono text-mono-md text-light-on-surface"><code>const focusBlock = (line: EditorLine) =&gt; {
+  line.revealMarkers({ preserveMeasure: true });
+};</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: H3 Heading + Markdown Table + H4 Sub-Heading (H1-H6 Gutter Support) -->
+        <section id="heading-h3" class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-center">
+            <div class="grid grid-cols-[14px_20px] md:grid-cols-[16px_28px] items-center justify-end gap-0.5 pr-1 md:pr-gutter-sm select-none">
+              <button type="button" data-heading-toggle="sec-3-body" aria-label="折叠或展开三级标题章节" class="col-span-2 grid grid-cols-subgrid items-center py-0.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[14px] inline-flex items-center justify-center" data-chevron aria-hidden="true">expand_more</span>
+                <span class="font-mono text-mono-sm text-center">H3</span>
+              </button>
+            </div>
+            <h4 contenteditable="true" spellcheck="false" class="font-title text-title-md text-light-on-surface outline-none">元素渲染状态对照</h4>
+          </div>
+
+          <div id="sec-3-body" class="flex flex-col gap-gutter-lg">
+            <!-- Table Row with Compact Table Action Icon Aligned on Same Vertical Axis as H Badges -->
+            <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-start">
+              <div class="grid grid-cols-[14px_20px] md:grid-cols-[16px_28px] items-center justify-end gap-0.5 pr-1 md:pr-gutter-sm pt-gutter-sm select-none">
+                <div></div>
+                <button type="button" aria-label="表格操作菜单" data-popover-trigger="table-menu" data-table-gutter-btn class="inline-flex items-center justify-center w-5 h-5 md:w-7 md:h-6 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+                </button>
+              </div>
+
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" data-table-container class="w-full max-w-prose overflow-x-auto rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+                <table class="w-full border-collapse text-left">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-surface border-r border-light-outline-variant/40">
+                        <span data-design-text-token="label-lg">Markdown 元素</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-surface border-r border-light-outline-variant/40">
+                        <span data-design-text-token="label-lg">非聚焦态</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-surface">
+                        <span data-design-text-token="label-lg">聚焦行态</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/40">
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">标题 (H1–H6)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">纯净排版 + 边槽徽标</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md">显示淡色 # 标记</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">行内代码与强调</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">隐藏定界符</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md">保持行高不变显示标记</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">结构化表格</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant border-r border-light-outline-variant/40">
+                        <span data-design-text-token="body-md">细线网格呈现</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md">边槽提供行列快捷操作</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Compact H4 Subsection (Demonstrating H1-H6 Gutter Hierarchy) -->
+            <div id="heading-h4" class="flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr] items-center">
+                <div class="grid grid-cols-[14px_20px] md:grid-cols-[16px_28px] items-center justify-end gap-0.5 pr-1 md:pr-gutter-sm select-none">
+                  <button type="button" data-heading-toggle="sec-4-body" aria-label="折叠或展开四级标题章节" class="col-span-2 grid grid-cols-subgrid items-center py-0.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[14px] inline-flex items-center justify-center" data-chevron aria-hidden="true">expand_more</span>
+                    <span class="font-mono text-mono-sm text-center">H4</span>
+                  </button>
+                </div>
+                <h5 contenteditable="true" spellcheck="false" class="font-body text-body-lg font-medium text-light-on-surface outline-none">边槽与层级规范（支持 H1–H6）</h5>
+              </div>
+              <div id="sec-4-body" class="grid grid-cols-[44px_1fr] md:grid-cols-[56px_1fr]">
+                <div></div>
+                <p class="max-w-prose font-body text-body-md text-light-on-surface-variant text-pretty">
+                  从一级到六级标题（H1–H6）均共用同一条 56px 左侧边槽轴线，折叠箭头与层级徽标各司其职，展开或收起章节时正文版心始终保持稳定。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        </article>
+      </div>
+
+      <!-- Floating Bottom Formatting Capsule (Hovers above lower canvas edge, refined spacing & grouping) -->
+      <div class="sticky bottom-5 z-20 flex justify-center px-gutter-xl pb-5 pointer-events-none">
+        <div role="toolbar" aria-label="快捷格式工具栏" class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-[0_8px_24px_rgba(17,17,17,0.08)]">
+          <!-- Group 1: Inline Formatting -->
+          <div class="inline-flex items-center gap-0.5">
+            <button type="button" title="加粗" aria-label="加粗" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_bold</span>
+            </button>
+            <button type="button" title="斜体" aria-label="斜体" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_italic</span>
+            </button>
+            <button type="button" title="删除线" aria-label="删除线" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">strikethrough_s</span>
+            </button>
+            <button type="button" title="行内代码" aria-label="行内代码" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+            </button>
+            <button type="button" title="插入链接" aria-label="插入链接" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+            </button>
+          </div>
+
+          <span class="w-px h-4 bg-light-outline-variant mx-1.5" aria-hidden="true"></span>
+
+          <!-- Group 2: Blocks & Structure -->
+          <div class="inline-flex items-center gap-0.5">
+            <button type="button" title="引用块" aria-label="引用块" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_quote</span>
+            </button>
+            <button type="button" title="无序列表" aria-label="无序列表" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_list_bulleted</span>
+            </button>
+            <button type="button" title="任务清单" aria-label="任务清单" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_box</span>
+            </button>
+            <button type="button" title="代码块" aria-label="代码块" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">data_object</span>
+            </button>
+            <button type="button" title="插入表格" aria-label="插入表格" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+            </button>
+            <button type="button" title="折叠或展开当前章节" aria-label="折叠或展开当前章节" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_less</span>
+            </button>
+          </div>
+
+          <span class="w-px h-4 bg-light-outline-variant mx-1.5" aria-hidden="true"></span>
+
+          <!-- Group 3: History -->
+          <div class="inline-flex items-center gap-0.5">
+            <button type="button" title="撤销" aria-label="撤销" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+            </button>
+            <button type="button" title="重做" aria-label="重做" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Zone D: Expanded Quiet Right Inspector Panel (240px wide, #F7F7F7, 0.5pt hairline #E2E2E2) -->
+    <aside id="doc-inspector" aria-label="文稿检查器" class="min-h-[1024px] w-[240px] shrink-0 bg-light-surface-container-low border-l border-light-outline-variant flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Inspector Header -->
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">检查器</span>
+        <button type="button" data-inspector-toggle aria-label="收起检查器" class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Section 1: 文档大纲 -->
+        <section aria-label="文档大纲" class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">文档大纲</span>
+          <nav class="flex flex-col gap-0.5">
+            <a href="#heading-h1" class="flex items-center gap-gutter-sm px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant w-5 shrink-0">H1</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">核心原则与所见即所得</span>
+            </a>
+            <a href="#heading-h2" class="flex items-center gap-gutter-sm pl-4 pr-gutter-sm py-1 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm w-5 shrink-0">H2</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">任务清单与代码块</span>
+            </a>
+            <a href="#heading-h3" class="flex items-center gap-gutter-sm pl-6 pr-gutter-sm py-1 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm w-5 shrink-0">H3</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">元素渲染状态对照</span>
+            </a>
+            <a href="#heading-h4" class="flex items-center gap-gutter-sm pl-8 pr-gutter-sm py-1 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm w-5 shrink-0">H4</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">边槽与层级规范</span>
+            </a>
+          </nav>
+        </section>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- Section 2: 文档统计 -->
+        <section aria-label="文档统计" class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">文档统计</span>
+          <dl class="flex flex-col gap-gutter-xs px-gutter-xs">
+            <div class="flex items-center justify-between py-0.5">
+              <dt class="font-body text-body-md text-light-on-surface-variant">字数</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums">1,280</dd>
+            </div>
+            <div class="flex items-center justify-between py-0.5">
+              <dt class="font-body text-body-md text-light-on-surface-variant">字符数</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums">1,642</dd>
+            </div>
+            <div class="flex items-center justify-between py-0.5">
+              <dt class="font-body text-body-md text-light-on-surface-variant">预计阅读</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums">4 分钟</dd>
+            </div>
+            <div class="flex items-center justify-between py-0.5">
+              <dt class="font-body text-body-md text-light-on-surface-variant">标题 / 表格</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums">4 / 1</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- Section 3: 外观设置 -->
+        <section aria-label="外观设置" class="flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">外观设置</span>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant">画布主题</span>
+            <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md bg-light-surface-container border border-light-outline-variant" data-segmented-group="inspector-theme">
+              <button type="button" data-segmented-item aria-pressed="true" class="py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">纯白</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">浅灰</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">夜间</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant">正文字体</span>
+            <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md bg-light-surface-container border border-light-outline-variant" data-segmented-group="inspector-font">
+              <button type="button" data-segmented-item aria-pressed="true" class="py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">无衬线</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">衬线</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">等宽</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-0.5">
+            <span class="font-body text-body-md text-light-on-surface-variant">阅读版心</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">74 ch</span>
+          </div>
+
+          <label class="flex items-center justify-between cursor-pointer py-0.5">
+            <span class="font-body text-body-md text-light-on-surface-variant">聚焦显示语法标记</span>
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+          </label>
+        </section>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Interactive Native-Style Context Popover (Closed by default; opens when clicking any "..." or table gutter icon) -->
+  <div id="active-popover" hidden role="menu" class="fixed z-50 w-48 p-gutter-xs rounded-lg bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-lg"></div>
+
+  <!-- Interactive Monochrome Settings Modal (Closed by default; opens when clicking "设置") -->
+  <div id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/15 backdrop-blur-[2px] p-gutter-xl">
+    <div class="w-full max-w-[460px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[17px] text-light-on-surface" aria-hidden="true">settings</span>
+          <h2 id="settings-modal-title" class="font-title text-title-md text-light-on-surface">设置</h2>
+        </div>
+        <button type="button" data-settings-close aria-label="关闭设置" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Appearance / Theme -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">外观与主题</span>
+          <div class="grid grid-cols-3 gap-gutter-sm" data-segmented-group="theme">
+            <button type="button" data-segmented-item aria-pressed="true" class="px-gutter-md py-gutter-sm rounded-md border border-light-on-surface bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">纯白纸张</button>
+            <button type="button" data-segmented-item aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">极简浅灰</button>
+            <button type="button" data-segmented-item aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">夜间墨黑</button>
+          </div>
+        </div>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- Typography Preferences -->
+        <div class="flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">排版偏好</span>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface">正文字体</span>
+            <div class="inline-flex items-center p-0.5 rounded-md bg-light-surface-container border border-light-outline-variant" data-segmented-group="font">
+              <button type="button" data-segmented-item aria-pressed="true" class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">无衬线</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">衬线体</button>
+              <button type="button" data-segmented-item aria-pressed="false" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">等宽</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface">阅读版心宽度</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">74 ch · 舒适</span>
+          </div>
+        </div>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- WYSIWYG Editing Preferences -->
+        <div class="flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">实时预览编辑</span>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-body text-body-md text-light-on-surface">聚焦行轻显语法标记</span>
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-body text-body-md text-light-on-surface">显示左侧标题折叠边槽</span>
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Monochrome Library Info Modal (Closed by default; opens when clicking "ⓘ" or "目录与简介") -->
+  <div id="library-info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="library-info-modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/15 backdrop-blur-[2px] p-gutter-xl">
+    <div class="w-full max-w-[460px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[17px] text-light-on-surface" aria-hidden="true">book_2</span>
+          <h2 id="library-info-modal-title" class="font-title text-title-md text-light-on-surface">个人笔记 · 文库信息</h2>
+        </div>
+        <button type="button" data-library-info-close aria-label="关闭文库信息" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Storage Mode -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">存储方式</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">folder_open</span>
+            <span class="font-body text-body-md font-medium text-light-on-surface">本地存储（文件夹）</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+            以标准 .md 文件与子文件夹保存在选定的本地目录中，可被外部工具直接访问，卸载应用不会删除文件。
+          </p>
+        </div>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- Folder Location -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本地文件夹位置</span>
+          <div class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+            ~/Documents/Markwise/个人笔记
+          </div>
+        </div>
+
+        <div class="border-t border-light-outline-variant"></div>
+
+        <!-- Independent Sync Status -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">同步状态</span>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface">同步</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">不同步（仅本机）</span>
+          </div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">
+            本地存储与数据库存储的同步状态相互独立；如需多端自动同步，可在新建文库时选择数据库存储并开启 iCloud。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MENUS = {
+        'add-menu': [
+          { label: '新建文稿' },
+          { label: '新建文件夹' }
+        ],
+        'library-menu': [
+          { label: '新建库' },
+          { label: '重命名库' },
+          { label: '目录与简介' },
+          { divider: true },
+          { label: '移除库', destructive: true }
+        ],
+        'folder-menu': [
+          { label: '新建文稿' },
+          { label: '新建子文件夹' },
+          { label: '重命名' },
+          { label: '移动到...' },
+          { divider: true },
+          { label: '删除文件夹', destructive: true }
+        ],
+        'doc-menu': [
+          { label: '重命名' },
+          { label: '移动到...' },
+          { label: '复制副本' },
+          { label: '导出' },
+          { divider: true },
+          { label: '删除文稿', destructive: true }
+        ],
+        'table-menu': [
+          { section: '表头' },
+          { label: '首行作为表头' },
+          { divider: true },
+          { section: '行操作' },
+          { label: '在上方插入行' },
+          { label: '在下方插入行' },
+          { label: '删除当前行', destructive: true },
+          { divider: true },
+          { section: '列操作' },
+          { label: '在左侧插入列' },
+          { label: '在右侧插入列' },
+          { label: '删除当前列', destructive: true },
+          { divider: true },
+          { section: '整表' },
+          { label: '复制表格 (Markdown)' },
+          { label: '删除整张表格', destructive: true }
+        ]
+      };
+
+      const popover = document.getElementById('active-popover');
+      let currentTrigger = null;
+
+      const tableGutterBtn = document.querySelector('[data-table-gutter-btn]');
+      const tableContainer = document.querySelector('[data-table-container]');
+
+      function setTableContextActive(active) {
+        if (tableGutterBtn) {
+          tableGutterBtn.classList.toggle('bg-light-surface-container', active);
+          tableGutterBtn.classList.toggle('text-light-on-surface', active);
+        }
+        if (tableContainer) {
+          tableContainer.classList.toggle('border-light-on-surface/40', active);
+          tableContainer.classList.toggle('border-light-outline-variant/60', !active);
+        }
+      }
+
+      function closePopover(restoreFocus) {
+        if (popover.hasAttribute('hidden')) return;
+        const triggerToFocus = restoreFocus ? currentTrigger : null;
+        popover.setAttribute('hidden', '');
+        currentTrigger = null;
+        setTableContextActive(false);
+        if (triggerToFocus && typeof triggerToFocus.focus === 'function') {
+          triggerToFocus.focus();
+        }
+      }
+
+      function positionPopover(trigger) {
+        const rect = trigger.getBoundingClientRect();
+        const popW = popover.offsetWidth || 192;
+        const popH = popover.offsetHeight || 220;
+        const spaceBelow = window.innerHeight - rect.bottom - 12;
+        const top = spaceBelow >= popH || rect.top < popH
+          ? Math.min(rect.bottom + 6, window.innerHeight - popH - 12)
+          : Math.max(12, rect.top - popH - 6);
+        const left = Math.min(Math.max(12, rect.left), window.innerWidth - popW - 12);
+        popover.style.top = top + 'px';
+        popover.style.left = left + 'px';
+      }
+
+      document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-popover-trigger]');
+        if (trigger) {
+          e.stopPropagation();
+          if (currentTrigger === trigger && !popover.hasAttribute('hidden')) {
+            closePopover(false);
+            return;
+          }
+          const type = trigger.getAttribute('data-popover-trigger');
+          setTableContextActive(type === 'table-menu');
+          const items = MENUS[type] || [];
+          popover.innerHTML = items.map(function (item) {
+            if (item.divider) {
+              return '<div role="separator" class="my-gutter-xs border-t border-light-outline-variant/50"></div>';
+            }
+            if (item.section) {
+              return '<div class="px-gutter-sm pt-1 pb-0.5 font-label text-label-sm text-light-on-surface-variant">' + item.section + '</div>';
+            }
+            const colorCls = item.destructive
+              ? 'text-light-error'
+              : 'text-light-on-surface';
+            return '<button type="button" role="menuitem" class="w-full text-left flex items-center px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-surface-container focus:bg-light-surface-container focus:outline-none font-body text-body-md ' + colorCls + '">' + item.label + '</button>';
+          }).join('');
+
+          popover.removeAttribute('hidden');
+          positionPopover(trigger);
+          currentTrigger = trigger;
+          return;
+        }
+
+        if (popover.contains(e.target) && e.target.closest('[role="menuitem"]')) {
+          closePopover(false);
+          return;
+        }
+
+        if (!popover.contains(e.target)) {
+          closePopover(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (popover.hasAttribute('hidden')) return;
+        const menuItems = Array.from(popover.querySelectorAll('[role="menuitem"]'));
+        if (!menuItems.length) return;
+        const activeIdx = menuItems.indexOf(document.activeElement);
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePopover(true);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = activeIdx < menuItems.length - 1 ? activeIdx + 1 : 0;
+          menuItems[next].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = activeIdx > 0 ? activeIdx - 1 : menuItems.length - 1;
+          menuItems[prev].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          menuItems[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          menuItems[menuItems.length - 1].focus();
+        }
+      });
+
+      // Focus-only syntax markers on [data-focused-line]
+      document.querySelectorAll('[data-focused-line]').forEach(function (row) {
+        const editable = row.querySelector('[contenteditable]');
+        if (!editable) return;
+        editable.addEventListener('focus', function () {
+          row.setAttribute('data-focused-line', 'true');
+        });
+        editable.addEventListener('blur', function () {
+          row.setAttribute('data-focused-line', 'false');
+        });
+      });
+
+      // Right Inspector panel toggle
+      const inspectorPanel = document.getElementById('doc-inspector');
+      const headerInspectorBtn = document.querySelector('header [data-inspector-toggle]');
+      document.querySelectorAll('[data-inspector-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!inspectorPanel) return;
+          const isHidden = inspectorPanel.hasAttribute('hidden');
+          if (isHidden) {
+            inspectorPanel.removeAttribute('hidden');
+          } else {
+            inspectorPanel.setAttribute('hidden', '');
+          }
+          if (headerInspectorBtn) {
+            headerInspectorBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            headerInspectorBtn.classList.toggle('bg-light-surface-container', isHidden);
+            headerInspectorBtn.classList.toggle('text-light-on-surface', isHidden);
+            headerInspectorBtn.classList.toggle('text-light-on-surface-variant', !isHidden);
+          }
+        });
+      });
+
+      // Settings modal open/close & segmented controls
+      const settingsModal = document.getElementById('settings-modal');
+      document.querySelectorAll('[data-settings-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closePopover();
+          if (settingsModal) settingsModal.removeAttribute('hidden');
+        });
+      });
+      document.querySelectorAll('[data-settings-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (settingsModal) settingsModal.setAttribute('hidden', '');
+        });
+      });
+      if (settingsModal) {
+        settingsModal.addEventListener('click', function (e) {
+          if (e.target === settingsModal) settingsModal.setAttribute('hidden', '');
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && settingsModal && !settingsModal.hasAttribute('hidden')) {
+          settingsModal.setAttribute('hidden', '');
+        }
+        if (e.key === 'Escape' && libraryInfoModal && !libraryInfoModal.hasAttribute('hidden')) {
+          libraryInfoModal.setAttribute('hidden', '');
+        }
+      });
+
+      // Library Info modal open/close
+      const libraryInfoModal = document.getElementById('library-info-modal');
+      document.querySelectorAll('[data-library-info-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closePopover();
+          if (libraryInfoModal) libraryInfoModal.removeAttribute('hidden');
+        });
+      });
+      document.querySelectorAll('[data-library-info-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (libraryInfoModal) libraryInfoModal.setAttribute('hidden', '');
+        });
+      });
+      if (libraryInfoModal) {
+        libraryInfoModal.addEventListener('click', function (e) {
+          if (e.target === libraryInfoModal) libraryInfoModal.setAttribute('hidden', '');
+        });
+      }
+      document.querySelectorAll('[data-segmented-group]').forEach(function (group) {
+        const isThemeGroup = group.getAttribute('data-segmented-group') === 'theme';
+        group.querySelectorAll('[data-segmented-item]').forEach(function (item) {
+          item.addEventListener('click', function () {
+            group.querySelectorAll('[data-segmented-item]').forEach(function (sibling) {
+              const active = sibling === item;
+              sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+              if (isThemeGroup) {
+                sibling.classList.toggle('border-light-on-surface', active);
+                sibling.classList.toggle('bg-light-surface-container', active);
+                sibling.classList.toggle('text-light-on-surface', active);
+                sibling.classList.toggle('border-light-outline-variant', !active);
+                sibling.classList.toggle('bg-light-surface-container-lowest', !active);
+                sibling.classList.toggle('text-light-on-surface-variant', !active);
+              } else {
+                sibling.classList.toggle('bg-light-surface-container-lowest', active);
+                sibling.classList.toggle('text-light-on-surface', active);
+                sibling.classList.toggle('text-light-on-surface-variant', !active);
+              }
+            });
+          });
+        });
+      });
+
+      // Collapsible sidebar folders
+      document.querySelectorAll('[data-folder-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-folder-toggle'));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (!target) return;
+          const isHidden = target.hasAttribute('hidden');
+          if (isHidden) {
+            target.removeAttribute('hidden');
+            if (icon) icon.textContent = 'expand_more';
+          } else {
+            target.setAttribute('hidden', '');
+            if (icon) icon.textContent = 'chevron_right';
+          }
+        });
+      });
+
+      // Collapsible heading sections in gutter
+      document.querySelectorAll('[data-heading-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-heading-toggle'));
+          const chevron = btn.querySelector('[data-chevron]');
+          if (!target) return;
+          const isHidden = target.hasAttribute('hidden');
+          if (isHidden) {
+            target.removeAttribute('hidden');
+            if (chevron) chevron.textContent = 'expand_more';
+          } else {
+            target.setAttribute('hidden', '');
+            if (chevron) chevron.textContent = 'chevron_right';
+          }
+        });
+      });
+
+      // Copy code button feedback
+      document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const label = btn.querySelector('[data-design-text-token="label-sm"]');
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = '已复制';
+            setTimeout(function () { label.textContent = orig; }, 1200);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
