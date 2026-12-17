@@ -11,6 +11,7 @@
     A10000000000000000000002 /* EditorHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* EditorHostView.swift */; };
     A10000000000000000000005 /* EditorWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* EditorWebView.swift */; };
     A10000000000000000000006 /* EditorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* EditorBridge.swift */; };
+    A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* EditorSessionCoordinator.swift */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
 /* End PBXBuildFile section */
 
@@ -19,6 +20,7 @@
     A20000000000000000000002 /* EditorHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorHostView.swift; sourceTree = "<group>"; };
     A20000000000000000000005 /* EditorWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWebView.swift; sourceTree = "<group>"; };
     A20000000000000000000006 /* EditorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorBridge.swift; sourceTree = "<group>"; };
+    A20000000000000000000007 /* EditorSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSessionCoordinator.swift; sourceTree = "<group>"; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -86,6 +88,7 @@
       sourceTree = "<group>";
       children = (
         A20000000000000000000006 /* EditorBridge.swift */,
+        A20000000000000000000007 /* EditorSessionCoordinator.swift */,
       );
     };
     A50000000000000000000005 /* Resources */ = {
@@ -169,6 +172,7 @@
         A10000000000000000000002 /* EditorHostView.swift in Sources */,
         A10000000000000000000005 /* EditorWebView.swift in Sources */,
         A10000000000000000000006 /* EditorBridge.swift in Sources */,
+        A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */,
       );
       runOnlyForDeploymentPostprocessing = 0;
     };
