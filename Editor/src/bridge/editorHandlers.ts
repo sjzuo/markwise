@@ -3,11 +3,23 @@ import { nativeBridgeRouter, onNativeMessage } from "./router.ts";
 export type EditorBridgeTarget = {
   focus: () => void;
   setReadOnly: (readOnly: boolean) => void;
+  loadDocument: (payload: Record<string, unknown>) => string;
+  setDocumentVersion: (documentId: string, version: number) => void;
 };
 
 export function registerEditorBridgeHandlers(
   target: EditorBridgeTarget,
 ): () => void {
+  const removeLoad = onNativeMessage("doc.load", (payload) => {
+    const documentId = target.loadDocument(payload);
+    const version = payload.version;
+    if (typeof version !== "number" || !Number.isSafeInteger(version) || version < 0) {
+      throw new Error("BAD_REQUEST");
+    }
+    target.setDocumentVersion(documentId, version);
+    return { ok: true };
+  });
+
   const removeFocus = onNativeMessage("editor.focus", (payload) => {
     if (Object.keys(payload).length !== 0) {
       throw new Error("BAD_REQUEST");
@@ -26,6 +38,7 @@ export function registerEditorBridgeHandlers(
   });
 
   return () => {
+    removeLoad();
     removeFocus();
     removeReadOnly();
   };
