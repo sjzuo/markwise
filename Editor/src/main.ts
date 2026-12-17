@@ -32,7 +32,7 @@ const initialDocument = [
 const readOnlyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
 let baseVersion = 0;
-const onContentUpdate = createContentChangeHandler(
+const contentSync = createContentChangeHandler(
   () => ({ documentId: activeDocumentId, baseVersion }),
   version => { baseVersion = version; },
 );
@@ -47,7 +47,7 @@ const state = EditorState.create({
     taskList,
     codeBlocks,
     headingGutterExtension,
-    EditorView.updateListener.of(onContentUpdate),
+    EditorView.updateListener.of(contentSync.onUpdate),
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.theme({
@@ -82,17 +82,36 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     });
   },
   loadDocument: payload => {
-    const documentId = applyDocumentLoad(view, payload);
-    if (typeof payload.readOnly === "boolean") {
-      view.dispatch({ effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly)) });
-    }
-    activeDocumentId = documentId;
-    return documentId;
+    const loaded = applyDocumentLoad(
+      text => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } }),
+      payload,
+    );
+    view.dispatch({
+      effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
+    });
+    activeDocumentId = loaded.documentId;
+    baseVersion = loaded.version;
+    contentSync.setBaseText(loaded.text);
+    return loaded.documentId;
   },
   setDocumentVersion: (documentId, version) => {
     if (activeDocumentId !== documentId) throw new Error("BAD_REQUEST");
     baseVersion = version;
   },
+});
+
+const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()).catch(() => undefined);
+
+window.addEventListener("blur", commitCurrentDocument);
+window.addEventListener("pagehide", commitCurrentDocument);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") commitCurrentDocument();
+});
+window.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+    commitCurrentDocument();
+  }
 });
 
 void sendNativeEvent("editor.ready", {
