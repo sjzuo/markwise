@@ -1,12 +1,32 @@
 import SwiftUI
 import WebKit
+import MarkwiseCore
 
 struct EditorWebView: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
-        let bridge = EditorBridge()
+        let initialText = [
+            "# 欢迎使用 Markwise",
+            "",
+            "这是一个单画布 Markdown 编辑器技术验证版本。",
+            "",
+            "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
+            "",
+            "## 开始写作",
+            "",
+            "- 输入 Markdown 内容",
+            "- 使用标准编辑快捷键",
+            "- 验证中文输入法与光标行为"
+        ].joined(separator: "\\n")
+        let snapshot = EditorDocumentSnapshot(
+            id: EditorDocumentID(),
+            title: "欢迎使用 Markwise",
+            text: initialText
+        )
+        let sessionCoordinator = EditorSessionCoordinator(snapshot: snapshot)
+        let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
         configuration.userContentController.addScriptMessageHandler(
             bridge,
             contentWorld: .page,
