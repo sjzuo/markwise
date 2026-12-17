@@ -57,7 +57,7 @@ xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug 
 - 新增跨平台 Library / LibraryID / LibraryStorageKind 领域类型与创建请求校验。
 - 新增 LibraryRepository 抽象与 CreateLibrary 用例：库名去空白、非法路径字符校验、大小写不敏感重名检查；本地文件夹库必须携带安全书签，数据库库不得携带文件夹授权。
 - 新增 macOS SwiftData LibraryRecord 与本机数据库 Repository；当前配置明确使用本地 store（CloudKit disabled），不提前启用同步。
-- 新增应用级 CloudSyncSettings 模型与持久化记录，默认 OFF，不再把同步开关放在 Library 上。
+- 新增应用级 CloudSyncSettings 值类型，并将全局开关默认 OFF 持久化到本机 UserDefaults（不放入 CloudKit 数据模型，避免设置控制其自身同步容器的循环依赖）。
 - 新增本地文件夹授权服务：校验目录、写权限、书签及与已有本地库根目录的重叠。
 - 新建库 UI 尚未接入；等待用户明日优化 UI 后再接入，不在本阶段擅自改 UI。
 - CI 与 macOS 编译结果以本阶段最新 HEAD 对应的 Actions run 为准；尚未完成人机交互验收。
