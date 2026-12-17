@@ -215,3 +215,25 @@ body {
   font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   user-select: none;
 }
+
+
+.cm-code-block-header {
+  justify-content: space-between;
+  gap: 12px;
+}
+.cm-code-block-copy {
+  appearance: none;
+  border: 1px solid var(--md-color-outline-subtle, rgba(90, 86, 78, 0.2));
+  border-radius: 4px;
+  padding: 2px 8px;
+  background: transparent;
+  color: inherit;
+  font: 11px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+}
+.cm-code-block-copy:hover:not(:disabled) {
+  background: var(--md-color-fill-hover, rgba(0, 0, 0, 0.055));
+}
+.cm-code-block-copy:disabled { cursor: default; opacity: 0.65; }
+.cm-code-block-copy[data-state="success"] { color: var(--md-color-success, #36835a); }
+.cm-code-block-copy[data-state="error"] { color: var(--md-color-danger, #b94a48); }
