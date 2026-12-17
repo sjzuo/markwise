@@ -1,4 +1,4 @@
-import { BRIDGE_CHANNEL_PATTERN, BRIDGE_REQUEST_ID_PATTERN } from "./protocol";
+import { BRIDGE_CHANNEL_PATTERN, BRIDGE_REQUEST_ID_PATTERN } from "./protocol.ts";
 
 export type NativeMessage = {
   v: 1;
