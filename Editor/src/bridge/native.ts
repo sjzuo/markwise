@@ -28,7 +28,7 @@ export class NativeBridgeError extends Error {
   }
 }
 
-type NativeReply = { ok: true };
+export type NativeReply = { ok: true; contentRevision?: number };
 type WebKitBridgeHandler = {
   postMessage(message: BridgeEnvelope): Promise<NativeReply>;
 };
@@ -107,7 +107,7 @@ export async function requestNative<T = NativeReply>(
 export async function sendNativeEvent(
   channel: string,
   payload: Record<string, unknown> = {},
-): Promise<void> {
+): Promise<NativeReply> {
   if (!BRIDGE_CHANNEL_PATTERN.test(channel)) {
     throw new NativeBridgeError("BAD_REQUEST", "Invalid bridge channel");
   }
@@ -130,5 +130,9 @@ export async function sendNativeEvent(
     ts: Date.now(),
     payload,
   };
-  await handler.postMessage(envelope);
+  const reply = await handler.postMessage(envelope);
+  if (!reply || reply.ok !== true) {
+    throw new NativeBridgeError("INTERNAL", "Native event was not acknowledged");
+  }
+  return reply;
 }
