@@ -12,7 +12,7 @@ final class SwiftDataLibraryRepository: LibraryRepository {
 
     func fetchLibraries() async throws -> [Library] {
         let records = try context.fetch(FetchDescriptor<LibraryRecord>(
-            sortBy: [SortDescriptor(\\.createdAt)]
+            sortBy: [SortDescriptor(\.createdAt)]
         ))
         return records.compactMap { $0.value() }
     }
