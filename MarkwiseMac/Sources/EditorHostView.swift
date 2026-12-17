@@ -72,7 +72,7 @@ private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
               let version = envelope["v"] as? Int, version == 1,
               let type = envelope["type"] as? String, type == "request",
               let id = envelope["id"] as? String,
-              id.range(of: #"^[0-9a-fA-F]{16}$"#, options: .regularExpression) != nil,
+              id.range(of: #"^[0-9a-f]{16}$"#, options: .regularExpression) != nil,
               let channel = envelope["channel"] as? String,
               channel.range(of: #"^[a-z]+(?:\.[a-z]+)*$"#, options: .regularExpression) != nil,
               let timestamp = envelope["ts"] as? Double,
