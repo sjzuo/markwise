@@ -1,14 +1,15 @@
 import { syntaxTree } from "@codemirror/language";
 import { EditorState, type Range } from "@codemirror/state";
 import { Decoration, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from "@codemirror/view";
+import { requestNative } from "./bridge/native";
 
 class CodeBlockHeaderWidget extends WidgetType {
-  constructor(readonly language: string) {
+  constructor(readonly language: string, readonly code: string) {
     super();
   }
 
   eq(other: CodeBlockHeaderWidget): boolean {
-    return this.language === other.language;
+    return this.language === other.language && this.code === other.code;
   }
 
   toDOM(): HTMLElement {
@@ -17,13 +18,37 @@ class CodeBlockHeaderWidget extends WidgetType {
     const label = document.createElement("span");
     label.className = "cm-code-block-language";
     label.textContent = this.language || "text";
-    header.append(label);
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "cm-code-block-copy";
+    copy.textContent = "复制";
+    copy.setAttribute("aria-label", "复制代码");
+    copy.addEventListener("mousedown", event => event.preventDefault());
+    copy.addEventListener("click", async event => {
+      event.preventDefault(); event.stopPropagation(); copy.disabled = true;
+      try {
+        await requestNative("codeblock.copy", { text: this.code, language: this.language });
+        copy.textContent = "已复制"; copy.dataset.state = "success";
+      } catch {
+        copy.textContent = "复制失败"; copy.dataset.state = "error";
+      } finally {
+        window.setTimeout(() => { copy.textContent = "复制"; copy.dataset.state = ""; copy.disabled = false; }, 1400);
+      }
+    });
+    header.append(label, copy);
     return header;
   }
 
   ignoreEvent(): boolean {
     return true;
   }
+}
+
+function extractCode(fencedText: string): string {
+  const lines = fencedText.split("\n");
+  if (lines.length) lines.shift();
+  if (lines.length && /^ {0,3}(?:\\x60{3,}|~{3,})\\s*$/.test(lines[lines.length - 1])) lines.pop();
+  return lines.join("\n");
 }
 
 function buildCodeBlockDecorations(state: EditorState): Range<Decoration>[] {
@@ -61,7 +86,7 @@ function buildCodeBlockDecorations(state: EditorState): Range<Decoration>[] {
 
       decorations.push(
         Decoration.widget({
-          widget: new CodeBlockHeaderWidget(info),
+          widget: new CodeBlockHeaderWidget(info, extractCode(text)),
           side: -1,
           block: true,
         }).range(firstLine.from),
