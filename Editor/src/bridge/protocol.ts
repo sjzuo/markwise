@@ -18,7 +18,7 @@ export const BRIDGE_PROTOCOL_VERSION = 1 as const;
 export const MAX_BRIDGE_PAYLOAD_BYTES = 2 * 1024 * 1024;
 export const DEFAULT_BRIDGE_TIMEOUT_MS = 3000;
 export const DOCUMENT_LOAD_TIMEOUT_MS = 8000;
-export const BRIDGE_CHANNEL_PATTERN = /^[a-z]+(?:\\.[a-zA-Z]+)+$/;
+export const BRIDGE_CHANNEL_PATTERN = /^[a-z]+(?:\.[a-zA-Z]+)+$/;
 export const BRIDGE_REQUEST_ID_PATTERN = /^[0-9a-f]{16}$/;
 
 export function serializedPayloadSize(payload: Record<string, unknown>): number {
