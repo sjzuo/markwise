@@ -1,11 +1,11 @@
-# 文件支撑库：索引、读写与安全
+# 本地文件夹库：索引、读写与安全
 
 > 状态：Draft · 平台差异与文件协调策略待实现验证
 > 来源：v1.1.2 ADR-12、§2.7、§3.4.1、§3.8、§6.4、M0 T0.6 / M2.4 / M2.7、R-06
 
 ## 1. 内容真相与目录契约
 
-本地文件夹库与 iCloud Drive 文件夹库均以根目录内的 Markdown 文件为正文唯一真相；SwiftData 只保存索引、元数据与可重建缓存。单文件外部链接是另一种模式，不得与文件支撑库的 relativePath 混用。
+本地文件夹库以用户指定的本地根目录内 Markdown 文件为正文唯一真相；Markwise 不为此模式提供 iCloud 同步。用户自行将目录放入 iCloud Drive 或其他同步盘不属于 Markwise 的同步保证范围。SwiftData 只保存索引、元数据与可重建缓存。单文件外部链接是另一种模式，不得与文件支撑库的 relativePath 混用。
 
 目录约定：
 ~~~text
@@ -62,9 +62,9 @@ LibraryRoot/
 |---|---|---|
 | macOS 本地目录 | FSEvents 或目录扫描 | 需处理事件合并、重命名与目录重挂载 |
 | iOS/iPadOS 本地目录 | NSFilePresenter 或前后台扫描 | 需确认授权范围和外部编辑器可见性 |
-| iCloud Drive | NSMetadataQuery + 文件协调 | 元数据发现与文件内容下载是不同阶段 |
+| 外部同步盘（用户自行配置） | 由对应 File Provider / 同步工具处理 | 不属于 Markwise 同步能力；必须防范外部竞争写入 |
 
-Apple 的 iCloud 文档示例说明，iOS 端应通过 NSMetadataQuery 发现 iCloud 容器文档；元数据已同步时文件数据可能尚未落到本地。文件访问应采用 NSFileCoordinator / NSFilePresenter 协调，并避免阻塞主线程。
+本地文件夹库不把 iCloud Drive 作为独立后端。若用户自行把目录放入 iCloud Drive 或其他同步盘，Markwise 仅按普通外部目录处理，不承诺同步时序或冲突语义；仍须采用文件协调并避免阻塞主线程。
 
 ## 6. .markwise 侧车文件
 
@@ -80,7 +80,7 @@ Apple 的 iCloud 文档示例说明，iOS 端应通过 NSMetadataQuery 发现 iC
 ## 8. 验收
 
 - [ ] macOS / iOS / iPadOS 书签授权、撤销、stale 与重新授权。
-- [ ] iCloud 文件元数据已到但内容未下载、离线、低磁盘空间。
+- [ ] 用户自行配置的外部同步盘出现文件暂不可用、离线或低磁盘空间时的安全降级。
 - [ ] 与 VS Code / Obsidian / Git 同时修改同一文件。
 - [ ] 文件被重命名、移动、删除、软链接指向库外。
 - [ ] 扫描期间目录被移动、权限被撤销、查询重新 gather。
