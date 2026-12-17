@@ -1,5 +1,5 @@
 import { syntaxTree } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
+import { EditorState, type Range } from "@codemirror/state";
 import { Decoration, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from "@codemirror/view";
 
 class TaskCheckboxWidget extends WidgetType {
@@ -38,7 +38,7 @@ class TaskCheckboxWidget extends WidgetType {
 }
 
 function taskDecorations(state: EditorState) {
-  const ranges = [];
+  const ranges: Range<Decoration>[] = [];
   const tree = syntaxTree(state);
 
   tree.iterate({
