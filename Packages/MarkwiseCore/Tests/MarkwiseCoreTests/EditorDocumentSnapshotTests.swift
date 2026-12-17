@@ -121,6 +121,7 @@ final class EditorDocumentSnapshotTests: XCTestCase {
     func testContentIntegrityMatchesStandardCRC32Vector() {
         XCTAssertEqual(EditorContentIntegrity.crc32Hex("123456789"), "cbf43926")
         XCTAssertEqual(EditorContentIntegrity.crc32Hex(""), "00000000")
+        XCTAssertEqual(EditorContentIntegrity.crc32Hex("A😀中"), "2ee4da26")
         XCTAssertTrue(EditorContentIntegrity.isValidCRC32("cbf43926"))
         XCTAssertFalse(EditorContentIntegrity.isValidCRC32("CBF43926"))
         XCTAssertFalse(EditorContentIntegrity.isValidCRC32("123"))
