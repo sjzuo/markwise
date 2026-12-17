@@ -1,0 +1,94 @@
+import Foundation
+import XCTest
+@testable import MarkwiseCore
+
+private actor InMemoryLibraryRepository: LibraryRepository {
+    private var libraries: [Library] = []
+
+    func fetchLibraries() async throws -> [Library] {
+        libraries
+    }
+
+    func insert(_ library: Library) async throws {
+        libraries.append(library)
+    }
+}
+
+final class LibraryCreationTests: XCTestCase {
+    func testCreatesDatabaseLibraryWithoutPerLibrarySyncSetting() async throws {
+        let repository = InMemoryLibraryRepository()
+        let create = CreateLibrary(repository: repository)
+
+        let library = try await create.execute(
+            LibraryCreationRequest(name: "  Research  ", storageKind: .database)
+        )
+
+        XCTAssertEqual(library.name, "Research")
+        XCTAssertEqual(library.storageKind, .database)
+        XCTAssertNil(library.rootBookmark)
+        XCTAssertNil(library.displayPath)
+        XCTAssertFalse(CloudSyncSettings().isEnabled)
+    }
+
+    func testCreatesLocalFolderLibraryWithBookmark() async throws {
+        let repository = InMemoryLibraryRepository()
+        let create = CreateLibrary(repository: repository)
+
+        let library = try await create.execute(
+            LibraryCreationRequest(
+                name: "Archive",
+                storageKind: .localFolder,
+                rootBookmark: Data([1, 2, 3]),
+                displayPath: "/Users/example/Archive"
+            )
+        )
+
+        XCTAssertEqual(library.storageKind, .localFolder)
+        XCTAssertEqual(library.rootBookmark, Data([1, 2, 3]))
+    }
+
+    func testRejectsEmptyName() async {
+        let create = CreateLibrary(repository: InMemoryLibraryRepository())
+        do {
+            _ = try await create.execute(
+                LibraryCreationRequest(name: "  ", storageKind: .database)
+            )
+            XCTFail("Expected emptyName")
+        } catch let error as LibraryCreationError {
+            XCTAssertEqual(error, .emptyName)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+
+    func testRejectsDuplicateNamesCaseInsensitively() async throws {
+        let repository = InMemoryLibraryRepository()
+        let create = CreateLibrary(repository: repository)
+        _ = try await create.execute(
+            LibraryCreationRequest(name: "Notes", storageKind: .database)
+        )
+
+        do {
+            _ = try await create.execute(
+                LibraryCreationRequest(name: "notes", storageKind: .database)
+            )
+            XCTFail("Expected duplicateName")
+        } catch let error as LibraryCreationError {
+            XCTAssertEqual(error, .duplicateName)
+        }
+    }
+
+    func testLocalFolderRequiresBookmark() async {
+        let create = CreateLibrary(repository: InMemoryLibraryRepository())
+        do {
+            _ = try await create.execute(
+                LibraryCreationRequest(name: "Files", storageKind: .localFolder)
+            )
+            XCTFail("Expected missingFolderAuthorization")
+        } catch let error as LibraryCreationError {
+            XCTAssertEqual(error, .missingFolderAuthorization)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+}
