@@ -35,7 +35,7 @@ type BridgeRequestEnvelope = {
 
 const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 3000;
-const CHANNEL_PATTERN = /^[a-z]+(?:\\.[a-zA-Z]+)+$/;
+const CHANNEL_PATTERN = /^[a-z]+(?:\.[a-zA-Z]+)+$/;
 
 function getNativeHandler(): WebKitBridgeHandler | undefined {
   return (window as any).webkit?.messageHandlers?.bridge as
