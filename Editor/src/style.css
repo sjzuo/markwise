@@ -155,3 +155,63 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
 }
+
+
+/* H1-H6 hierarchy gutter: one shared 56px alignment rail. */
+.cm-heading-gutter {
+  width: 56px;
+  background: transparent;
+}
+.cm-heading-gutter .cm-gutterElement {
+  width: 56px;
+  min-width: 56px;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.cm-heading-gutter-button {
+  width: 52px;
+  min-height: 24px;
+  padding: 2px 4px 2px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--md-color-text-secondary, #77736d);
+  cursor: pointer;
+  font: inherit;
+}
+.cm-heading-gutter-button:hover,
+.cm-heading-gutter-button:focus-visible {
+  background: var(--md-color-fill-hover, rgba(0, 0, 0, 0.055));
+  color: var(--md-color-text, currentColor);
+}
+.cm-heading-chevron {
+  width: 14px;
+  flex: 0 0 14px;
+  font: 15px/1 ui-sans-serif, sans-serif;
+  text-align: center;
+  transform: rotate(0deg);
+  transition: transform 120ms ease-out;
+}
+.cm-heading-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+.cm-heading-level {
+  width: 28px;
+  flex: 0 0 28px;
+  text-align: center;
+  font: 500 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.2px;
+}
+.cm-fold-placeholder {
+  display: block;
+  padding: 0 0.5em;
+  color: var(--md-color-text-tertiary, #96918a);
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  user-select: none;
+}
