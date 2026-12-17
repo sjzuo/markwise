@@ -3,6 +3,7 @@ import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown } from "@codemirror/lang-markdown";
 import "./style.css";
+import { livePreview } from "./livePreview";
 
 const initialDocument = [
   "# 欢迎使用 Markwise",
@@ -23,6 +24,7 @@ const state = EditorState.create({
   extensions: [
     history(),
     markdown(),
+    livePreview,
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.theme({
