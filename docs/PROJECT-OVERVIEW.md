@@ -15,13 +15,13 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 
 ## 从这里开始
 
-- [文档中心](docs/README.md)
+- [文档中心](README.md)
 - [强制开发规则](AGENTS.md)：UI 设计优先、H5/原生边界、明确可行性结论、保护已验证功能。
 - [文档规范与归属](docs/DOCUMENTATION-STANDARDS.md)
 - [架构决策记录（ADR-001–013）](docs/adr/README.md)
 - [术语表](docs/GLOSSARY.md)
 - [变更记录](CHANGELOG.md)
-- [历史版本索引](archive/README.md)
+- [历史版本索引](archive/repository-history/README.md)
 
 ## 文档状态
 
@@ -31,8 +31,6 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 
 ```text
 .
-├── README.md
-├── CHANGELOG.md
 ├── docs/
 │   ├── 00-overview/ … 10-user-guide/   # 按主题拆分（Draft）
 │   ├── adr/                            # ADR-001–013 + 模板
@@ -42,8 +40,7 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 │   ├── archive/                        # v1.0 / v1.1 / v1.1.1 原始快照
 │   ├── DOCUMENTATION-STANDARDS.md
 │   └── GLOSSARY.md
-├── archive/                            # 归档索引与迁移说明
-└── UI 设计/                            # iMac 主工作区设计稿
+└── design/UI 设计/                            # iMac 主工作区设计稿
 ```
 
 ## 协作约定
