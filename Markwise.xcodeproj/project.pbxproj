@@ -12,6 +12,11 @@
     A10000000000000000000005 /* EditorWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* EditorWebView.swift */; };
     A10000000000000000000006 /* EditorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* EditorBridge.swift */; };
     A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* EditorSessionCoordinator.swift */; };
+    A10000000000000000000008 /* LibraryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* LibraryRecord.swift */; };
+    A10000000000000000000009 /* CloudSyncSettingsRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* CloudSyncSettingsRecord.swift */; };
+    A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* SwiftDataLibraryRepository.swift */; };
+    A1000000000000000000000B /* SwiftDataCloudSyncSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* SwiftDataCloudSyncSettingsStore.swift */; };
+    A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* LibraryPersistenceController.swift */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
 /* End PBXBuildFile section */
 
@@ -21,6 +26,11 @@
     A20000000000000000000005 /* EditorWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWebView.swift; sourceTree = "<group>"; };
     A20000000000000000000006 /* EditorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorBridge.swift; sourceTree = "<group>"; };
     A20000000000000000000007 /* EditorSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSessionCoordinator.swift; sourceTree = "<group>"; };
+    A20000000000000000000008 /* LibraryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRecord.swift; sourceTree = "<group>"; };
+    A20000000000000000000009 /* CloudSyncSettingsRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncSettingsRecord.swift; sourceTree = "<group>"; };
+    A2000000000000000000000A /* SwiftDataLibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataLibraryRepository.swift; sourceTree = "<group>"; };
+    A2000000000000000000000B /* SwiftDataCloudSyncSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataCloudSyncSettingsStore.swift; sourceTree = "<group>"; };
+    A2000000000000000000000C /* LibraryPersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPersistenceController.swift; sourceTree = "<group>"; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -62,6 +72,27 @@
       sourceTree = "<group>";
       children = (
         A50000000000000000000007 /* Editor */,
+        A5000000000000000000000A /* Libraries */,
+      );
+    };
+    A5000000000000000000000A /* Libraries */ = {
+      isa = PBXGroup;
+      path = Libraries;
+      sourceTree = "<group>";
+      children = (
+        A5000000000000000000000B /* Persistence */,
+      );
+    };
+    A5000000000000000000000B /* Persistence */ = {
+      isa = PBXGroup;
+      path = Persistence;
+      sourceTree = "<group>";
+      children = (
+        A20000000000000000000008 /* LibraryRecord.swift */,
+        A20000000000000000000009 /* CloudSyncSettingsRecord.swift */,
+        A2000000000000000000000A /* SwiftDataLibraryRepository.swift */,
+        A2000000000000000000000B /* SwiftDataCloudSyncSettingsStore.swift */,
+        A2000000000000000000000C /* LibraryPersistenceController.swift */,
       );
     };
     A50000000000000000000007 /* Editor */ = {
@@ -173,6 +204,11 @@
         A10000000000000000000005 /* EditorWebView.swift in Sources */,
         A10000000000000000000006 /* EditorBridge.swift in Sources */,
         A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */,
+        A10000000000000000000008 /* LibraryRecord.swift in Sources */,
+        A10000000000000000000009 /* CloudSyncSettingsRecord.swift in Sources */,
+        A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */,
+        A1000000000000000000000B /* SwiftDataCloudSyncSettingsStore.swift in Sources */,
+        A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */,
       );
       runOnlyForDeploymentPostprocessing = 0;
     };
