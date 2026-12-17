@@ -63,11 +63,11 @@
 | ADR-05 | 样式单一事实来源在原生 `ThemeSnapshot`：同时扇出到 SwiftUI `Environment` 与 H5 CSS Variables；Web **不回写样式**，只回 `theme.applied` 回执 | 原生 UI 与画布必须同源，否则"侧边栏比正文深一度"这类问题无法收敛；回执只用于检测丢包，不承载数据，因此不构成双向绑定 | 双向绑定（滑块与编辑器互相覆盖、循环刷新）；只由 H5 持有主题（原生 UI 无法一致） |
 | ADR-06 | 折叠状态锚点用「标题内容哈希」而非行号 | 编辑后行号漂移，折叠会错位 | 存行号（简单但必错） |
 | ADR-07 | 内容回传走增量 `ChangeSet`，全量文本仅在做保存/关闭/进程回收时发 | 万行文档每次全量序列化 ≈ 1MB × 10Hz，直接卡死主线程 | 每次变更全量回传 |
-| ADR-08 | **SwiftData 库**为同一 store 内的筛选维度（`libraryID` 谓词），不做独立容器；**文件支撑库**（本地 / iCloud 文件夹）另行处理，见 ADR-12 | 切库若重建 `ModelContainer` 需 200–600ms 且会打断 CloudKit 同步、重载 WebView；谓词切换 < 16ms。文件支撑库的真相在磁盘，无法也不应塞进同一个库表 | 每库一个 CloudKit container（同步复杂、切库卡顿）；把本地文件夹内容全量导入 SwiftData 作为真相（外部编辑即失联） |
+| ADR-08 | 编辑器与原生壳层保持稳定，库切换不得重载 WebView；**数据库库的 iCloud 同步隔离另行验证**，不能沿用「同一 store 内按 libraryID 筛选」作为多库同步隔离的证明 | 切换库应保持编辑器会话与导航状态；但新产品要求多个数据库库可独立开关 iCloud 并隔离同步范围，旧的单 store 假设不足以满足该要求 | 仅用 UI 状态模拟独立同步；未经验证就为每库创建容器并破坏切库性能 |
 | ADR-09 | 标题区放在**画布内、CM6 之外**的独立 `<textarea>` DOM，而不是原生视图、也不是 CM6 widget | 满足「正文顶部内置」的产品要求，同时保住 IME（拼音合成不被 CM6 事务打断）与语义纯净（折叠/查找/大纲/字数都不受污染） | 原生 `TextField`（不在画布内，滚动联动需跨进程视差）、CM6 widget（折叠与全选会误伤，IME 高风险） |
 | ADR-10 | 底部格式化工具栏用 **SwiftUI 原生**实现，不用 H5 工具条；Gutter 的表格菜单与标题块菜单同样走**原生 Popover** | 键盘吸附、收起、触觉、VoiceOver、以及「高亮跟随光标」只需消费一个值类型；H5 版在键盘动画期必然掉帧。菜单项需要 `NSMenu`/系统 Popover 的键盘导航与边缘翻转，且 H5 弹层会被 WebView 的滚动容器裁剪 | H5 工具栏（键盘遮挡/高度同步不可控，三端手势不一致）；H5 内自绘 popover（裁剪、无边缘翻转、无障碍要重做） |
 | ADR-11 | 三个删除入口（移除库 / 删除文件夹 / 删除文稿）统一走 `TrashService` 软删，不做物理删 | CloudKit 不传播 `deleteRule: .cascade`，硬删会在其他设备留下悬空节点；软删还能支撑 5s 撤销与 30 天回收站 | 直接 `modelContext.delete()`（另一台设备必现孤儿数据，且无法撤销） |
-| ADR-12 | 库分三种存储后端：`SwiftData`（库内数据库）/ `本地文件夹` / `iCloud 文件夹`；iCloud 另有 `CloudKit 同步` 模式。文件支撑库**以磁盘 `.md` 为唯一真相**，SwiftData 只保存索引与元数据（含侧车文件），一个库内**不允许混合后端** | 用户要 Git / 外部编辑器可读，就必须让文件是真相；若同时把正文当 SwiftData 真相，会出现"App 内改了、磁盘没改"的双真相。库级单一后端让切换、迁移、冲突策略都能收敛到一处 | 每篇文稿自由选后端（查询、导出、冲突全部爆炸）；文件库内容全量镜像进 DB 并双向写（双写必冲突） |
+| ADR-12 | 库仅有两种存储模式：`本地存储（文件夹）` / `数据库存储`；数据库库按库独立配置 iCloud OFF / ON；取消独立 iCloud Drive 文件夹模式。文件库以磁盘 `.md` 为唯一真相，数据库库以应用数据库为唯一真相，一个库内不允许混合后端 | 用户需要外部工具直接读写时选择本地文件夹；需要应用统一管理、索引与跨设备同步时选择数据库库。两种模式具有不同的所有权、卸载与同步边界 | 保留第三种 iCloud Drive 文件夹模式；同一文稿同时以磁盘与数据库为真相 |
 | ADR-13 | 全产品**只有一种编辑呈现模式**：所见即所得（WYSIWYG / Live Preview）——非焦点区域渲染排版并隐藏语法标记，焦点进入某行或某语法节点时还原该处标记供直接编辑；**不提供**左右分屏、源码视图切换、渲染/源码双 Tab | 单一视觉模型用户只学一次；分屏与切换都要维护两套滚动、光标与折叠状态，且会让"画布即成品"的心智破产。渲染可信度应当靠渲染质量解决，而不是靠"切回源码确认" | 左右分屏（左源码 / 右预览）、纯源码切换视图、编辑器内「预览」只读模式、渲染/源码双 Tab（详见 2.2.7） |
 
 ---
@@ -121,7 +121,7 @@
 
 | 模块 | V1 范围 | 说明 |
 |---|---|---|
-| 文件管理 | **多库（Library）切换 + 双层联动侧边栏**、文件夹树（3 层）、新建/重命名/删除/移动、**三类节点 `…` 更多操作菜单（库 / 文件夹 / 文稿，共 14 项）**、**拖拽调整归属（含跨库）**、置顶、回收站、**库存储后端（SwiftData / 本地文件夹 / iCloud 文件夹 / CloudKit）** | 库即工作区，是产品的第一层组织单位；删除一律软删；整库类型转换排 V1.1 |
+| 文件管理 | **多库（Library）切换 + 双层联动侧边栏**、文件夹树（3 层）、新建/重命名/删除/移动、**三类节点 `…` 更多操作菜单（库 / 文件夹 / 文稿，共 14 项）**、**拖拽调整归属（含跨库）**、置顶、回收站、**两种库存储模式（本地文件夹 / 数据库；数据库库可独立启用 iCloud）** | 库即工作区，是产品的第一层组织单位；删除一律软删；整库类型转换排 V1.1 |
 | 编辑内核 | Markdown 语法高亮、**所见即所得唯一呈现模式（Live Preview：非焦点渲染排版 + 隐藏标记，焦点还原；不分屏、不切源码，2.2.7）**、H1–H6 徽标+折叠、**左侧边槽 Gutter（徽标/箭头/表格图标共线）**、**画布内可编辑标题区 + 元信息**、围栏代码块（语言标签/复制/高亮）、任务列表、**表格边槽结构操作（首行表头开关/增删行列）**、行内代码、链接 | 图片粘贴 V1.1 |
 | 大纲 | 提取标题树、点击跳转、当前行高亮、折叠联动 | 拖拽排序 V1.2 |
 | 样式 | 主题（亮/暗/跟随系统）、背景/表面/强调色、正文字号 13–24、行高 1.4–2.0、字重 300–700、正文/等宽字体族独立、最大行宽 60–100ch | 自定义主题导入 V1.1 |
@@ -1102,10 +1102,9 @@ WKWebView
 
 | 源 → 目标 | 转换动作 | 元数据处置 |
 |---|---|---|
-| SwiftData → 文件库 | `body` 写为目标目录下的 `.md`；文件名 = 标题清洗后 + `.md`（重名加 `-2`） | `tags` / `folds` / 光标写入 `.markwise/meta.json`；`createdAt` 设为文件创建时间 |
-| 文件库 → SwiftData | 读文件 → `repo.updateBody`；超 256KB 走外置 | 侧车里的 tags/folds 回填；文件保留（**移动语义才删源**） |
-| 本地 ↔ iCloud 文件夹 | 复制文件 + 侧车，删除源（同卷直接 `moveItem`，跨卷 `copy` 后校验 hash 再删） | 原样复制；书签重新生成 |
-| 文件库 ↔ 文件库（同 iCloud） | 同上；若目标已存在同名文件 → 冲突询问 | 冲突策略：保留两者（加时间后缀）/ 替换 / 跳过，可「应用到全部」 |
+| 数据库存储 → 本地文件夹 | 从数据库读取文稿，写为目标目录下的标准 `.md`；文件名按标题清洗并处理重名 | tags / folds 等元数据写入本地侧车；逐文稿校验 hash 后才可完成移动 |
+| 本地文件夹 → 数据库存储 | 协调读取 Markdown 文件并写入目标数据库 | 回填可迁移的侧车元数据；移动语义仅在目标校验成功后删除源文件 |
+| 本地文件夹 → 本地文件夹 | 复制文件与侧车，逐文件校验 hash 后再处理源 | 不再有 Markwise 管理的 iCloud 文件夹目标模式 |
 
 **整库转换**（`目录与简介 → 转换存储类型`，V1.1）：向导三步（目标类型 → 预检 → 执行），预检必须报出：文件总数与总体积、同名冲突数、目标磁盘剩余空间、iCloud 登录状态。执行采用 **staging 目录 + 全量校验后再切换**：先在目标位置建 `.<库名>.migrating/`，全部写完并逐文件比对 hash，成功后原子替换 `Library.storageKind` 与 `rootBookmark`；失败则删除 staging，原库不受影响。**不允许"边转边用"**。
 
@@ -1113,9 +1112,8 @@ WKWebView
 
 | 后端 | 冲突来源 | 策略 |
 |---|---|---|
-| SwiftData / CloudKit | 两设备同时改同一 `Document` | 三方合并（3.3.3），字段级；无法合并时保留双版本为两条记录 |
-| 本地文件夹 | 外部编辑器改了磁盘、App 内有未落盘修改 | 打开/写回前比对 `mtime + hash`：磁盘新 → 提示「磁盘版本已变更」三选一（加载磁盘 / 覆盖磁盘 / 另存副本）；App 新 → 直接写 |
-| iCloud 文件夹 | 系统同步产生冲突副本（`file 2.md`、`file (冲突).md`） | 检测同目录同基名的冲突副本 → 归组到「冲突」面板；默认**不自动合并**，让用户逐条选保留哪版；选择后把另一版归档到 `.markwise/conflicts/` |
+| 数据库存储 + iCloud ON | 两设备同时改同一 `Document` | 按库隔离的三方合并（3.3.3）；无法合并时保留双版本 |
+| 本地文件夹 | 外部编辑器或用户自选同步工具改了磁盘、App 内有未落盘修改 | 打开/写回前比对 `mtime + hash`；检测到外部变化时提示加载磁盘 / 覆盖磁盘 / 另存副本；不假设外部同步工具的冲突语义 |
 | 跨类型移动 | 目标已存在同名 | 迁移向导内解决（后缀/替换/跳过），不允许静默覆盖 |
 
 ### 2.8 原生设置中心信息架构（三端统一，v1.1 新增）
@@ -1587,7 +1585,7 @@ final class AppSettings {
     var exportTitleAsH1: Bool = false                  // 导出时把标题写入首行 H1
 
     // 库与同步
-    var defaultStorageKindRaw: String = LibraryStorageKind.swiftData.rawValue
+    var defaultStorageKindRaw: String = LibraryStorageKind.database.rawValue
     var conflictPolicyRaw: String = ConflictPolicy.keepBoth.rawValue
 
     // 存储与安全
@@ -1598,7 +1596,7 @@ final class AppSettings {
     init(scopeKey: String = "app") { self.scopeKey = scopeKey }
 
     var defaultStorageKind: LibraryStorageKind {
-        get { LibraryStorageKind(rawValue: defaultStorageKindRaw) ?? .swiftData }
+        get { LibraryStorageKind(rawValue: defaultStorageKindRaw) ?? .database }
         set { defaultStorageKindRaw = newValue.rawValue }
     }
     var conflictPolicy: ConflictPolicy {
@@ -2266,12 +2264,9 @@ final class LibraryStatusCenter {
         status[library.id] = switch (auth, library.storageKind) {
         case (.stale, _), (.denied, _):        .authExpired
         case (.readOnly, _):                   .readOnly
-        case (_, .swiftData) where pendingUploads > 0: .syncing
-        case (_, .swiftData):                  .current
-        case (_, .localFolder):                .current          // 本地库没有"同步"概念
-        case (_, .ubiquityFolder) where conflicts > 0: .conflict(conflicts)
-        case (_, .ubiquityFolder) where pendingUploads > 0: .syncing
-        case (_, .ubiquityFolder):             .current
+        case (_, .database) where pendingUploads > 0: .syncing
+        case (_, .database):                   .current          // 实际状态须按该库的同步范围观测
+        case (_, .localFolder):                .current          // 本地库不由 Markwise 同步
         }
     }
 }
@@ -2298,7 +2293,7 @@ func convert(_ library: Library, to target: LibraryStorageKind) async throws {
 
 - 转换期间库进入 `readOnly`（写请求排队），避免"边转边写"产生漏迁。
 - 任何一步失败 → 删 staging、`storageKind` 不变、原库可用。
-- CloudKit 模式 → 文件夹模式时，需先等 `lastSyncedRevision` 追平，否则会丢最后一次未上传的修改。
+- 数据库存储 → 本地文件夹时，必须确认目标写入与逐文稿 hash 校验成功；数据库库存在待同步变更时，必须先完成同步或显式保留未同步数据，不得静默丢弃。
 
 ## 4. H5 编辑器内核设计（CodeMirror 6）
 
