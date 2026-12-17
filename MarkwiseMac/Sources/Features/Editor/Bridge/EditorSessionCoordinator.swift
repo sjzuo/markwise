@@ -6,6 +6,10 @@ import MarkwiseCore
 final class EditorSessionCoordinator {
     private var session: EditorSession
 
+    var documentID: String {
+        session.snapshot.id.rawValue.uuidString.lowercased()
+    }
+
     init(snapshot: EditorDocumentSnapshot) {
         session = EditorSession(snapshot: snapshot)
     }
