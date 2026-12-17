@@ -8,11 +8,10 @@
 
 本文件核查 SwiftData + CloudKit 私有数据库同步方案。它不把 SwiftData 的自动同步等同于应用可直接操控 CloudKit 传输，也不把 Core Data 专属 API 当作 SwiftData 的公开扩展点。
 
-存储形态仍按 ADR-12 分开：
-- SwiftData 库：SwiftData 持久化记录为内容真相，可选择 CloudKit 私有库同步。
-- 本地文件夹库：磁盘 Markdown 文件为唯一内容真相。
-- iCloud Drive 文件夹库：磁盘文件为唯一内容真相，由文件协调与 iCloud 文件机制管理。
-- CloudKit 模式是 SwiftData 库的同步配置，不是第四种文件系统后端。
+存储形态按新建库逻辑规格收敛为两种：
+- 本地存储（文件夹模式）：用户指定本地目录，磁盘 Markdown 文件为唯一内容真相；Markwise 默认不提供同步。
+- 数据库存储：SwiftData 持久化记录为内容真相；每个库独立配置 iCloud 同步 OFF / ON。
+- 不再提供独立 iCloud Drive 文件夹模式。用户自行将本地目录放入 iCloud Drive 不属于 Markwise 同步保证范围。
 
 ## 2. API 核查结论
 
@@ -66,7 +65,19 @@ Apple 当前 SwiftData 文档明确指出：
 - 对新增字段提供兼容默认值；字段类型变更、拆分/合并、关系变化必须有迁移策略。
 - CloudKit 已部署 Schema 与本地迁移分别验证；开发环境成功不等于生产 CloudKit Schema 已部署。
 
-## 5. 需要做出的架构选择
+## 5. 每库独立同步隔离：必须先验证
+
+产品要求多个数据库库可分别启用 iCloud 同步，并拥有独立同步范围与状态。当前本文件讨论的 SwiftData + CloudKit 自动同步方案尚未证明：在一个共享 ModelContainer / store 中，仅靠 Library 字段即可让多个库拥有真正隔离的 CloudKit 同步分区。
+
+因此实现前必须完成技术 Spike，验证以下至少一条路径：
+- 每个同步库使用独立、受支持的持久化 store / ModelContainer 与 CloudKit 配置，并能安全发现、恢复和迁移；或
+- 采用经 Apple 公开 API 与双设备实测证明可行的库级分区方案。
+
+不得把 UI 层的每库开关或状态字段误当作数据隔离。若公开 API 不支持所需隔离，应在编码前提交架构决策，明确调整方案，不得静默退化为全库共享同步。
+
+同步状态仍遵循保守原则：仅在公开 API 提供可靠完成证据时显示「已同步」；否则显示等待同步或状态未知。
+
+## 6. 需要做出的架构选择
 
 | 选择 | 适用条件 | 当前状态 |
 |---|---|---|
@@ -74,7 +85,7 @@ Apple 当前 SwiftData 文档明确指出：
 | Core Data + NSPersistentCloudKitContainer | 必须使用公开的容器事件、持久化历史或精细同步控制 | 备选，需估算迁移成本 |
 | 直接 CloudKit API | 需要自定义记录/冲突/订阅语义，愿意自行承担同步引擎 | 不建议用于当前 MVP |
 
-## 6. M0 / M2 验证清单
+## 7. M0 / M2 验证清单
 
 - [ ] 三端目标系统上启用 CloudKit entitlement 与 Background Modes，验证首次初始化和无账号降级。
 - [ ] 验证模型所有关系 optional、inverse 明确，CloudKit Schema 可成功部署。
@@ -83,9 +94,12 @@ Apple 当前 SwiftData 文档明确指出：
 - [ ] 验证重复 UUID / 重复逻辑对象修复策略。
 - [ ] 验证 VersionedSchema 的升级、失败回滚与生产 Schema 部署流程。
 - [ ] 验证应用能否通过公开 API 获得可靠的远端变化提示；若不能，更新 UI 同步状态定义。
+- [ ] 同一设备创建多个数据库库，分别开关 iCloud；验证数据、上传/下载、错误、重试和状态完全隔离。
+- [ ] 验证 iCloud OFF 的库不会上传；卸载 App 后本机数据清除提示与导出流程正确。
+- [ ] 验证 iCloud ON 的库卸载单台设备后云端数据仍保留，并可在重装后按 Library ID 恢复。
 - [ ] 对比 SwiftData 与 Core Data 方案的事件可观测性、开发成本和数据迁移风险。
 
-## 7. 官方依据
+## 8. 官方依据
 
 - https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices
 - https://developer.apple.com/documentation/swiftdata/modelcontainer
