@@ -55,16 +55,29 @@ private struct EditorWebView: NSViewRepresentable {
 private final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     static let channelName = "bridge"
     private let maximumPayloadBytes = 2 * 1024 * 1024
+    private let maximumClockSkewMilliseconds: Double = 5 * 60 * 1000
 
     func userContentController(
         _ userContentController: WKUserContentController,
         didReceive message: WKScriptMessage,
         replyHandler: @escaping (Any?, String?) -> Void
     ) {
+        // The bridge is intentionally available only to the top-level editor document.
+        guard message.frameInfo.isMainFrame else {
+            replyHandler(nil, "BAD_REQUEST")
+            return
+        }
+
         guard let envelope = message.body as? [String: Any],
               let version = envelope["v"] as? Int, version == 1,
               let type = envelope["type"] as? String, type == "request",
+              let id = envelope["id"] as? String,
+              id.range(of: #"^[0-9a-fA-F]{16}$"#, options: .regularExpression) != nil,
               let channel = envelope["channel"] as? String,
+              channel.range(of: #"^[a-z]+(?:\.[a-z]+)*$"#, options: .regularExpression) != nil,
+              let timestamp = envelope["ts"] as? Double,
+              timestamp.isFinite,
+              abs(Date().timeIntervalSince1970 * 1000 - timestamp) <= maximumClockSkewMilliseconds,
               let payload = envelope["payload"] as? [String: Any] else {
             replyHandler(nil, "BAD_REQUEST")
             return
