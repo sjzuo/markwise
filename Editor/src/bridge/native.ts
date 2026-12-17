@@ -19,12 +19,12 @@ export type BridgeErrorCode =
   | "NATIVE_UNAVAILABLE";
 
 export class NativeBridgeError extends Error {
-  constructor(
-    readonly code: BridgeErrorCode | string,
-    message = code,
-  ) {
+  readonly code: BridgeErrorCode | string;
+
+  constructor(code: BridgeErrorCode | string, message = code) {
     super(message);
     this.name = "NativeBridgeError";
+    this.code = code;
   }
 }
 
