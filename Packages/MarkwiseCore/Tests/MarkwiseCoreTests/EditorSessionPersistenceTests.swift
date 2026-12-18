@@ -140,8 +140,8 @@ final class EditorSessionPersistenceTests: XCTestCase {
             body: "你好",
             updatedAt: originalDate,
             contentRevision: 8,
-            wordCount: 2,
-            lineCount: 1
+            lineCount: 1,
+            wordCount: 2
         )
         let repository = InMemoryDocumentRepository(document: initial)
         let persistence = EditorSessionPersistence(document: initial, repository: repository)
