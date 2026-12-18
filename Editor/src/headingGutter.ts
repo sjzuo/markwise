@@ -1,26 +1,36 @@
-import { syntaxTree } from "@codemirror/language";
-import { RangeSetBuilder, StateEffect, StateField } from "@codemirror/state";
+import { StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, GutterMarker, WidgetType, gutter } from "@codemirror/view";
 import { buildHeadingStableIDs } from "./folding/stableHeadingID";
 
-type FoldRange = {
+export type PersistedFoldRange = {
   stableID: string;
+  level: number;
+  folded: boolean;
+};
+
+type FoldRange = PersistedFoldRange & {
   headingFrom: number;
   from: number;
   to: number;
-  level: number;
 };
 
 type FoldIntent = { stableID: string; level: number };
 
 const toggleFoldEffect = StateEffect.define<FoldIntent>();
-const restoreFoldEffect = StateEffect.define<readonly string[]>();
+const restoreFoldEffect = StateEffect.define<readonly PersistedFoldRange[]>();
 
 /** Restore only persisted folded IDs that still exist in the current document. */
-export function restoreFoldState(
-  folds: readonly { stableID: string; level: number; folded: boolean }[],
-) {
-  return restoreFoldEffect.of(folds.filter(fold => fold.folded).map(fold => fold.stableID));
+export function restoreFoldState(folds: readonly PersistedFoldRange[]) {
+  return restoreFoldEffect.of(folds);
+}
+
+/** Read the complete heading fold state for the native persistence contract. */
+export function getPersistedFoldState(state: EditorView["state"]): PersistedFoldRange[] {
+  return state.field(foldedRanges).map(({ stableID, level, folded }) => ({
+    stableID,
+    level,
+    folded,
+  }));
 }
 
 class FoldPlaceholder extends WidgetType {
@@ -92,26 +102,39 @@ function collectHeadings(state: EditorView["state"]): FoldRange[] {
       const match = /^ATXHeading([1-6])$/.exec(node.name);
       if (!match) return;
       const line = state.doc.lineAt(node.from);
-      const heading = /^#{1,6}\s+(.*)$/.exec(line.text);
+      const heading = /^#{1,6}\\s+(.*)$/.exec(line.text);
       nodes.push({ level: Number(match[1]), from: node.from, text: heading?.[1] ?? "" });
     },
   });
 
   const identities = buildHeadingStableIDs(nodes);
+  const nextBoundary = new Array<number | undefined>(nodes.length);
+  const stack: number[] = [];
+  for (let index = nodes.length - 1; index >= 0; index -= 1) {
+    while (stack.length && nodes[stack[stack.length - 1]].level > nodes[index].level) {
+      stack.pop();
+    }
+    nextBoundary[index] = stack.length ? stack[stack.length - 1] : undefined;
+    stack.push(index);
+  }
+
   return nodes.map((node, index) => {
     const headingLine = state.doc.lineAt(node.from);
-    const nextHeading = nodes.slice(index + 1).find(candidate => candidate.level <= node.level);
+    const nextHeadingIndex = nextBoundary[index];
     const from = Math.min(
       headingLine.to + (headingLine.to < state.doc.length ? 1 : 0),
       state.doc.length,
     );
-    const to = nextHeading ? state.doc.lineAt(nextHeading.from).from : state.doc.length;
+    const to = nextHeadingIndex === undefined
+      ? state.doc.length
+      : state.doc.lineAt(nodes[nextHeadingIndex].from).from;
     return {
       stableID: identities[index].stableID,
       level: node.level,
       headingFrom: node.from,
       from,
       to,
+      folded: false,
     };
   }).filter(range => range.from < range.to);
 }
@@ -119,7 +142,7 @@ function collectHeadings(state: EditorView["state"]): FoldRange[] {
 const foldedRanges = StateField.define<readonly FoldRange[]>({
   create: () => [],
   update(value, transaction) {
-    let foldedIDs = value.map(range => range.stableID);
+    let foldedIDs = value.filter(range => range.folded).map(range => range.stableID);
 
     for (const effect of transaction.effects) {
       if (effect.is(toggleFoldEffect)) {
@@ -128,7 +151,7 @@ const foldedRanges = StateField.define<readonly FoldRange[]>({
           ? foldedIDs.filter(id => id !== effect.value.stableID)
           : [...foldedIDs, effect.value.stableID];
       } else if (effect.is(restoreFoldEffect)) {
-        foldedIDs = [...effect.value];
+        foldedIDs = effect.value.filter(fold => fold.folded).map(fold => fold.stableID);
       }
     }
 
@@ -136,10 +159,13 @@ const foldedRanges = StateField.define<readonly FoldRange[]>({
     const validIDs = new Set(headings.map(heading => heading.stableID));
     foldedIDs = foldedIDs.filter(id => validIDs.has(id));
 
-    return headings.filter(heading => foldedIDs.includes(heading.stableID));
+    return headings.map(heading => ({
+      ...heading,
+      folded: foldedIDs.includes(heading.stableID),
+    }));
   },
   provide: field => EditorView.decorations.from(field, ranges =>
-    Decoration.set(ranges.map(range =>
+    Decoration.set(ranges.filter(range => range.folded).map(range =>
       Decoration.replace({
         block: true,
         widget: new FoldPlaceholder(),
@@ -149,14 +175,13 @@ const foldedRanges = StateField.define<readonly FoldRange[]>({
 });
 
 function headingGutter(view: EditorView) {
-  const folded = view.state.field(foldedRanges);
+  const headings = view.state.field(foldedRanges);
   const builder = new RangeSetBuilder<GutterMarker>();
-  for (const heading of collectHeadings(view.state)) {
-    const collapsed = folded.some(range => range.stableID === heading.stableID);
+  for (const heading of headings) {
     builder.add(
       heading.headingFrom,
       heading.headingFrom,
-      new HeadingGutterMarker(heading.stableID, heading.level, heading, collapsed),
+      new HeadingGutterMarker(heading.stableID, heading.level, heading, heading.folded),
     );
   }
   return builder.finish();
@@ -170,7 +195,7 @@ export const headingGutterExtension = [
     initialSpacer: () => new HeadingGutterMarker(
       "",
       1,
-      { stableID: "", headingFrom: 0, from: 0, to: 0, level: 1 },
+      { stableID: "", headingFrom: 0, from: 0, to: 0, level: 1, folded: false },
       false,
     ),
   }),
