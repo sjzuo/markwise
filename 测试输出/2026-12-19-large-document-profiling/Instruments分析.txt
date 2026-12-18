@@ -1,0 +1,110 @@
+# Instruments / 调用栈分析
+
+## 一、工具使用声明（如实）
+
+本轮**没有**用 `xcrun xctrace record --template 'Time Profiler'` 采集 `.trace`。原因与替代如下：
+
+1. 冻结场景下窗口不重绘、AX 不可用，`xctrace` 的 attach 与 timebase 归因在 6 s 内崩溃的进程上难以稳定落盘；
+2. 本轮改用两个**等价且更硬的证据源**：
+   - `sample <pid> 3 1` 全线程调用栈（1 ms 一次，含物理内存 footprint）；
+   - macOS 崩溃报告 `Markwise-2026-12-19-071130.ips`（完整 92 帧主线程栈 + 异常类型）。
+3. 因此本文件不含 Instruments 火焰图，全部结论来自真实调用栈与真实崩溃栈，**未编造任何采样数据**。若需要 `.trace` 火焰图，可作为后续补测项。
+
+原始证据：
+- `附件/主进程sample节选.txt`（原文件 754,632 B，节选前 300 行）
+- `附件/WebContent-sample节选.txt`（原文件 135,439 B，节选前 120 行）
+- `附件/Markwise-2026-12-19-071130.ips`（完整崩溃报告）
+
+## 二、崩溃栈（决定性证据）
+
+```
+Exception: EXC_CRASH (SIGABRT), Abort trap: 6
+Faulting thread: 0  com.apple.main-thread
+
+ 0 libsystem_kernel.dylib  __pthread_kill
+ 1 libsystem_pthread.dylib pthread_kill
+ 2 libsystem_c.dylib       abort
+ 3 AttributeGraph          AG::precondition_failure(char const*, ...)
+ 4 AttributeGraph          AG::data::table::grow_region() (.cold.1)
+ 5 AttributeGraph          AG::data::table::grow_region()
+ 6 AttributeGraph          AG::data::table::alloc_page(AG::data::zone&, unsigned int)
+ 7 AttributeGraph          AG::data::zone::alloc_slow(unsigned int, unsigned int)
+ 8 AttributeGraph          AG::data::zone::realloc_bytes(...)
+ 9 AttributeGraph          AG::data::vector<AG::OutputEdge>::reserve_slow(...)
+10 AttributeGraph          AG::Graph::add_output_edge<AG::Node>(...)
+11 AttributeGraph          AG::Graph::add_input_dependencies(AG::AttributeID, AG::AttributeID)
+12 AttributeGraph          AG::Graph::add_input(...)
+13 AttributeGraph          AG::Graph::input_value_ref_slow(...)
+14 AttributeGraph          AGGraphGetValue
+15 SwiftUICore             PairPreferenceCombiner.value.getter
+16 SwiftUICore             Attribute.init<A>(_:) closure
+17 AttributeGraph          AG::Graph::UpdateStack::update()
+18 AttributeGraph          AG::Graph::update_attribute(...)
+19 AttributeGraph          AG::Graph::input_value_ref_slow(...)
+20 AttributeGraph          AGGraphGetValue
+21 SwiftUICore             specialized RendererEffectDisplayList.value.getter
+22 SwiftUICore             PreferenceKey.reduce (DisplayList 相关)
+23 SwiftUICore             DynamicPreferenceCombiner.value.getter
+...
+35 SwiftUICore             ViewGraphRootValueUpdater.render(interval:updateDisplayList:)
+37 SwiftUI                closure #1 in NSHostingView.layout()
+41 SwiftUI                NSHostingView.layout()
+47 AppKit                 ___NSViewLayout_block_invoke / _NSViewLayout
+89 Markwise.debug.dylib  static MarkwiseApp.$main()
+```
+
+读法：
+
+- 调用源是 **`NSHostingView.layout()`**，即一次 SwiftUI 布局/渲染周期的 `body` 求值。
+- 在求值过程中，AttributeGraph 需要为某个节点新增**输出边**（`add_output_edge` → `vector<OutputEdge>::reserve_slow`），触发 `zone::alloc_slow` → `table::grow_region`，最终触发 `AG::precondition_failure` 并 `abort()`。
+- 也就是说：**不是内存不足被杀（非 jetsam），不是野指针，而是 SwiftUI 的 AttributeGraph 内部「输出边/区域表」增长到超出其设计上限后主动断言失败。**
+
+## 三、`sample` 主线程栈（崩溃前 5 秒）
+
+关键分支（占比见 `CPU与内存采样.txt`）：
+
+```
+NSApplication run
+ └ __CFRunLoopRun
+   └ NSDisplayCycleFlush
+     └ -[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded]
+       └ -[NSView _layoutSubtreeWithOldSize:]  (递归 4 层)
+         └ _NSViewLayout → NSHostingView.layout()
+           └ ViewGraphRootValueUpdater.render
+             └ AG::Graph::update_attribute
+               └ DynamicBody.updateValue() → ViewBodyAccessor.updateBody
+                 └ protocol witness for View.body.getter in conformance InspectorView
+                   └ InspectorView.body.getter            ← 446 样本（20.5%）
+                     └ VStack.init → _VariadicView.Tree.init
+                       └ closure #1 in InspectorView.body.getter
+                         └ ScrollView.init(_:showsIndicators:content:)
+                           └ closure #3 in closure #1 in InspectorView.body.getter
+                             └ VStack.init → _VariadicView.Tree.init
+                               ├ InspectorView.statisticsSection(for:)   293 样本
+                               │   └ 逐行生成统计 VStack（字数/字符数/标题数/表格数…）
+                               └ InspectorView.headingItems             41 样本
+                                   └ 遍历全部标题生成大纲行
+```
+
+读法：
+
+- `ScrollView { VStack { ... } }`（非 `LazyVStack`/`List`）意味着**所有大纲行与统计行在 body 求值时被一次性构造**；
+- `InspectorView.body.getter` 单帧就占 20.5% 样本，且它下面同时挂着 `statisticsSection` 与 `headingItems`，说明每次布局重算都会把「全量标题」再算/再建一遍；
+- 文档越大、标题越多，参与 `PreferenceKey`（`DisplayList` / `PairPreferenceCombiner` / `DynamicPreferenceCombiner`）合并的子节点数量就越多，最终把 AG 的输出边表顶爆 —— 与崩溃栈完全吻合。
+
+## 四、WebContent 侧（排除项）
+
+`sample 99032`（`com.apple.WebKit.WebContent`，加载 headings-15 期间）：
+
+```
+Physical footprint:         84.6M
+Physical footprint (peak):  309.5M
+```
+
+调用栈以 `WebKit::XPCServiceMain` / 事件循环等待为主，无长时间 JS 热点。结论：**H5 编辑器的解析/渲染不是 15 MiB 冻结与崩溃的原因**，它是被 SwiftUI 主线程拖着无法持续获得主循环的一方（这也是画布「停在上一篇/空白」的直接原因）。
+
+## 五、后续可补的采集项（未执行，不作结论）
+
+1. `xcrun xctrace record --template 'Time Profiler' --attach <pid>` 取 `.trace` 火焰图，用于给开发侧产出可交互归因；
+2. `vmmap <pid>` 观察 AG 区域与 SwiftUI 视图缓存的分段增长；
+3. 在 SwiftUI 侧把 Inspector 改为 `LazyVStack`/`List` + 标题上限后复测同一批文稿，验证边数下降与崩溃消失。

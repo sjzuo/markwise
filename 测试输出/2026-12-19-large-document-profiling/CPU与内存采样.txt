@@ -1,0 +1,59 @@
+# CPU 与内存采样
+
+采样方式：`ps -p <pid> -o %cpu=,rss=`，1 s 一次，随窗口截帧一起写入 `附件/cpu-<label>.txt`（列为 unix-ms、%CPU、RSS/KB）。下列数值摘自这些原始文件。
+
+## 一、纯文本（pid 94191，窗口 21410）
+
+| 文稿 | CPU 峰值 | CPU 高负载持续时间 | RSS 起点 → 峰值 → 结束 |
+|---|---|---|---|
+| plain-2.38 | 98.8–99.0% | ≈ 4 s | 542 → 822 → 822 MB |
+| plain-5 | 99.3–100.9% | ≈ 4 s | 714 → 822 → 822 MB |
+| plain-8 | 99.3–100.9% | ≈ 4 s（6.4 s 归零） | 782 → 882 → 882 MB |
+| plain-12 | 96.0–100.0% | ≈ 4 s | 742 → 974 → 920 MB |
+| plain-15 | 96.9–99.7% | ≈ 4 s（4.9 s 归零） | 815 → 850 → 429 MB |
+
+## 二、标题密集（pid 98155 / 1164）
+
+| 文稿 | CPU 峰值 | 高负载持续 | RSS 轨迹 |
+|---|---|---|---|
+| headings-2.38 | 60.9 → 100.0% | ≈ 7 s | 520 → **2,185,808 KB（2.18 GB）** |
+| headings-5 | 99.2–99.4% | ≈ 4 s 后归零 | 1,268 → **2,318,464 KB（2.32 GB）** → 78 MB（WebContent 回收） |
+| headings-12 | 100.0%（多秒连续） | ≥ 15 s 不回落 | 615 → **2,740,560 KB（2.74 GB）** → 955 MB |
+| headings-15 | 99.7–100.0% | ≈ 6 s，随后进程消失 | 1,037 → 2,048,336 KB → **崩溃** |
+
+## 三、内联语法（pid 1948）
+
+| 文稿 | CPU | RSS |
+|---|---|---|
+| inline-2.38 | 78.5 / 36.1 / 0.6 / 98.1 / 99.6（尖峰式抖动） | 740 → 978 MB，稳态 ≈ 978 MB |
+| inline-15 | 峰值 64.8%，随后 < 1% | 555 → 790 → 742 MB，稳态 ≈ 741 MB（无增长，说明已放弃/未进入渲染） |
+
+## 四、`sample` 得到的进程物理占用（最硬的一组数字）
+
+`sample 98155`（07:11:02，headings-15 加载中）：
+
+```
+Physical footprint:         4.1G
+Physical footprint (peak):  4.2G
+```
+
+同一时刻 WebContent（pid 99032）：
+
+```
+Physical footprint:         84.6M
+Physical footprint (peak):  309.5M
+```
+
+**主进程 4.1 GB vs 渲染进程 84.6 MB —— 内存与 CPU 的重心在 SwiftUI 宿主侧，不在 H5/WebContent 侧。**
+
+## 五、主线程时间分布（同一次 sample，共 2179 个样本）
+
+| 位置 | 样本数 | 占比 |
+|---|---|---|
+| 主线程空闲（`mach_msg2_trap` 等事件循环） | 1216 | 55.8% |
+| `NSWindow layoutIfNeeded` → `NSHostingView.layout()` → SwiftUI 布局 | 845 | 38.8% |
+| 其中 `InspectorView.body` 求值 | 446 | 20.5% |
+| 其中 `InspectorView.headingItems` | 41 | 1.9% |
+| 其中 `InspectorView.statisticsSection` / `outlineSection` | 5 / 6 | 0.5% |
+
+即：在 headings-15 加载窗口期，**主线程近四成时间花在 SwiftUI 布局，其中过半落在 InspectorView 的 body 求值**。
