@@ -35,7 +35,7 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 
 不创建独立 iPad Target，不拆成两个独立 Xcode 工程。共享业务逻辑而非强行共享所有 UI；平台文件访问、窗口/场景、菜单、快捷键、触控与键盘适配由各自 Target 实现。
 
-**现状：** 当前仓库已有一个 Xcode 工程、MarkwiseMac Target 和支持 iOS 的 Core Package；MarkwiseiOS Target 尚未创建。
+**现状（2026-12-18）：** 当前仓库已有一个 Xcode 工程、MarkwiseMac 与 MarkwiseiOS 两个 Target，以及支持 macOS/iOS 的 Core Package。MarkwiseiOS 已设置 iOS 27.0、iPhone+iPad 设备族和独立 Bundle Identifier，当前仅有无界面空场景入口；移动端 UI 设计、原生应用壳和 iOS WKWebView 宿主仍未实现。
 
 ### 跨平台工程落地顺序
 
@@ -43,9 +43,9 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 2. 将可复用领域模型、用例和协议收敛到 MarkwiseCore，保持 Core 不依赖 App Target。
 3. 审查 H5 资源打包、Bridge 协议与 WKWebView 生命周期，抽离平台无关部分。
 4. 检查 iPhone/iPad UI 设计覆盖；设计缺失的页面和状态不得自行实现。
-5. 在现有 Xcode 工程中新增 MarkwiseiOS Target，最低部署版本固定为 iOS 27.0，并配置签名、资源、Entitlements 和 Core 依赖。
-6. 为 macOS、iOS 分别建立构建与测试 CI，共享 Core 测试单独执行。
-7. 先完成 iOS 空壳构建与 H5 宿主技术验证，再按已确认设计逐模块实现。
+5. **已完成空壳 Target：** 在现有 Xcode 工程中新增 MarkwiseiOS，最低部署版本 iOS 27.0，支持 iPhone+iPad，并链接 MarkwiseCore；签名、资源和 Entitlements 按后续实际能力补齐。
+6. **已加入 CI 配置：** 对 macOS 与 iOS Simulator 分别构建，共享 Core 测试单独执行；首次 iOS 构建结果以本次提交对应的 CI 为准。
+7. 按已确认设计实现 iOS 原生应用壳与 UIKit / WKWebView 宿主，再逐模块开发；不得将 macOS AppKit / NSViewRepresentable 实现直接复用到 iOS。
 
 ### CI 工具链与平台部署基线（已决策，按 ADR-017 执行）
 
@@ -53,7 +53,7 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 - macOS SDK 与 iOS SDK 均校验为 27.0；Runner 为 Apple Silicon arm64。
 - macOS App 最低部署版本为 macOS 27.0；未来 iOS App Target 最低部署版本为 iOS 27.0。
 - MarkwiseCore Package 的 macOS/iOS 平台最低版本均为 27.0。
-- 当前 CI 执行 H5 构建、JSBridge 测试、Core 测试和 macOS App 构建；iOS App Target 创建后，必须增加 iOS 27 Simulator 构建与测试。
+- 当前 CI 执行 H5 构建、JSBridge 测试、Core 测试、macOS App 构建，以及 iOS 27 Simulator 通用构建；iOS 自动化 UI/单元测试仍待补齐。
 - CI 成功只证明对应 Runner 上的构建/自动化测试，不替代真实设备的触控、IME、文件授权和 UI 验收。
 
 ## 3. 阶段路线图
