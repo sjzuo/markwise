@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build H5 editor and macOS/iOS apps (Xcode 27.0)
+    name: Build MarkwiseEditor package and macOS/iOS apps (Xcode 27.0)
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -42,62 +42,45 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install H5 dependencies
+      - name: Install editor dependencies
+        working-directory: Packages/MarkwiseEditor
         run: npm install --no-audit --no-fund
 
-      - name: Type-check and build CodeMirror editor
+      - name: Type-check and build packaged H5 editor resources
+        working-directory: Packages/MarkwiseEditor
         run: npm run build
 
-      - name: Test JSBridge protocol primitives
+      - name: Test packaged JSBridge protocol
+        working-directory: Packages/MarkwiseEditor
         run: npm run test:bridge
 
-      - name: Validate Xcode project file
-        run: xcodebuild -list -project Markwise.xcodeproj
-
-      - name: Resolve local Swift packages
-        run: |
-          xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseMac
-          xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseiOS
-
-      - name: Test shared Swift Package
+      - name: Test MarkwiseCore package
         run: swift test --package-path Packages/MarkwiseCore
 
-      - name: Build Xcode macOS application
-        run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+      - name: Test MarkwiseEditor package
+        run: swift test --package-path Packages/MarkwiseEditor
 
-      - name: Build Xcode iOS application (iPhone and iPad)
-        run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseiOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/DerivedData-iOS CODE_SIGNING_ALLOWED=NO build
-
-      - name: Verify macOS and iOS app products
+      - name: Validate app project and resolve packages
         run: |
-          MAC_APP_PATH=".build/DerivedData/Build/Products/Debug/MarkwiseMac.app"
-          IOS_APP_PATH=".build/DerivedData-iOS/Build/Products/Debug-iphonesimulator/MarkwiseiOS.app"
-          test -d "$MAC_APP_PATH"
-          test -x "$MAC_APP_PATH/Contents/MacOS/MarkwiseMac"
-          test -f "$MAC_APP_PATH/Contents/Resources/editor-dist/index.html"
-          test -d "$IOS_APP_PATH"
-          test -f "$IOS_APP_PATH/Info.plist"
+          xcodebuild -list -project MarkwiseApp/Markwise/Markwise.xcodeproj
+          xcodebuild -resolvePackageDependencies -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise
 
+      - name: Build macOS application
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/MarkwiseMac ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 
-      # The replacement app project lives separately from the reusable Swift package.
-      # Build it explicitly so the CI result covers the project that will become primary.
-      - name: Validate replacement Xcode project
-        run: xcodebuild -list -project MarkwiseApp/Markwise/Markwise.xcodeproj
+      - name: Build iOS/iPadOS application
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/MarkwiseiOS CODE_SIGNING_ALLOWED=NO build
 
-      - name: Resolve replacement project package dependencies
-        run: xcodebuild -resolvePackageDependencies -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise
-
-      - name: Build replacement macOS application
-        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/ReplacementMac ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
-
-      - name: Build replacement iOS/iPadOS application
-        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/ReplacementiOS CODE_SIGNING_ALLOWED=NO build
-
-      - name: Verify replacement app products
+      - name: Verify packaged editor resources in both apps
+        shell: bash
         run: |
-          MAC_APP_PATH=".build/ReplacementMac/Build/Products/Debug/Markwise.app"
-          IOS_APP_PATH=".build/ReplacementiOS/Build/Products/Debug-iphonesimulator/Markwise.app"
+          set -euo pipefail
+          MAC_APP_PATH=".build/MarkwiseMac/Build/Products/Debug/Markwise.app"
+          IOS_APP_PATH=".build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app"
           test -d "$MAC_APP_PATH"
           test -x "$MAC_APP_PATH/Contents/MacOS/Markwise"
+          test -f "$MAC_APP_PATH/Contents/Info.plist"
           test -d "$IOS_APP_PATH"
           test -f "$IOS_APP_PATH/Info.plist"
+          find "$MAC_APP_PATH" -path '*/editor-dist/index.html' -print -quit | grep -q .
+          find "$IOS_APP_PATH" -path '*/editor-dist/index.html' -print -quit | grep -q .

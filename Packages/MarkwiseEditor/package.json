@@ -1,12 +1,12 @@
 {
-  "name": "markwise-editor",
+  "name": "@markwise/editor",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "vite --config vite.config.ts",
+    "build": "tsc --noEmit && vite build --config vite.config.ts",
+    "preview": "vite preview --config vite.config.ts",
     "test:bridge": "node --experimental-strip-types --test Editor/tests/bridge-*.test.mjs"
   },
   "dependencies": {

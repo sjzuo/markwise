@@ -16,7 +16,10 @@ let package = Package(
     targets: [
         .target(
             name: "MarkwiseEditor",
-            dependencies: ["MarkwiseCore"]
+            dependencies: ["MarkwiseCore"],
+            resources: [
+                .copy("Resources/editor-dist")
+            ]
         ),
         .testTarget(
             name: "MarkwiseEditorTests",

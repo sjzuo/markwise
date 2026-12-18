@@ -4,7 +4,7 @@ export default defineConfig({
   root: "Editor",
   base: "./",
   build: {
-    outDir: "../MarkwiseMac/Resources/editor-dist",
+    outDir: "../Resources/editor-dist",
     emptyOutDir: true
   }
 });
