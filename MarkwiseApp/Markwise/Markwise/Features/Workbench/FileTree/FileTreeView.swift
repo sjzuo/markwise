@@ -57,7 +57,7 @@ struct FileTreeView: View {
                     }
                 } label: {
                     Image(systemName: "plus")
-                        .font(.system(size: 14, weight: .medium))
+                        .font(WorkbenchTypography.ui(14, weight: .medium))
                         .foregroundStyle(palette.secondaryInk)
                         .frame(width: 26, height: 26)
                         .contentShape(Rectangle())
@@ -297,7 +297,7 @@ struct FileTreeView: View {
                 .menuStyle(.borderlessButton)
             }
         }
-        .font(.system(size: 12, weight: document.id == selectedDocumentID ? .medium : .regular))
+        .font(WorkbenchTypography.ui(12, weight: document.id == selectedDocumentID ? .medium : .regular))
         .padding(.horizontal, 10)
         .frame(height: 30)
         .background(

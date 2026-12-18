@@ -21,7 +21,7 @@ struct InspectorView: View {
                 Spacer()
                 Button(action: onClose) {
                     Image(systemName: "xmark")
-                        .font(.system(size: 11, weight: .medium))
+                        .font(WorkbenchTypography.mono(11, weight: .medium))
                         .foregroundStyle(palette.mutedInk)
                         .frame(width: 24, height: 24)
                         .contentShape(Rectangle())

@@ -88,7 +88,7 @@ struct LibrarySidebarView: View {
     private func libraryRow(_ library: Library) -> some View {
         HStack(spacing: 6) {
             Image(systemName: library.storageKind == .database ? "books.vertical" : "folder")
-                .font(.system(size: 13, weight: .regular))
+                .font(WorkbenchTypography.ui(13))
                 .frame(width: 16)
 
             if editingLibraryID == library.id {
@@ -103,7 +103,7 @@ struct LibrarySidebarView: View {
                     onSelect(library)
                 } label: {
                     Text(library.name)
-                        .font(.system(size: 12, weight: library.id == activeLibraryID ? .semibold : .regular))
+                        .font(WorkbenchTypography.ui(12, weight: library.id == activeLibraryID ? .semibold : .regular))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
