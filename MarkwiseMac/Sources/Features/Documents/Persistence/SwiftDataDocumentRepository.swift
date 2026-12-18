@@ -68,6 +68,23 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         }
     }
 
+    func updateDocumentMetrics(
+        id: DocumentID,
+        libraryID: UUID,
+        wordCount: Int,
+        lineCount: Int
+    ) async throws {
+        guard wordCount >= 0, lineCount >= 1 else {
+            throw DocumentRepositoryError.unsupportedOperation
+        }
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        record.wordCount = wordCount
+        record.lineCount = lineCount
+        try saveContext()
+    }
+
     func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {
         guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
             throw DocumentRepositoryError.notFound
