@@ -74,7 +74,18 @@ struct WorkbenchView: View {
                 snapshot: snapshot,
                 selectedDocumentID: model.selectedDocument?.id,
                 onSelectDocument: model.selectDocument,
-                onCreateDocument: { Task { await model.createDocument() } }
+                onCreateDocument: { folderID in
+                    try await model.createDocument(in: folderID)
+                },
+                onCreateFolder: { parentID in
+                    try await model.createFolder(in: parentID)
+                },
+                onRenameDocument: { document, title in
+                    try await model.renameDocument(document, to: title)
+                },
+                onRenameFolder: { folder, name in
+                    try await model.renameFolder(folder, to: name)
+                }
             )
             .frame(width: 248)
 
@@ -85,7 +96,7 @@ struct WorkbenchView: View {
                     EditorHostView(document: document, repository: model.activeDocumentRepository)
                 } else {
                     WorkbenchEmptyDocumentView {
-                        Task { await model.createDocument() }
+                        Task { _ = try? await model.createDocument() }
                     }
                 }
             }
