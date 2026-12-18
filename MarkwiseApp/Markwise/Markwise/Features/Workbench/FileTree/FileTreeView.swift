@@ -116,20 +116,21 @@ struct FileTreeView: View {
         snapshot.documents.filter { $0.folderID == nil }.sorted { $0.updatedAt > $1.updatedAt }
     }
 
-    @ViewBuilder
-    private func folderBranch(_ folder: DocumentFolder) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            folderRow(folder)
-            if expandedFolderIDs.contains(folder.id.rawValue) {
-                ForEach(childFolders(of: folder), id: \.id) { child in
-                    folderBranch(child)
-                }
-                ForEach(childDocuments(of: folder), id: \.id) { document in
-                    documentRow(document)
+    private func folderBranch(_ folder: DocumentFolder) -> AnyView {
+        AnyView(
+            VStack(alignment: .leading, spacing: 2) {
+                folderRow(folder)
+                if expandedFolderIDs.contains(folder.id.rawValue) {
+                    ForEach(childFolders(of: folder), id: \.id) { child in
+                        folderBranch(child)
+                    }
+                    ForEach(childDocuments(of: folder), id: \.id) { document in
+                        documentRow(document)
+                    }
                 }
             }
-        }
-        .padding(.leading, folder.parentID == nil ? 0 : 14)
+            .padding(.leading, folder.parentID == nil ? 0 : 14)
+        )
     }
 
     private func childFolders(of folder: DocumentFolder) -> [DocumentFolder] {
