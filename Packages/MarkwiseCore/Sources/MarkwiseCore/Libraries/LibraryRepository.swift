@@ -4,6 +4,8 @@ public protocol LibraryRepository: Sendable {
     func fetchLibraries() async throws -> [Library]
     /// Implementations must recheck duplicate names atomically with insertion.
     func insert(_ library: Library) async throws
+    /// Implementations must recheck duplicate names atomically with update.
+    func update(_ library: Library) async throws
 }
 
 public struct CreateLibrary: Sendable {
