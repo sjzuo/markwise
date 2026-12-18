@@ -107,11 +107,17 @@ struct FileTreeView: View {
     @ViewBuilder
     private func folderRow(_ folder: DocumentFolder) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "folder")
-                .foregroundStyle(palette.mutedInk)
             if editingTarget == .folder(folder.id) {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(palette.mutedInk)
+                    .frame(width: 16)
+                Image(systemName: "folder")
+                    .foregroundStyle(palette.primaryInk)
                 nameEditor
             } else {
+                Image(systemName: "folder")
+                    .foregroundStyle(palette.mutedInk)
                 Text(folder.name)
                     .lineLimit(1)
                     .foregroundStyle(palette.secondaryInk)
@@ -124,6 +130,13 @@ struct FileTreeView: View {
         .padding(.horizontal, 10)
         .padding(.leading, folder.parentID == nil ? 0 : 14)
         .frame(height: 30)
+        .padding(.horizontal, 4)
+        .background(
+            editingTarget == .folder(folder.id)
+                ? palette.selection.opacity(0.5)
+                : .clear,
+            in: RoundedRectangle(cornerRadius: WorkbenchTheme.compactCornerRadius)
+        )
         .contentShape(Rectangle())
         .contextMenu {
             Button("新建文稿", systemImage: "doc.badge.plus") {
@@ -179,6 +192,18 @@ struct FileTreeView: View {
     private var nameEditor: some View {
         TextField("名称", text: $draftName)
             .textFieldStyle(.plain)
+            .font(.system(size: 12))
+            .foregroundStyle(palette.primaryInk)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(
+                palette.fileTree,
+                in: RoundedRectangle(cornerRadius: 3)
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: 3)
+                    .stroke(palette.primaryInk.opacity(0.4), lineWidth: 1)
+            }
             .focused($isNameFieldFocused)
             .onSubmit(commitEditing)
     }
