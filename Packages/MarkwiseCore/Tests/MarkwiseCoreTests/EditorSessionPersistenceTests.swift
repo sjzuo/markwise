@@ -133,6 +133,50 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(saved.folds, [fold])
     }
 
+    func testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt() async throws {
+        let originalDate = Date(timeIntervalSince1970: 1_700_000_000)
+        let initial = MarkwiseDocument(
+            libraryID: UUID(),
+            body: "# A\\n内容",
+            updatedAt: originalDate,
+            contentRevision: 12
+        )
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+        let folds = [EditorFoldRange(stableID: "012345abcdef", level: 2, folded: true)]
+
+        try await persistence.apply(folds: folds)
+
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(snapshot.folds, folds)
+        XCTAssertEqual(saved.folds, [DocumentFoldState(
+            stableID: "012345abcdef", headingLevel: 2, isFolded: true
+        )])
+        XCTAssertEqual(snapshot.contentRevision, 12)
+        XCTAssertEqual(saved.contentRevision, 12)
+        XCTAssertEqual(saved.updatedAt, originalDate)
+    }
+
+    func testInvalidFoldChangesAreRejectedBeforePersistence() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "# A", contentRevision: 3)
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        do {
+            try await persistence.apply(folds: [EditorFoldRange(stableID: "bad-id", level: 7, folded: true)])
+            XCTFail("Expected invalid fold state")
+        } catch {
+            XCTAssertEqual(error as? EditorSessionPersistenceError, .invalidFoldState)
+        }
+
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertTrue(snapshot.folds.isEmpty)
+        XCTAssertTrue(saved.folds.isEmpty)
+        XCTAssertEqual(saved.contentRevision, 3)
+    }
+
     func testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt() async throws {
         let originalDate = Date(timeIntervalSince1970: 1_700_000_000)
         let initial = MarkwiseDocument(
@@ -285,6 +329,17 @@ private actor InMemoryDocumentRepository: DocumentRepository {
         accepted.contentRevision = expectedRevision + 1
         document = accepted
         return accepted
+    }
+
+    func updateDocumentFolds(
+        id: DocumentID,
+        libraryID: UUID,
+        folds: [DocumentFoldState]
+    ) async throws {
+        guard id == document.id, libraryID == document.libraryID else {
+            throw DocumentRepositoryError.notFound
+        }
+        document.folds = folds
     }
 
     func updateDocumentMetrics(
