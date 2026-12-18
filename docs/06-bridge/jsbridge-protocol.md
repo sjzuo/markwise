@@ -65,6 +65,24 @@
 
 完整 payload、字段约束、节流参数与命令字典以原始 v1.1.2 §5.3–5.4 为当前基线；本文件先提取通道职责，后续应生成可机器校验的 JSON Schema 与 Swift/TypeScript 共享契约。
 
+## fold.change 载荷与持久化语义
+
+Web → Native 的 `fold.change` 是 event，payload 必须且只能包含：
+
+```ts
+{
+  docId: string,
+  folds: Array<{ stableID: string; level: 1 | 2 | 3 | 4 | 5 | 6; folded: boolean }>
+}
+```
+
+- `stableID` 为 12 位小写十六进制 SHA-1 前缀；同一文稿内必须唯一。
+- `folds` 是当前文稿完整标题集合，不是仅包含已折叠标题的增量集合；无可折叠内容的标题不进入集合。
+- H5 在折叠/展开或文稿标题结构变化后 300ms trailing 发送全量状态。
+- Native 必须校验 docId、字段集合、stableID、标题级别和唯一性；非法载荷返回 `BAD_REQUEST`。
+- 持久化只更新 `Document.folds`，不得增加 `contentRevision`、更新正文 `updatedAt` 或改变 `lastSyncedRevision`。
+- `doc.load` 从持久化文稿读取完整折叠集合；H5 按当前 stableID 映射恢复，未命中项静默丢弃。
+
 ## 内容一致性规则
 
 1. content.change 携带 baseVersion；原生仅在版本匹配时应用增量。
