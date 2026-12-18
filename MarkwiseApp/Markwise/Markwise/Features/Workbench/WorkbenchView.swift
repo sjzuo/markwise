@@ -8,6 +8,8 @@ struct WorkbenchView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var model: WorkbenchViewModel
     @State private var isPresentingLibraryCreation = false
+    @State private var isNavigationVisible = true
+    @State private var isInspectorVisible = true
 
     init(container: ModelContainer) {
         _model = State(initialValue: WorkbenchViewModel(container: container))
@@ -61,59 +63,74 @@ struct WorkbenchView: View {
 
     private func readyWorkspace(_ snapshot: WorkbenchSnapshot) -> some View {
         HStack(spacing: 0) {
-            LibrarySidebarView(
-                libraries: snapshot.libraries,
-                activeLibraryID: snapshot.activeLibrary.id,
-                onSelect: { library in Task { await model.selectLibrary(library) } },
-                onCreateLibrary: { isPresentingLibraryCreation = true },
-                onRename: { library, name in
-                    try await model.renameLibrary(library, to: name)
-                }
-            )
-            .frame(width: 184)
-
-            WorkbenchDivider(color: palette.divider)
-
-            FileTreeView(
-                snapshot: snapshot,
-                selectedDocumentID: model.selectedDocument?.id,
-                newlyCreatedDocumentID: model.newlyCreatedDocumentID,
-                onSelectDocument: model.selectDocument,
-                onCreateDocument: { folderID in
-                    try await model.createDocument(in: folderID)
-                },
-                onCreateFolder: { parentID in
-                    try await model.createFolder(in: parentID)
-                },
-                onRenameDocument: { document, title in
-                    try await model.renameDocument(document, to: title)
-                },
-                onRenameFolder: { folder, name in
-                    try await model.renameFolder(folder, to: name)
-                }
-            )
-            .frame(width: 248)
-
-            WorkbenchDivider(color: palette.divider)
-
-            Group {
-                if let document = model.selectedDocument {
-                    MarkwiseEditorView(document: document, repository: model.activeDocumentRepository)
-                } else {
-                    WorkbenchEmptyDocumentView {
-                        Task { _ = try? await model.createDocument() }
+            if isNavigationVisible {
+                LibrarySidebarView(
+                    libraries: snapshot.libraries,
+                    activeLibraryID: snapshot.activeLibrary.id,
+                    onSelect: { library in Task { await model.selectLibrary(library) } },
+                    onCreateLibrary: { isPresentingLibraryCreation = true },
+                    onRename: { library, name in
+                        try await model.renameLibrary(library, to: name)
                     }
-                }
+                )
+                .frame(width: 160)
+
+                WorkbenchDivider(color: palette.divider)
+
+                FileTreeView(
+                    snapshot: snapshot,
+                    selectedDocumentID: model.selectedDocument?.id,
+                    newlyCreatedDocumentID: model.newlyCreatedDocumentID,
+                    onSelectDocument: model.selectDocument,
+                    onCreateDocument: { folderID in
+                        try await model.createDocument(in: folderID)
+                    },
+                    onCreateFolder: { parentID in
+                        try await model.createFolder(in: parentID)
+                    },
+                    onRenameDocument: { document, title in
+                        try await model.renameDocument(document, to: title)
+                    },
+                    onRenameFolder: { folder, name in
+                        try await model.renameFolder(folder, to: name)
+                    }
+                )
+                .frame(width: 240)
+
+                WorkbenchDivider(color: palette.divider)
             }
+
+            WorkbenchEditorPane(
+                document: model.selectedDocument,
+                repository: model.activeDocumentRepository,
+                libraryName: snapshot.activeLibrary.name,
+                locationName: selectedLocationName(in: snapshot),
+                isInspectorVisible: isInspectorVisible,
+                onToggleNavigation: { withAnimation(.easeOut(duration: 0.12)) {
+                    isNavigationVisible.toggle()
+                } },
+                onToggleInspector: { withAnimation(.easeOut(duration: 0.12)) {
+                    isInspectorVisible.toggle()
+                } },
+                onCreateDocument: {
+                    Task { _ = try? await model.createDocument() }
+                }
+            )
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(palette.documentCanvas)
 
-            WorkbenchDivider(color: palette.divider)
-
-            InspectorView(document: model.selectedDocument)
-                .frame(width: 248)
+            if isInspectorVisible {
+                WorkbenchDivider(color: palette.divider)
+                InspectorView(document: model.selectedDocument)
+                    .frame(width: 240)
+            }
         }
         .background(palette.appBackground)
+    }
+
+    private func selectedLocationName(in snapshot: WorkbenchSnapshot) -> String? {
+        guard let folderID = model.selectedDocument?.folderID else { return nil }
+        return snapshot.folders.first(where: { $0.id == folderID })?.name
     }
 }
 

@@ -1,0 +1,118 @@
+#if os(macOS)
+import SwiftUI
+import MarkwiseCore
+import MarkwiseEditor
+
+struct WorkbenchEditorPane: View {
+    let document: MarkwiseDocument?
+    let repository: any DocumentRepository
+    let libraryName: String
+    let locationName: String?
+    let isInspectorVisible: Bool
+    let onToggleNavigation: () -> Void
+    let onToggleInspector: () -> Void
+    let onCreateDocument: () -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var palette: WorkbenchTheme.Palette {
+        WorkbenchTheme.palette(for: colorScheme)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            toolbar
+
+            if let document {
+                documentHeading(document)
+                MarkwiseEditorView(document: document, repository: repository)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                WorkbenchEmptyDocumentView(onCreateDocument: onCreateDocument)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .background(palette.documentCanvas)
+    }
+
+    private var toolbar: some View {
+        HStack(spacing: 10) {
+            toolbarButton("sidebar.left", help: "显示或隐藏侧边栏", action: onToggleNavigation)
+
+            HStack(spacing: 7) {
+                Text(libraryName)
+                if let locationName {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 9, weight: .medium))
+                    Text(locationName)
+                        .foregroundStyle(palette.primaryInk)
+                }
+            }
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(palette.secondaryInk)
+            .lineLimit(1)
+
+            Spacer(minLength: 12)
+
+            toolbarButton(
+                isInspectorVisible ? "sidebar.right" : "sidebar.right",
+                help: isInspectorVisible ? "隐藏检查器" : "显示检查器",
+                action: onToggleInspector,
+                isActive: isInspectorVisible
+            )
+        }
+        .padding(.horizontal, 24)
+        .frame(height: 48)
+        .background(palette.documentCanvas)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(palette.divider).frame(height: 1)
+        }
+    }
+
+    private func documentHeading(_ document: MarkwiseDocument) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(document.title)
+                .font(.system(size: 30, weight: .semibold, design: .rounded))
+                .tracking(-0.5)
+                .foregroundStyle(palette.primaryInk)
+                .lineLimit(2)
+
+            HStack(spacing: 8) {
+                Text("\(document.wordCount.formatted()) 字")
+                Text("·").foregroundStyle(palette.mutedInk)
+                Text("更新于 \(document.updatedAt.formatted(date: .abbreviated, time: .shortened))")
+            }
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(palette.mutedInk)
+            .monospacedDigit()
+        }
+        .frame(maxWidth: 760, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .padding(.horizontal, 28)
+        .padding(.top, 42)
+        .padding(.bottom, 24)
+        .background(palette.documentCanvas)
+    }
+
+    private func toolbarButton(
+        _ symbol: String,
+        help: String,
+        action: @escaping () -> Void,
+        isActive: Bool = false
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 14, weight: .regular))
+                .foregroundStyle(isActive ? palette.primaryInk : palette.secondaryInk)
+                .frame(width: 28, height: 28)
+                .background(
+                    isActive ? palette.selection : .clear,
+                    in: RoundedRectangle(cornerRadius: 4)
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(help)
+    }
+}
+#endif

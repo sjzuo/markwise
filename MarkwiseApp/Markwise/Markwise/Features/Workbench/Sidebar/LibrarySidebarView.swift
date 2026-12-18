@@ -22,30 +22,19 @@ struct LibrarySidebarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text("文库")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(palette.mutedInk)
-                Spacer()
-                Button(action: onCreateLibrary) {
-                    Image(systemName: "plus")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(palette.secondaryInk)
-                        .frame(width: 24, height: 24)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .help("新建文库")
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 22)
-            .padding(.bottom, 12)
+            Text("文库")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(palette.secondaryInk)
+                .padding(.horizontal, 16)
+                .padding(.top, 28)
+                .padding(.bottom, 8)
 
-            VStack(spacing: 3) {
+            VStack(spacing: 2) {
                 ForEach(libraries) { library in
                     libraryRow(library)
                 }
             }
+            .padding(.horizontal, 8)
 
             if let errorMessage {
                 Text(errorMessage)
@@ -58,14 +47,39 @@ struct LibrarySidebarView: View {
 
             Spacer(minLength: 16)
 
-            HStack(spacing: 8) {
-                Image(systemName: "gearshape")
-                Text("设置")
+            Button(action: onCreateLibrary) {
+                HStack(spacing: 8) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 12, weight: .medium))
+                    Text("新建库")
+                        .font(.system(size: 12, weight: .medium))
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(palette.secondaryInk)
+                .padding(.horizontal, 10)
+                .frame(height: 32)
+                .contentShape(Rectangle())
             }
-            .font(.system(size: 12))
-            .foregroundStyle(palette.secondaryInk)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 18)
+            .buttonStyle(.plain)
+            .padding(.horizontal, 8)
+            .padding(.bottom, 6)
+
+            Button {} label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "gearshape")
+                        .font(.system(size: 12))
+                    Text("设置")
+                        .font(.system(size: 12))
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(palette.secondaryInk)
+                .padding(.horizontal, 10)
+                .frame(height: 32)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 8)
+            .padding(.bottom, 14)
         }
         .frame(maxHeight: .infinity)
         .background(palette.libraryRail)
@@ -77,15 +91,15 @@ struct LibrarySidebarView: View {
     }
 
     private func libraryRow(_ library: Library) -> some View {
-        HStack(spacing: 9) {
+        HStack(spacing: 6) {
             Image(systemName: library.storageKind == .database ? "books.vertical" : "folder")
                 .font(.system(size: 13, weight: .regular))
-                .frame(width: 18)
+                .frame(width: 16)
 
             if editingLibraryID == library.id {
                 TextField("文库名称", text: $draftName)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 13))
+                    .font(.system(size: 12))
                     .focused($isNameFieldFocused)
                     .onSubmit(commitEditing)
                     .onAppear { isNameFieldFocused = true }
@@ -94,7 +108,7 @@ struct LibrarySidebarView: View {
                     onSelect(library)
                 } label: {
                     Text(library.name)
-                        .font(.system(size: 13, weight: library.id == activeLibraryID ? .semibold : .regular))
+                        .font(.system(size: 12, weight: library.id == activeLibraryID ? .semibold : .regular))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -102,16 +116,19 @@ struct LibrarySidebarView: View {
                 .buttonStyle(.plain)
                 .onTapGesture(count: 2) { beginEditing(library) }
             }
-            Spacer(minLength: 0)
+
+            Image(systemName: library.storageKind == .database ? "internaldrive" : "folder")
+                .font(.system(size: 10))
+                .foregroundStyle(palette.mutedInk)
+                .help(library.storageKind == .database ? "数据库存储" : "本地文件夹存储")
         }
         .foregroundStyle(palette.primaryInk)
-        .padding(.horizontal, 10)
-        .frame(height: 34)
+        .padding(.horizontal, 8)
+        .frame(height: 32)
         .background(
             library.id == activeLibraryID ? palette.selection : .clear,
-            in: RoundedRectangle(cornerRadius: WorkbenchTheme.compactCornerRadius)
+            in: RoundedRectangle(cornerRadius: 4)
         )
-        .padding(.horizontal, 8)
         .contentShape(Rectangle())
         .contextMenu {
             Button("重命名库", systemImage: "pencil") {
