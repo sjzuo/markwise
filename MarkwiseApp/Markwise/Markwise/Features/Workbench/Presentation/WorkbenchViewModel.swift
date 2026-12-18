@@ -99,9 +99,9 @@ final class WorkbenchViewModel {
         let baseName = parentID == nil ? "新建文件夹" : "新建子文件夹"
         var candidate = baseName
         var suffix = 2
-        let siblingNames = existing.filter { $0.parentID == parentID }.map(\\.name)
+        let siblingNames = existing.filter { $0.parentID == parentID }.map(\.name)
         while DocumentNameValidator.conflicts(candidate, with: siblingNames) {
-            candidate = "\\(baseName) \\(suffix)"
+            candidate = "\(baseName) \(suffix)"
             suffix += 1
         }
         let folder = try await activeDocumentRepository.createFolder(
