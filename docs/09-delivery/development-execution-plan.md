@@ -29,6 +29,31 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 
 因此：可以推进文档审计、工程准备方案、非 UI 技术验证规划；任何缺少设计依据的界面与交互实现必须暂停，直至补齐并确认设计。
 
+## 2.1 目标工程结构与平台实施边界
+
+长期工程结构固定为一个仓库、一个 Xcode 工程、两个 App Target 和一个共享核心 Package：MarkwiseMac（macOS）、MarkwiseiOS（iPhone+iPad）与 Packages/MarkwiseCore。Editor/ 保存共享 H5 编辑器内核。
+
+不创建独立 iPad Target，不拆成两个独立 Xcode 工程。共享业务逻辑而非强行共享所有 UI；平台文件访问、窗口/场景、菜单、快捷键、触控与键盘适配由各自 Target 实现。
+
+**现状：** 当前仓库已有一个 Xcode 工程、MarkwiseMac Target 和支持 iOS 的 Core Package；MarkwiseiOS Target 尚未创建。
+
+### 跨平台工程落地顺序
+
+1. 审计 macOS Target 中的文件、框架和 API，标记平台无关与 macOS 专属依赖。
+2. 将可复用领域模型、用例和协议收敛到 MarkwiseCore，保持 Core 不依赖 App Target。
+3. 审查 H5 资源打包、Bridge 协议与 WKWebView 生命周期，抽离平台无关部分。
+4. 检查 iPhone/iPad UI 设计覆盖；设计缺失的页面和状态不得自行实现。
+5. 在现有 Xcode 工程中新增 MarkwiseiOS Target，配置部署版本、签名、资源、Entitlements 和 Core 依赖。
+6. 为 macOS、iOS 分别建立构建与测试 CI，共享 Core 测试单独执行。
+7. 先完成 iOS 空壳构建与 H5 宿主技术验证，再按已确认设计逐模块实现。
+
+### CI 工具链策略
+
+- CI 明确选择 Xcode 主版本，不依赖 macos-latest 隐式升级。
+- GitHub-hosted Xcode 27 runner 使用 xcode-27 或 xcode-27-xlarge 标签，当前为 Apple Silicon arm64 runner。
+- 迁移前验证项目依赖、模拟器测试、签名能力与 runner 额度成本；可先增加独立 Xcode 27 验证任务，保留现有稳定工具链作为兼容基线。
+- CI 成功只证明对应 runner 上的构建/自动化测试，不替代真实设备的触控、IME、文件授权和 UI 验收。
+
 ## 3. 阶段路线图
 
 ### 阶段 0：基线审计与开发准备
