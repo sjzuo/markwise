@@ -95,6 +95,18 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         try saveContext()
     }
 
+    func updateDocumentFolds(
+        id: DocumentID,
+        libraryID: UUID,
+        folds: [DocumentFoldState]
+    ) async throws {
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        record.foldsData = try JSONEncoder().encode(folds)
+        try saveContext()
+    }
+
     func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {
         guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
             throw DocumentRepositoryError.notFound
