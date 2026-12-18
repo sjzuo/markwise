@@ -52,7 +52,7 @@ struct FileTreeView: View {
                         .frame(height: 30)
                     }
 
-                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }) { document in
+                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \.id) { document in
                         Button {
                             onSelectDocument(document)
                         } label: {
