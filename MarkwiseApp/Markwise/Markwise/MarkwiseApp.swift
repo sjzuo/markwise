@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MarkwiseCore
 
 @main
 struct MarkwiseApp: App {

@@ -10,6 +10,12 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../../Packages/MarkwiseCore",
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "Markwise", "target-membership": [ "Markwise" ] },
     {
@@ -30,6 +36,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "MarkwiseCore",
+          "product-name": "MarkwiseCore",
+          "build-phase": "frameworks",
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
