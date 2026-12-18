@@ -1,10 +1,14 @@
 import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+
+const editorRoot = fileURLToPath(new URL("./Editor", import.meta.url));
+const editorOutput = fileURLToPath(new URL("./Resources/editor-dist", import.meta.url));
 
 export default defineConfig({
-  root: "Editor",
+  root: editorRoot,
   base: "./",
   build: {
-    outDir: "Resources/editor-dist",
+    outDir: editorOutput,
     emptyOutDir: true
   }
 });
