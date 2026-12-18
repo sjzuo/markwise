@@ -81,6 +81,11 @@ final class EditorSessionCoordinator {
     }
 
     func applyFoldChange(_ payload: [String: Any]) async throws -> [String: Any] {
+        guard Set(payload.keys) == Set(["docId", "folds"]),
+              let rawFolds = payload["folds"] as? [[String: Any]],
+              rawFolds.allSatisfy({ Set($0.keys) == Set(["stableID", "level", "folded"]) }) else {
+            throw BridgePayloadError.invalidPayload
+        }
         let change = try decode(EditorFoldChange.self, from: payload)
         guard change.docId.caseInsensitiveCompare(documentID) == .orderedSame,
               EditorFoldRange.isValidCollection(change.folds) else {
@@ -140,6 +145,8 @@ final class EditorSessionCoordinator {
             return .conflict
         case .persistenceFailure:
             return .persistence
+        case .invalidFoldState:
+            return .invalidPayload
         }
     }
 
