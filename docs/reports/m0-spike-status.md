@@ -1,56 +1,64 @@
 # M0 工程与编辑器会话状态
 
-## 已建立
+## 当前工程结构
 
-- 正式 Xcode 工程：`Markwise.xcodeproj`，macOS App target 最低部署版本 macOS 14。
-- 独立本地 Swift Package：`Packages/MarkwiseCore`，由 Xcode App 工程引用。
-- SwiftUI App 入口与 WKWebView 编辑器宿主。
-- H5 编辑器工程：Vite + TypeScript + CodeMirror 6。
-- H5 → Native 与 Native → H5 基础桥接传输、通道路由和协议测试。
-- `EditorDocumentSnapshot`、`EditorDocumentLoadPayload` 与平台无关 `EditorSession`。
-- `EditorSession` 当前支持文稿身份校验、UTF-16 ChangeSet 补丁应用、版本冲突拒绝和全量 commit；相关 Swift 测试纳入 Package 测试目标。
-- GitHub Actions 包含 H5 build、Bridge tests、Swift Package tests、Xcode build 与资源打包验证。
+- 正式 Xcode 工程：`MarkwiseApp/Markwise/Markwise.xcodeproj`，单一 `Markwise` App Target，构建 macOS 与 iOS/iPadOS。
+- 共享领域 Package：`Packages/MarkwiseCore`。
+- 自包含编辑器 Package：`Packages/MarkwiseEditor`，由 App 通过 `MarkwiseEditorView` 公开入口使用。
+- `MarkwiseEditor` 内含 Swift 会话模型、持久化协调、WKWebView 宿主、JSBridge、H5 源码、测试、npm/Vite 配置及编译资源目录。
+- 依赖方向为 `MarkwiseEditor → MarkwiseCore`；Core 不依赖 Editor。
 
-## 当前验证
+## 已迁入 MarkwiseEditor
 
-- 最新分支 HEAD：`17ad978ed1020422935b71e60cbc908f46525328`。
-- GitHub Actions Run #195（`50049067706`）：success。
-- 上述成功仅证明 CI 构建与自动化测试通过，不等同于真实 Mac 交互验收。
+- `EditorDocumentID`、`EditorDocumentSnapshot`、`EditorFoldRange`、`EditorCursorPosition` 与 `EditorDocumentLoadPayload`。
+- `EditorSession`、`EditorContentChange`、`EditorContentCommit`、`EditorMetrics`、`EditorContentIntegrity`。
+- `EditorSessionPersistence` 与会话模型测试。
+- 原生 `EditorBridge`、`EditorSessionCoordinator`、`EditorWebView` 与公开入口 `MarkwiseEditorView`。
+- H5 源码、Bridge 测试、TypeScript 配置、npm 依赖清单与 Vite 配置。
+
+## H5 资源构建与加载
+
+- H5 构建输出：`Packages/MarkwiseEditor/Resources/editor-dist`。
+- Swift Package 通过 `.copy("Resources/editor-dist")` 将输出复制到资源 Bundle。
+- 运行时通过 `Bundle.module` 查找 `editor-dist/index.html`，不再依赖 App 的 `Bundle.main`。
+- 干净 checkout 中的 `.gitkeep` 仅用于保留资源目录；运行编辑器前必须在 `Packages/MarkwiseEditor` 执行 `npm install` 与 `npm run build`。
+- CI 已更新为先构建 H5，再运行 JSBridge 与两个 Swift Package 测试，最后构建 macOS/iOS App 并检查两端资源是否打包。
+
+## 当前验证状态
+
+- 已将编辑器代码迁入 Package 并更新 App 的本地 Package 依赖。
+- 最新代码验证必须以当前分支 HEAD 对应的 GitHub Actions 结果为准；尚未据此宣称 CI 通过。
+- 尚未完成用户真实 Mac 环境的光标、中文 IME、失焦提交等交互验收。
+- Package 内提供 iOS UIKit/WebKit 宿主适配；iOS App 壳与移动端 UI 尚未按最终设计接入。
+- 旧根目录 Xcode 工程与旧 App 源码尚待在新工程 CI 验证后清理。
 
 ## 尚未完成 / 未验证
 
-- `EditorSession` 尚未注入 `EditorBridge`，Web → Native 的 `content.change` / `content.commit` 尚未接入会话。
-- Native → Web 的 `doc.load` / `doc.patch` 尚未端到端接通。
-- 尚无真实文稿 Repository / 持久化数据源；H5 目前仍以示例文稿启动。
-- v1.1.2 §5.4 定义了 `content.change` 的 `fullTextLength`、`crc32` 字段，但没有给出这两个字段的明确类型约束；不得自行猜测后写入跨端契约。
-- 尚未验证连续增量更新、commit、外部变更冲突与三方合并的完整往返流程。
-- 尚未在用户真实 Mac 环境进行光标、中文 IME、失焦提交等交互验收。
-- 当前只有 macOS target；iPadOS / iOS target 尚未创建。
-
-## 下一阶段
-
-1. 明确并固定内容事件校验字段的类型约束。
-2. 在 `MarkwiseMac/Sources/Features/Editor/Session/` 建立平台协调层，负责桥接事件与共享 `EditorSession` 的生命周期；传输层不直接操作持久化模型。
-3. 接通 `content.change` / `content.commit`，并增加路由与冲突测试。
-4. 建立真实文稿数据源后接通 `doc.load` / `doc.patch`。
-5. 完成端到端与真实 Mac 验收。
+- macOS/iOS 两端从 Package resource bundle 实际加载 H5 的运行时验收。
+- 连续增量更新、commit、外部变更冲突与三方合并的完整往返流程。
+- 用户真实设备上的光标、中文 IME、失焦提交、快捷键与触控验收。
+- 编辑器多窗口共享会话及完整恢复流程。
 
 ## 构建命令
 
 ```sh
-npm install
+cd Packages/MarkwiseEditor
+npm install --no-audit --no-fund
 npm run build
 npm run test:bridge
+cd ../..
 swift test --package-path Packages/MarkwiseCore
-xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+swift test --package-path Packages/MarkwiseEditor
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 ## 工程与 Package 的职责边界
 
-- `Markwise.xcodeproj` 负责 App Target、构建配置、资源和平台集成。
-- `Packages/MarkwiseCore/Package.swift` 负责跨平台领域模型与纯逻辑。
-- H5 编辑器保留根目录 `package.json` 管理依赖，与 Swift Package 无关。
-
+- `MarkwiseApp/Markwise/Markwise.xcodeproj` 负责 App Target、构建配置、应用壳与平台业务集成。
+- `Packages/MarkwiseCore/Package.swift` 负责跨平台领域模型与共享业务规则。
+- `Packages/MarkwiseEditor/Package.swift` 负责完整编辑器能力与 H5 编译资源。
+- App 只引用 `MarkwiseEditorView`，不应复制或直接维护编辑器内部实现。
 
 ## M2.1 · 新建库领域与本机持久化基础（进行中）
 
@@ -59,5 +67,5 @@ xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug 
 - 新增 macOS SwiftData LibraryRecord 与本机数据库 Repository；当前配置明确使用本地 store（CloudKit disabled），不提前启用同步。
 - 新增应用级 CloudSyncSettings 值类型，并将全局开关默认 OFF 持久化到本机 UserDefaults（不放入 CloudKit 数据模型，避免设置控制其自身同步容器的循环依赖）。
 - 新增本地文件夹授权服务：校验目录、写权限、安全书签及与已有本地库根目录的重叠；新增 macOS `LibraryCreationService`，组合数据库创建与文件夹授权流程供 UI 调用。
-- 新建库 UI 尚未接入；等待用户明日优化 UI 后再接入，不在本阶段擅自改 UI。
+- 新建库 UI 尚未接入；等待用户确认 UI 后再接入，不在本阶段擅自改 UI。
 - CI 与 macOS 编译结果以本阶段最新 HEAD 对应的 Actions run 为准；尚未完成人机交互验收。

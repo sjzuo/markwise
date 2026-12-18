@@ -1,39 +1,57 @@
-# ADR-016：一个 Xcode 工程，两个 App Target，共享核心 Package
+# ADR-016：一个 Xcode 工程与自包含编辑器 Package
 
 - 状态：Accepted
 - 日期：2026-12-18
-- 决策范围：仓库组织、Xcode 工程、平台 Target 与共享代码边界
+- 决策范围：仓库组织、Xcode 工程、平台构建与共享代码边界
 
 ## 背景
 
-Markwise 面向 macOS、iPadOS 与 iOS。产品需要共享文稿模型、业务规则、Markdown 编辑内核和 Bridge 契约，同时保留桌面与移动平台不同的原生交互体验。拆成两个独立 Xcode 工程会增加工程配置、依赖版本、共享代码和 CI 维护成本；将三个平台放进单一 App Target 又会混淆平台生命周期、系统 API、签名能力和 UI 适配边界。
+Markwise 面向 macOS、iPadOS 与 iOS。应用壳需要保持 Apple 原生体验，而 Markdown 编辑器需要作为可复用、可独立集成的能力交付。编辑器内部包含 H5 源码与构建工具链、编译资源、WKWebView 宿主、JSBridge、会话状态和持久化协调。若这些实现散落在 App 与仓库根目录，外部集成方就必须理解和维护编辑器内部细节。
 
 ## 决策
 
-采用一个 Git 仓库、一个 Markwise.xcodeproj、两个独立 App Target 和一个共享 Swift Package：
+采用一个 Git 仓库、一个跨平台 Xcode App 工程，以及两个职责清晰的 Swift Packages：
 
-1. MarkwiseMac：macOS App Target。
-2. MarkwiseiOS：iOS App Target，同时支持 iPhone 与 iPad，不单独创建 iPad Target。
-3. Packages/MarkwiseCore：跨平台领域模型、业务规则、用例、仓储协议和平台无关协调逻辑。
-4. Editor/：共享 H5 编辑器内核与公共协议；WKWebView 宿主和平台集成按 Target 分别适配。
+1. `MarkwiseApp/Markwise/Markwise.xcodeproj`：正式 Xcode 工程。当前使用一个 `Markwise` App Target，同时构建 macOS 与 iOS/iPadOS。
+2. `Packages/MarkwiseCore`：跨平台领域模型、业务规则、用例、仓储协议和共享持久化抽象。
+3. `Packages/MarkwiseEditor`：自包含 Markdown 编辑器 Package，提供公开入口 `MarkwiseEditorView`，并拥有编辑器会话模型、WKWebView 平台宿主、JSBridge、H5 源码、测试、Node/Vite 构建配置和编译资源。
+
+依赖方向：
+
+```text
+MarkwiseApp ────────┬──> MarkwiseEditor ───> MarkwiseCore
+                    └─────────────────────> MarkwiseCore
+```
+
+Core 不得依赖 Editor；Editor 可以依赖 Core 的文稿模型与仓储协议。
 
 ## 边界规则
 
-- Core 不依赖 App Target，不包含平台专属 UI、应用入口或平台文件访问实现。
-- 平台专属文件访问、窗口/场景生命周期、菜单、快捷键、触控和键盘适配留在对应 Target。
-- 共享业务逻辑与数据契约，不强求 macOS/iOS 共用相同应用壳或页面布局。
-- iPhone 与 iPad 共用 iOS Target，通过自适应布局、窗口尺寸与输入方式适配。
-- 不创建第二个独立 Xcode 工程，除非未来出现明确的组织或交付隔离需求并经项目负责人重新决策。
+- App 负责应用入口、窗口/场景、导航、文件树、Inspector、菜单、工具栏、设置与应用级业务编排。
+- Editor Package 负责编辑器能力的完整生命周期。外部 App 只通过公开 API 使用编辑器，不复制或管理内部 WebView、Bridge、Session 或 H5 资源。
+- macOS 使用 `NSViewRepresentable`，iOS 使用 `UIViewRepresentable`；平台差异封装在 Editor Package 内部。
+- H5 资源通过 SwiftPM resource bundle 打包，并由 Package 内部使用 `Bundle.module` 加载；不得依赖 `Bundle.main` 或 App 的资源目录。
+- H5 编译产物输出到 `Packages/MarkwiseEditor/Resources/editor-dist`。构建 H5 后再构建 Swift Package / App。
+- Core 不包含平台专属 UI、App 生命周期或编辑器实现。
+- iPhone 与 iPad 共用 iOS 构建目标；移动端应用壳与布局仍须以确认后的设计为准。
 
 ## 当前落地状态
 
-当前仓库已有 Markwise.xcodeproj、MarkwiseMac 与 MarkwiseiOS 两个 App Target，以及支持 macOS/iOS 的 MarkwiseCore Package。MarkwiseiOS 已配置 iOS 27.0 部署目标、iPhone+iPad 设备族、独立 Bundle Identifier，并依赖共享 MarkwiseCore；当前入口仅为无界面的空场景占位，尚未接入移动端 UI、WKWebView 宿主、原生导航或平台服务。iOS Simulator 通用构建已加入 Xcode 27 CI，须以最新 CI 结果确认构建通过。
+正式工程位于 `MarkwiseApp/Markwise/Markwise.xcodeproj`，通过本地 Package 依赖 `MarkwiseCore` 与 `MarkwiseEditor`。编辑器会话模型、Bridge、WKWebView 宿主和 H5 工程已迁入 `Packages/MarkwiseEditor`。公开入口为：
+
+```swift
+import MarkwiseEditor
+
+MarkwiseEditorView(document: document, repository: repository)
+```
+
+CI 已调整为先构建 H5 资源，再测试两个 Swift Packages，并构建 macOS 与 iOS App。构建与运行结论以当前 HEAD 对应的 Actions 结果及实际设备验收为准。
 
 ## 后续步骤
 
-1. 持续审计 macOS Target 的平台专属依赖，禁止将 AppKit / NSViewRepresentable 源码直接加入 iOS Target。
-2. 将平台无关业务逐步收敛至 MarkwiseCore。
-3. 补齐并确认 iPhone/iPad UI 设计覆盖。
-4. iOS Target 空壳已建立；下一步按已确认设计实现 iOS 原生应用壳与 UIKit / WKWebView 宿主。
-5. 验证 iOS 27 Simulator CI，并为 iOS Target 增加独立测试。
-6. 在真实 iPhone/iPad 设备或模拟器完成交互验收。
+1. 验证 MarkwiseEditor 的 Swift 测试、H5 构建和 JSBridge 测试。
+2. 验证 macOS 与 iOS App 都包含 Package 资源 Bundle，并能从 `Bundle.module` 加载编辑器入口。
+3. 清理旧的根目录 Xcode 工程和旧 App 源码，确保没有活动引用。
+4. 更新剩余工程文档与开发命令。
+5. 按确认后的移动端设计接入 iOS 应用壳；不在没有设计稿时发明移动端 UI。
+6. 在真实 Mac / iPhone / iPad 或模拟器完成交互验收。

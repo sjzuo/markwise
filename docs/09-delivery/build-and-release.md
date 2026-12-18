@@ -1,26 +1,48 @@
 # Build and Release
 
-**Status:** Proposed · No application target or release pipeline verified  
+**Status:** Active development · Xcode 27 / macOS 27 / iOS 27 build pipeline configured  
 **Source:** v1.1.2 §4.1, §7 M1/M4, §6.4.
 
-## Build outputs
+## Project layout
 
-The design proposes native iOS/iPadOS/macOS targets and a Vite + TypeScript CodeMirror 6 editor bundle copied into app resources. The editor output should target Safari 17, use relative paths for offline loading, avoid React/Vue/Svelte, contain no more than three files, and stay within 450KB gzip.
+- Xcode project: `MarkwiseApp/Markwise/Markwise.xcodeproj`
+- Shared domain package: `Packages/MarkwiseCore`
+- Self-contained editor package: `Packages/MarkwiseEditor`
+- H5 source: `Packages/MarkwiseEditor/Editor`
+- Vite output / SwiftPM resources: `Packages/MarkwiseEditor/Resources/editor-dist`
 
-These are proposed constraints; no application source project or build output has been verified in this repository.
+The editor Package owns the H5 source, npm dependencies, build configuration, bridge tests, native WKWebView host, JSBridge, session layer and compiled web resources. The App consumes the public `MarkwiseEditorView` entry point.
 
-## Local build workflow (free tools)
+## Local build workflow
 
-1. Install compatible Xcode from Apple and Node.js LTS.
-2. Install JS dependencies from the committed lockfile.
-3. Run formatting, lint, type-check, and editor unit tests.
-4. Build the editor bundle in production mode.
-5. Check output file count, relative paths, and gzip size.
-6. Build and test native targets in Xcode.
-7. Run platform UI and integration test plans.
-8. Archive only after required gates pass.
+Requirements: Xcode 27.0, macOS 27 SDK, iOS 27 SDK, and Node.js 22.
 
-Exact commands must be updated to match actual project manifests and schemes; these steps are not executable until those files exist.
+From the repository root:
+
+```sh
+cd Packages/MarkwiseEditor
+npm install --no-audit --no-fund
+npm run build
+npm run test:bridge
+cd ../..
+swift test --package-path Packages/MarkwiseCore
+swift test --package-path Packages/MarkwiseEditor
+xcodebuild -list -project MarkwiseApp/Markwise/Markwise.xcodeproj
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj \
+  -scheme Markwise -configuration Debug \
+  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj \
+  -scheme Markwise -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+Run the H5 build before building the Swift Package/App. Vite writes the production bundle into `Resources/editor-dist`; SwiftPM copies that directory into the Package resource bundle, and the runtime loads it through `Bundle.module`. The tracked `.gitkeep` only preserves the resource directory in a clean checkout; it is not a usable editor build. If H5 source changes, rebuild the assets before launching the app.
+
+CI performs the same order: install Node dependencies, type-check/build H5, run JSBridge tests, run both Swift Package test suites, then build macOS and iOS apps and verify that both app products contain `editor-dist/index.html`.
+
+## Build constraints
+
+The editor uses Vite + TypeScript + CodeMirror 6, relative asset paths for offline file loading, and no React/Vue/Svelte runtime. Output size and file-count budgets remain subject to the product's delivery requirements and must be measured against the actual production output.
 
 ## Versioning proposal
 
