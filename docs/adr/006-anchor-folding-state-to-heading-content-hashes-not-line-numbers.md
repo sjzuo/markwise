@@ -1,6 +1,6 @@
 # ADR-006: Anchor folding state to heading-content hashes, not line numbers
 
-**Status:** Accepted · H5 and native persistence implementation in progress  
+**Status:** Accepted · H5/native implementation CI-validated; runtime acceptance pending  
 **Source decision:** v1.1.2 ADR-6 and §2.4  
 **Date:** 2026-12-18
 
@@ -31,7 +31,7 @@ occurrenceIndex: zero-based occurrence of the normalized heading text across the
 - Unit tests cover normalization, SHA-1 output, duplicate-heading disambiguation across levels, and level-independent identity.
 - H5 now emits the complete heading fold collection through `fold.change` with a 300ms trailing debounce. Native validates the exact payload and serializes persistence through `EditorSessionPersistence`.
 - `DocumentRepository.updateDocumentFolds` and the SwiftData adapter persist `Document.folds` without changing `contentRevision`, `updatedAt`, or `lastSyncedRevision`.
-- Automated CI validation and a real app close/reopen verification are still pending; this ADR does not claim end-to-end acceptance is complete.
+- H5 type-check/build, MarkwiseCore tests, macOS build, and iOS Simulator build pass in PR CI. Real Mac close/reopen verification remains pending; this ADR does not claim end-to-end acceptance is complete.
 - Changes to the algorithm must update the product specification, this ADR, and the shared tests together.
 
 ## Revisit when
