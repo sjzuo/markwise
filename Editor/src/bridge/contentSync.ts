@@ -6,22 +6,69 @@ import { serializedPayloadSize } from "./protocol.ts";
 
 type ChangePatch = { from: number; to: number; insert: string };
 
+export type DocumentFoldRange = {
+  stableID: string;
+  level: number;
+  folded: boolean;
+};
+
+export type DocumentCursorPosition = {
+  line: number;
+  ch: number;
+};
+
 export function applyDocumentLoad(
   dispatch: (text: string) => void,
   payload: Record<string, unknown>,
-): { documentId: string; version: number; text: string } {
+): {
+  documentId: string;
+  version: number;
+  text: string;
+  folds: DocumentFoldRange[];
+  restoreCursor?: DocumentCursorPosition;
+} {
   const documentId = payload.documentId;
   const text = payload.text;
   const version = payload.version;
+  const folds = payload.folds;
+  const restoreCursor = payload.restoreCursor;
+
+  const validFolds = Array.isArray(folds) && folds.every(item => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    const fold = item as Record<string, unknown>;
+    return typeof fold.stableID === "string" && fold.stableID.length > 0 &&
+      Number.isInteger(fold.level) && (fold.level as number) >= 1 &&
+      (fold.level as number) <= 6 && typeof fold.folded === "boolean";
+  });
+  const validCursor = restoreCursor === undefined || (
+    restoreCursor !== null &&
+    typeof restoreCursor === "object" &&
+    !Array.isArray(restoreCursor) &&
+    Number.isInteger((restoreCursor as Record<string, unknown>).line) &&
+    ((restoreCursor as Record<string, unknown>).line as number) >= 1 &&
+    Number.isInteger((restoreCursor as Record<string, unknown>).ch) &&
+    ((restoreCursor as Record<string, unknown>).ch as number) >= 0
+  );
+
   if (
     typeof documentId !== "string" || documentId.length === 0 ||
     typeof text !== "string" ||
+    payload.encoding !== "utf-8" ||
     !Number.isSafeInteger(version) || (version as number) < 0 ||
-    typeof payload.readOnly !== "boolean"
+    typeof payload.readOnly !== "boolean" ||
+    !validFolds || !validCursor
   ) throw new Error("BAD_REQUEST");
 
   dispatch(text);
-  return { documentId, version: version as number, text };
+  return {
+    documentId,
+    version: version as number,
+    text,
+    folds: folds as DocumentFoldRange[],
+    ...(restoreCursor === undefined
+      ? {}
+      : { restoreCursor: restoreCursor as DocumentCursorPosition }),
+  };
 }
 
 export type ContentChangeSync = {
