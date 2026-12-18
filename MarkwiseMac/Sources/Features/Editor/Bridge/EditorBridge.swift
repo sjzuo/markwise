@@ -221,6 +221,8 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                         result = try await sessionCoordinator.applyContentChange(payload)
                     case "content.commit":
                         result = try await sessionCoordinator.applyContentCommit(payload)
+                    case "metrics.change":
+                        result = try await sessionCoordinator.applyMetrics(payload)
                     default:
                         replyHandler(nil, "UNKNOWN_CHANNEL")
                         return
