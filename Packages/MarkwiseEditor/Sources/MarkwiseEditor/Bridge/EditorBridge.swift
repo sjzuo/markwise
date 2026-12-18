@@ -302,7 +302,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                         if nsError.domain == "MarkwiseBridge" && nsError.code == 2 {
                             self.hasTerminalLoadFailure = true
                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
-                            self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")
+                            try? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")
                         }
                     }
                 }
