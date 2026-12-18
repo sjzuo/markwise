@@ -259,9 +259,15 @@ final class LocalFolderDocumentRepository: DocumentRepository {
 
     func createFolder(_ folder: DocumentFolder) async throws -> DocumentFolder {
         try validateLibrary(folder.libraryID)
+        let normalized = try DocumentNameValidator.normalized(folder.name)
+        let siblings = try await fetchFolders(libraryID: folder.libraryID, includingTrashed: false)
+            .filter { $0.parentID == folder.parentID }
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.name)) else {
+            throw DocumentRepositoryError.duplicateName
+        }
         let parent = try directoryURL(for: folder.parentID)
-        let target = parent.appendingPathComponent(sanitizedName(folder.name), isDirectory: true)
-        guard !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        let target = parent.appendingPathComponent(sanitizedName(normalized), isDirectory: true)
+        guard !fileManager.fileExists(atPath: target.path) else { throw DocumentRepositoryError.duplicateName }
         try fileManager.createDirectory(at: target, withIntermediateDirectories: false)
         let relative = relativePath(for: target)
         index.folders[relative] = folder.id.rawValue
