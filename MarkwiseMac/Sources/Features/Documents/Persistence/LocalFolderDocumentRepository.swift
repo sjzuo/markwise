@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import MarkwiseCore
 
@@ -7,6 +8,8 @@ enum LocalFolderRepositoryError: Error {
     case notFound
     case revisionConflict
     case unsupportedOperation
+    case indexCorrupted
+    case invalidUTF8
 }
 
 /// File-backed repository for a user-owned Markdown directory.
@@ -29,13 +32,19 @@ final class LocalFolderDocumentRepository: DocumentRepository {
     init(access: LocalFolderAccessSession) throws {
         self.access = access
         indexURL = access.rootURL.appendingPathComponent(".markwise-index.json")
-        if let data = try? Data(contentsOf: indexURL),
-           let decoded = try? JSONDecoder().decode(Index.self, from: data) {
-            index = decoded
+        if fileManager.fileExists(atPath: indexURL.path) {
+            let data = try Data(contentsOf: indexURL)
+            do {
+                index = try JSONDecoder().decode(Index.self, from: data)
+            } catch {
+                // Never replace an unreadable index with an empty one: doing so
+                // would discard stable document/folder identities and trash state.
+                throw LocalFolderRepositoryError.indexCorrupted
+            }
         } else {
             index = Index()
+            try ensureIndexIsSaved()
         }
-        try ensureIndexIsSaved()
     }
 
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
@@ -51,7 +60,10 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             let relative = relativePath(for: fileURL)
             let isTrashed = index.trashedDocuments.contains(relative)
             guard includingTrashed || !isTrashed else { continue }
-            let body = try String(contentsOf: fileURL, encoding: .utf8)
+            let bodyData = try coordinatedRead(from: fileURL)
+            guard let body = String(data: bodyData, encoding: .utf8) else {
+                throw LocalFolderRepositoryError.invalidUTF8
+            }
             let values = try fileURL.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey, .fileSizeKey])
             let folderPath = (relative as NSString).deletingLastPathComponent
             let folderID = folderPath.isEmpty || folderPath == "." ? nil : FolderID(rawValue: folderIdentity(for: folderPath))
@@ -77,7 +89,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 isTrashed: isTrashed,
                 trashedAt: isTrashed ? modified : nil,
                 relativePath: relative,
-                fileContentHash: fileFingerprint(size: byteCount, modifiedAt: modified),
+                fileContentHash: fileFingerprint(data: bodyData),
                 fileModifiedAt: modified
             ))
         }
@@ -102,11 +114,8 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         guard let oldRelative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
         let oldURL = try safeURL(for: oldRelative)
         guard fileManager.fileExists(atPath: oldURL.path) else { throw LocalFolderRepositoryError.notFound }
-        let currentValues = try oldURL.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
-        let currentFingerprint = fileFingerprint(
-            size: currentValues.fileSize ?? 0,
-            modifiedAt: currentValues.contentModificationDate ?? .distantPast
-        )
+        let currentData = try coordinatedRead(from: oldURL)
+        let currentFingerprint = fileFingerprint(data: currentData)
         if let expectedFingerprint = document.fileContentHash, expectedFingerprint != currentFingerprint {
             throw LocalFolderRepositoryError.revisionConflict
         }
@@ -336,8 +345,23 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         directory.appendingPathComponent(try uniqueMarkdownFilename(title, in: directory))
     }
 
-    private func fileFingerprint(size: Int, modifiedAt: Date) -> String {
-        "\(size):\(modifiedAt.timeIntervalSince1970)"
+    private func fileFingerprint(data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func coordinatedRead(from url: URL) throws -> Data {
+        var coordinationError: NSError?
+        var readError: Error?
+        var result: Data?
+        let coordinator = NSFileCoordinator(filePresenter: nil)
+        coordinator.coordinate(readingItemAt: url, options: [], error: &coordinationError) { coordinatedURL in
+            do { result = try Data(contentsOf: coordinatedURL) }
+            catch { readError = error }
+        }
+        if let coordinationError { throw coordinationError }
+        if let readError { throw readError }
+        guard let result else { throw LocalFolderRepositoryError.notFound }
+        return result
     }
 
     private func coordinatedWrite(_ data: Data, to url: URL) throws {
