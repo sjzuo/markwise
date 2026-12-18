@@ -90,7 +90,7 @@ public struct EditorSession: Sendable {
     /// Replaces persisted fold intent without changing the document body revision.
     @discardableResult
     public mutating func apply(folds: [EditorFoldRange]) -> Bool {
-        guard EditorFoldRangeValidation.isValid(folds) else { return false }
+        guard EditorFoldRange.isValidCollection(folds) else { return false }
         snapshot.folds = folds
         return true
     }
