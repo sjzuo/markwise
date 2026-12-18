@@ -1,7 +1,9 @@
 #if os(macOS)
 import AppKit
 #elseif os(iOS)
-import UIKitimport WebKit
+import UIKit
+#endif
+import WebKit
 
 @MainActor
 final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
@@ -253,4 +255,3 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     }
 }
 
-#endif
