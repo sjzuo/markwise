@@ -38,7 +38,7 @@ struct FileTreeView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
-                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }) { folder in
+                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \.id) { folder in
                         HStack(spacing: 8) {
                             Image(systemName: "folder")
                                 .foregroundStyle(palette.mutedInk)
