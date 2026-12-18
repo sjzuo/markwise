@@ -1,6 +1,6 @@
 # ADR-012: Support three library storage backends with one backend per library
 
-**Status:** Proposed · Not yet accepted or implemented  
+**Status:** Superseded by ADR-015  
 **Source decision:** v1.1.2 ADR-12  
 **Date:** Not recorded in source baseline
 
