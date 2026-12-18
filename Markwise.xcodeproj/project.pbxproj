@@ -243,7 +243,7 @@
       isa = PBXProject;
       attributes = {
         BuildIndependentTargetsInParallel = 1;
-        LastUpgradeCheck = 1600;
+        LastUpgradeCheck = 2700;
         TargetAttributes = {
           A60000000000000000000001 = {CreatedOnToolsVersion = 16.0; };
           A60000000000000000000002 = {CreatedOnToolsVersion = 27.0; };
@@ -413,7 +413,9 @@
       };
       name = Release;
     };
-/* End XCBuildConfiguration section *//* Begin XCConfigurationList section */
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
     A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */ = {
       isa = XCConfigurationList;
       buildConfigurations = (
