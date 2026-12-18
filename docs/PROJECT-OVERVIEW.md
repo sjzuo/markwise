@@ -8,7 +8,7 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 - 单一 WYSIWYG 编辑画布。
 - 安静、极简、适合长文阅读的写作体验。
 - 支持标题、列表、任务列表、表格、引用、链接和代码块。
-- 产品目标覆盖 macOS、iPadOS、iOS；当前工程先建立 macOS 原生宿主和共享 H5 编辑器内核。
+- 产品目标覆盖 macOS、iPadOS、iOS；采用一个 Git 仓库、一个 Xcode 工程、两个 App Target（macOS 与 iOS）。iPhone 与 iPad 共用 iOS Target。
 
 ## 项目入口
 - [文档中心](README.md)
@@ -25,7 +25,9 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 .
 ├── AGENTS.md                         # 唯一根目录规则文件
 ├── Markwise.xcodeproj/               # 正式 Xcode 工程
-├── MarkwiseMac/                      # SwiftUI + WKWebView 原生宿主
+├── MarkwiseMac/                      # macOS App Target
+├── MarkwiseiOS/                       # iOS App Target（iPhone + iPad）
+├── Packages/MarkwiseCore/             # 跨平台共享核心 Package
 ├── Editor/                           # H5 编辑器（Vite + TypeScript + CodeMirror）
 ├── package.json / tsconfig.json       # H5 工程配置
 └── docs/                             # 全部项目文档、设计稿与历史资料
@@ -43,13 +45,16 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 
 ## 当前实现状态
 
-- 已建立 Xcode macOS App 工程结构，但当前提交尚未获得成功的 Xcode 构建验证。
-- H5 编辑器目前是 CodeMirror 基础脚手架，不代表最终 WYSIWYG Live Preview 已完成。
-- 当前仅有 macOS target；iPadOS/iOS targets 尚未创建。
+- 已建立一个 Xcode 工程，目前只有 MarkwiseMac Target。
+- MarkwiseCore Package 已支持 macOS 与 iOS，但 MarkwiseiOS App Target 尚未创建。
+- iPhone 与 iPad 将共用 iOS Target，通过自适应布局与交互适配区分体验。
+- H5 编辑器与公共协议尽可能共享；平台宿主和系统集成分别实现。
+- 上述是目标架构，未创建的 Target 不得标记为已实现。
 - 设计文档中的功能只有在代码实现并通过相应验证后，才能标记为已实现或已验证。
 
 ## 开发约定
 1. 开发前必须检查对应 UI 设计；缺少设计的具体功能暂停，不影响有设计依据的其他功能。
 2. 编辑画布由 H5 实现；应用外壳、导航、文件管理、Inspector、工具栏和系统服务由原生实现。
 3. 保护已经完成并验证通过的行为，改动后执行相应回归测试。
-4. 优先使用免费、开源工具和依赖。
+4. 共享业务逻辑，不强求共享所有 UI；平台专属 API 留在对应 App Target。
+5. 优先使用免费、开源工具和依赖。
