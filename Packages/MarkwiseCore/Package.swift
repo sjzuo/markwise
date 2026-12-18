@@ -4,8 +4,8 @@ import PackageDescription
 let package = Package(
     name: "MarkwiseCore",
     platforms: [
-        .macOS(.v14),
-        .iOS(.v17)
+        .macOS("27.0"),
+        .iOS("27.0")
     ],
     products: [
         .library(name: "MarkwiseCore", targets: ["MarkwiseCore"])
