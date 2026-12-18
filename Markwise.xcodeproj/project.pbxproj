@@ -377,8 +377,6 @@
       };
       name = Release;
     };
-/* End XCBuildConfiguration section */
-
     AB0000000000000000000005 /* Debug iOS target */ = {
       isa = XCBuildConfiguration;
       buildSettings = {
@@ -415,7 +413,7 @@
       };
       name = Release;
     };
-/* Begin XCConfigurationList section */
+/* End XCBuildConfiguration section *//* Begin XCConfigurationList section */
     A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */ = {
       isa = XCConfigurationList;
       buildConfigurations = (
