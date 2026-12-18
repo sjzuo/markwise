@@ -21,6 +21,8 @@ public protocol DocumentRepository: Sendable {
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument]
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument
     func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument
+    /// Updates editor-derived counters without changing contentRevision or updatedAt.
+    func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws
     func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws
     func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws
 
