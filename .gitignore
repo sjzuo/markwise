@@ -16,3 +16,7 @@ npm-debug.log*
 # Build output
 build/
 dist/
+.build/
+
+# Node.js dependencies
+node_modules/
