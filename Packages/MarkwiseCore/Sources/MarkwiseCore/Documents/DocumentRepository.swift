@@ -12,10 +12,12 @@ public enum DocumentRepositoryError: Error, Equatable, Sendable {
 
 /// Persistence boundary shared by database and local-folder implementations.
 ///
-/// Implementations must scope every lookup and mutation by libraryID. A save
-/// must compare expectedRevision with the stored revision, persist the new body
-/// atomically, and only then return the accepted document. It must not advance
-/// lastSyncedRevision merely because a local write succeeded.
+/// Implementations must scope every lookup and mutation by libraryID. Document
+/// insertion must reject a case-insensitive duplicate title within the same
+/// library/folder among non-trashed siblings. A save must compare expectedRevision
+/// with the stored revision, persist the new body atomically, and only then return
+/// the accepted document. It must not advance lastSyncedRevision merely because a
+/// local write succeeded.
 public protocol DocumentRepository: Sendable {
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument?
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument]
