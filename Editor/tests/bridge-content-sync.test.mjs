@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createContentChangeHandler } from "../src/bridge/contentSync.ts";
+import { applyDocumentLoad, createContentChangeHandler } from "../src/bridge/contentSync.ts";
 
 function installBridge(postMessage) {
   const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -147,5 +147,56 @@ test("does not reassign a queued change set to a newly active document", async (
     assert.equal(baseVersion, 20);
   } finally {
     restore();
+  }
+});
+
+
+test("doc.load validates and returns folds and cursor restoration metadata", () => {
+  let dispatched;
+  const payload = {
+    documentId: "00000000-0000-0000-0000-000000000001",
+    text: "# Restored",
+    encoding: "utf-8",
+    version: 7,
+    folds: [{ stableID: "heading-1", level: 1, folded: true }],
+    readOnly: false,
+    restoreCursor: { line: 3, ch: 5 },
+  };
+  const result = applyDocumentLoad(text => { dispatched = text; }, payload);
+  assert.equal(dispatched, payload.text);
+  assert.deepEqual(result, {
+    documentId: payload.documentId,
+    version: 7,
+    text: payload.text,
+    folds: payload.folds,
+    restoreCursor: payload.restoreCursor,
+  });
+});
+
+test("doc.load rejects malformed encoding, fold ranges, and cursor positions before dispatch", () => {
+  const valid = {
+    documentId: "doc-1",
+    text: "body",
+    encoding: "utf-8",
+    version: 1,
+    folds: [],
+    readOnly: false,
+  };
+  const invalidPayloads = [
+    { ...valid, encoding: "utf16" },
+    { ...valid, folds: [{ stableID: "", level: 1, folded: true }] },
+    { ...valid, folds: [{ stableID: "h1", level: 7, folded: true }] },
+    { ...valid, folds: [{ stableID: "h1", level: 1, folded: "yes" }] },
+    { ...valid, restoreCursor: { line: 0, ch: 0 } },
+    { ...valid, restoreCursor: { line: 1, ch: -1 } },
+    { ...valid, restoreCursor: { line: 1.5, ch: 0 } },
+  ];
+  for (const payload of invalidPayloads) {
+    let dispatched = false;
+    assert.throws(
+      () => applyDocumentLoad(() => { dispatched = true; }, payload),
+      /BAD_REQUEST/,
+    );
+    assert.equal(dispatched, false);
   }
 });
