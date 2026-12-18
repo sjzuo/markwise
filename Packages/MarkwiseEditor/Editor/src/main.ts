@@ -27,6 +27,7 @@ installNativeBridge();
 const initialDocument = "# 正在连接文档…";
 
 const readOnlyCompartment = new Compartment();
+const historyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
 let isDocumentLoaded = false;
 let baseVersion = 0;
@@ -38,7 +39,7 @@ const contentSync = createContentChangeHandler(
 const state = EditorState.create({
   doc: initialDocument,
   extensions: [
-    history(),
+    historyCompartment.of(history()),
     readOnlyCompartment.of(EditorState.readOnly.of(true)),
     markdown({ extensions: GFM }),
     livePreview,
@@ -129,6 +130,9 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     );
     view.dispatch({
       effects: [
+        // A document load is a hard undo boundary. The temporary connection
+        // placeholder must never be reachable through Cmd+Z or persisted.
+        historyCompartment.reconfigure(history()),
         readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
         restoreFoldState(loaded.folds),
       ],
