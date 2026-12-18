@@ -165,7 +165,9 @@ struct FileTreeView: View {
         .padding(.leading, document.folderID == nil ? 0 : 14)
         .contentShape(Rectangle())
         .onTapGesture {
-            if editingTarget == nil { onSelectDocument(document) }
+            // Selecting another document also moves focus away from the inline editor.
+            // The focus-change handler commits the current name; do not swallow this click.
+            onSelectDocument(document)
         }
         .contextMenu {
             Button("重命名", systemImage: "pencil") {
@@ -179,9 +181,6 @@ struct FileTreeView: View {
             .textFieldStyle(.plain)
             .focused($isNameFieldFocused)
             .onSubmit(commitEditing)
-            .onAppear {
-                isNameFieldFocused = true
-            }
     }
 
     private func beginEditing(_ document: MarkwiseDocument) {
