@@ -62,14 +62,14 @@ Markwise supports multiple libraries. Requiring users to choose a library on eve
 
 ### Follow-up work
 
-- [ ] Add a device-local `LibrarySelectionStore` keyed by `LibraryID`.
+- [x] Add a device-local `LibrarySelectionStore` keyed by `LibraryID`.
 - [ ] Add a launch-time library resolver in the native library coordination layer.
-- [ ] Add unit tests for first launch, restoration, removal, authorization failure, empty state, and per-device isolation.
+- [x] Add core resolver unit tests for first launch, restoration, removal, authorization failure, and empty state. Per-device persistence isolation still needs dedicated verification.
 - [ ] Implement empty/access-recovery UI only after the corresponding confirmed UI designs are available.
 
 ## Validation
 
-Not yet implemented or runtime-verified. Automated tests must cover all follow-up scenarios. UI behavior requires comparison against approved Stitch designs; no UI is authorized by this ADR alone.
+The pure launch resolver and device-local selection store are implemented. CI run #452 (push) and #453 (pull request) passed, including the shared Swift Package tests and macOS app build. The launch-time native coordinator is not yet connected to the app startup path, and per-device persistence isolation has not yet been separately tested. UI behavior requires comparison against approved Stitch designs; no UI is authorized by this ADR alone.
 
 ## References
 
