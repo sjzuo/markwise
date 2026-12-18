@@ -1,5 +1,6 @@
 import XCTest
-@testable import MarkwiseCore
+import MarkwiseCore
+@testable import MarkwiseEditor
 
 final class EditorSessionPersistenceTests: XCTestCase {
     func testConcurrentCommitsArePersistedInRevisionOrder() async throws {

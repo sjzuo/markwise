@@ -15,6 +15,10 @@
       "kind": "local",
       "path": "../../Packages/MarkwiseCore",
     },
+    {
+      "kind": "local",
+      "path": "../../Packages/MarkwiseEditor",
+    },
   ],
   "files": [
     { "kind": "folder", "path": "Markwise", "target-membership": [ "Markwise" ] },
@@ -41,6 +45,13 @@
         {
           "package": "MarkwiseCore",
           "product-name": "MarkwiseCore",
+          "build-phase": {
+            "build-phase": "frameworks",
+          },
+        },
+        {
+          "package": "MarkwiseEditor",
+          "product-name": "MarkwiseEditor",
           "build-phase": {
             "build-phase": "frameworks",
           },

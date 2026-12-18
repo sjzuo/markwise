@@ -1,6 +1,7 @@
 #if os(macOS)
 import Foundation
 import MarkwiseCore
+import MarkwiseEditor
 
 /// Adapts the platform-neutral editor session to the JavaScript bridge payloads.
 @MainActor

@@ -3,6 +3,7 @@ import Foundation
 import SwiftUI
 import WebKit
 import MarkwiseCore
+import MarkwiseEditor
 
 struct EditorWebView: NSViewRepresentable {
     private let document: MarkwiseDocument?

@@ -1,5 +1,5 @@
 import XCTest
-@testable import MarkwiseCore
+@testable import MarkwiseEditor
 
 final class EditorDocumentSnapshotTests: XCTestCase {
     func testSnapshotCodableRoundTripPreservesEditorState() throws {
