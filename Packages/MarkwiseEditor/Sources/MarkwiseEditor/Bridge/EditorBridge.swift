@@ -14,6 +14,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     private let sessionCoordinator: EditorSessionCoordinator
     private weak var webView: WKWebView?
     private var isReady = false
+    private var isInitializing = false
     private var queuedMessages: [PendingNativeMessage] = []
     private var queuedTimeoutTasks: [UUID: Task<Void, Never>] = [:]
 
@@ -47,7 +48,8 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     func send(
         _ channel: String,
         payload: [String: Any],
-        expectsReply: Bool = false
+        expectsReply: Bool = false,
+        bypassQueue: Bool = false
     ) async throws -> Any? {
         guard channel.range(
             of: #"^[a-z]+(?:\.[a-zA-Z]+)+$"#,
@@ -75,7 +77,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
 
         guard webView != nil else { throw TransportError.webViewUnavailable }
-        if isReady || channel == "theme.apply" {
+        if (isReady && !isInitializing) || channel == "theme.apply" || bypassQueue {
             return try await invoke(envelope, expectsReply: expectsReply)
         }
 
@@ -257,15 +259,24 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 }
 
                 isReady = true
+                isInitializing = true
                 replyHandler(["ok": true], nil)
-                flushQueue()
                 Task { @MainActor [weak self] in
                     guard let self else { return }
                     do {
-                        let payload = try await sessionCoordinator.documentLoadPayload()
-                        _ = try await send("doc.load", payload: payload, expectsReply: true)
+                        let payload = try await self.sessionCoordinator.documentLoadPayload()
+                        _ = try await self.send(
+                            "doc.load",
+                            payload: payload,
+                            expectsReply: true,
+                            bypassQueue: true
+                        )
+                        self.isInitializing = false
+                        self.flushQueue()
                     } catch {
-                        // The Web side remains unbound; a reload can retry doc.load.
+                        // Keep queued commands blocked; a subsequent editor.ready can retry doc.load.
+                        self.isReady = false
+                        self.isInitializing = false
                     }
                 }
                 return
