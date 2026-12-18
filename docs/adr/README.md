@@ -31,6 +31,7 @@ All 13 source decisions (ADR-01 through ADR-13) have been extracted into individ
 | [ADR-014](014-restore-the-last-used-library-on-app-launch.md) | Product decision | Device-local active library restoration |
 | [ADR-015](015-limit-library-storage-to-local-folder-and-app-database.md) | Product decision | Two supported storage modes; supersedes ADR-012 |
 | [ADR-016](016-use-one-xcode-project-with-macos-and-ios-app-targets.md) | Architecture decision | One Xcode project, two App Targets, shared Core Package |
+| [ADR-017](017-require-xcode-27-and-apple-platforms-27.md) | Platform/toolchain decision | Xcode 27.0, macOS 27.0 and iOS 27.0 baseline |
 
 ADR-012 has been superseded by [ADR-015](015-limit-library-storage-to-local-folder-and-app-database.md): the product now supports local folder and app-managed database libraries only. The historical iCloud Drive folder backend is not a current product option.
 
