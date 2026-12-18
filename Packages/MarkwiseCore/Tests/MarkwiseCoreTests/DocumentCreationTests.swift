@@ -46,7 +46,7 @@ final class DocumentCreationTests: XCTestCase {
         )
     }
 
-    func testDifferentFoldersCanReuseTheSameBaseTitleByScopeContract() {
+    func testTitleAllocationOnlyConsidersTheProvidedSiblingTitles() {
         // The use case filters fetched documents by folderID before title allocation.
         let firstFolder = FolderID()
         let secondFolder = FolderID()
