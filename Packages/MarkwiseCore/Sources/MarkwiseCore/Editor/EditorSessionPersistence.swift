@@ -3,6 +3,7 @@ import Foundation
 public enum EditorSessionPersistenceError: Error, Equatable, Sendable {
     case revisionConflict
     case persistenceFailure
+    case invalidFoldState
 }
 
 /// Serializes editor mutations around the asynchronous repository boundary.
