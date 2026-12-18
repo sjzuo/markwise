@@ -1,0 +1,380 @@
+import Foundation
+import MarkwiseCore
+
+enum LocalFolderRepositoryError: Error {
+    case invalidPath
+    case duplicateName
+    case notFound
+    case revisionConflict
+    case unsupportedOperation
+}
+
+/// File-backed repository for a user-owned Markdown directory.
+/// A small hidden index preserves Markwise identities without changing the
+/// Markdown files or requiring a proprietary document format.
+@MainActor
+final class LocalFolderDocumentRepository: DocumentRepository {
+    private struct Index: Codable {
+        var documents: [String: UUID] = [:]
+        var folders: [String: UUID] = [:]
+        var trashedDocuments: Set<String> = []
+        var trashedFolders: Set<String> = []
+    }
+
+    private let access: LocalFolderAccessSession
+    private let fileManager = FileManager.default
+    private let indexURL: URL
+    private var index: Index
+
+    init(access: LocalFolderAccessSession) throws {
+        self.access = access
+        indexURL = access.rootURL.appendingPathComponent(".markwise-index.json")
+        if let data = try? Data(contentsOf: indexURL),
+           let decoded = try? JSONDecoder().decode(Index.self, from: data) {
+            index = decoded
+        } else {
+            index = Index()
+        }
+        try ensureIndexIsSaved()
+    }
+
+    func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
+        guard libraryID == access.libraryID.rawValue else { throw DocumentRepositoryError.libraryMismatch }
+        return try fetchDocuments(libraryID: libraryID, includingTrashed: true)
+            .first { $0.id == id }
+    }
+
+    func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
+        try validateLibrary(libraryID)
+        var results: [MarkwiseDocument] = []
+        for fileURL in try markdownFiles() {
+            let relative = relativePath(for: fileURL)
+            let isTrashed = index.trashedDocuments.contains(relative)
+            guard includingTrashed || !isTrashed else { continue }
+            let body = try String(contentsOf: fileURL, encoding: .utf8)
+            let values = try fileURL.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey, .fileSizeKey])
+            let folderPath = (relative as NSString).deletingLastPathComponent
+            let folderID = folderPath.isEmpty || folderPath == "." ? nil : FolderID(rawValue: folderIdentity(for: folderPath))
+            let id = documentIdentity(for: relative)
+            let title = fileURL.deletingPathExtension().lastPathComponent
+            let modified = values.contentModificationDate ?? .now
+            let byteCount = (values.fileSize ?? body.lengthOfBytes(using: .utf8))
+            results.append(MarkwiseDocument(
+                id: DocumentID(rawValue: id),
+                libraryID: libraryID,
+                folderID: folderID,
+                title: title,
+                body: body,
+                bodyStorage: .file,
+                createdAt: values.creationDate ?? modified,
+                updatedAt: modified,
+                contentRevision: 0,
+                lastSyncedRevision: 0,
+                byteCount: byteCount,
+                lineCount: body.isEmpty ? 1 : body.components(separatedBy: .newlines).count,
+                wordCount: body.split { $0.isWhitespace || $0.isNewline }.count,
+                searchText: [title, body].joined(separator: "\n"),
+                isTrashed: isTrashed,
+                trashedAt: isTrashed ? modified : nil,
+                relativePath: relative,
+                fileContentHash: fileFingerprint(size: byteCount, modifiedAt: modified),
+                fileModifiedAt: modified
+            ))
+        }
+        return results.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument {
+        try validateLibrary(document.libraryID)
+        let folderURL = try directoryURL(for: document.folderID)
+        let filename = try uniqueMarkdownFilename(document.title, in: folderURL)
+        let target = folderURL.appendingPathComponent(filename)
+        try coordinatedWrite(Data(document.body.utf8), to: target)
+        let relative = relativePath(for: target)
+        index.documents[relative] = document.id.rawValue
+        index.trashedDocuments.remove(relative)
+        try ensureIndexIsSaved()
+        return try await fetchDocument(id: document.id, libraryID: document.libraryID) ?? document
+    }
+
+    func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
+        try validateLibrary(document.libraryID)
+        guard let oldRelative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
+        let oldURL = try safeURL(for: oldRelative)
+        guard fileManager.fileExists(atPath: oldURL.path) else { throw LocalFolderRepositoryError.notFound }
+        let currentValues = try oldURL.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+        let currentFingerprint = fileFingerprint(
+            size: currentValues.fileSize ?? 0,
+            modifiedAt: currentValues.contentModificationDate ?? .distantPast
+        )
+        if let expectedFingerprint = document.fileContentHash, expectedFingerprint != currentFingerprint {
+            throw LocalFolderRepositoryError.revisionConflict
+        }
+
+        let parentURL = oldURL.deletingLastPathComponent()
+        let filename = try uniqueMarkdownFilename(document.title, in: parentURL, excluding: oldURL)
+        let targetURL = parentURL.appendingPathComponent(filename)
+        try coordinatedWrite(Data(document.body.utf8), to: targetURL)
+        if targetURL != oldURL {
+            try fileManager.removeItem(at: oldURL)
+            let oldID = index.documents.removeValue(forKey: oldRelative)
+            let newRelative = relativePath(for: targetURL)
+            index.documents[newRelative] = oldID ?? document.id.rawValue
+            if index.trashedDocuments.remove(oldRelative) != nil {
+                index.trashedDocuments.insert(newRelative)
+            }
+        }
+        try ensureIndexIsSaved()
+        return try await fetchDocument(id: document.id, libraryID: document.libraryID) ?? document
+    }
+
+    func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws {
+        try validateLibrary(libraryID)
+        guard wordCount >= 0, lineCount >= 1,
+              try await fetchDocument(id: id, libraryID: libraryID) != nil else {
+            throw LocalFolderRepositoryError.notFound
+        }
+    }
+
+    func updateDocumentFolds(id: DocumentID, libraryID: UUID, folds: [DocumentFoldState]) async throws {
+        try validateLibrary(libraryID)
+        guard try await fetchDocument(id: id, libraryID: libraryID) != nil else {
+            throw LocalFolderRepositoryError.notFound
+        }
+        // Fold state is editor metadata and is intentionally not written into Markdown.
+        // A dedicated metadata record will be added when the document index schema is versioned.
+    }
+
+    func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {
+        try validateLibrary(libraryID)
+        guard let document = try await fetchDocument(id: id, libraryID: libraryID),
+              let relative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
+        let source = try safeURL(for: relative)
+        let destinationFolder = try directoryURL(for: folderID)
+        let destination = try uniqueMarkdownURL(document.title, in: destinationFolder)
+        try fileManager.moveItem(at: source, to: destination)
+        let newRelative = relativePath(for: destination)
+        index.documents.removeValue(forKey: relative)
+        index.documents[newRelative] = id.rawValue
+        if index.trashedDocuments.remove(relative) != nil { index.trashedDocuments.insert(newRelative) }
+        try ensureIndexIsSaved()
+    }
+
+    func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws {
+        try validateLibrary(libraryID)
+        guard let document = try await fetchDocument(id: id, libraryID: libraryID),
+              let relative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
+        if isTrashed { index.trashedDocuments.insert(relative) }
+        else { index.trashedDocuments.remove(relative) }
+        try ensureIndexIsSaved()
+    }
+
+    func fetchFolder(id: FolderID, libraryID: UUID) async throws -> DocumentFolder? {
+        try await fetchFolders(libraryID: libraryID, includingTrashed: true).first { $0.id == id }
+    }
+
+    func fetchFolders(libraryID: UUID, includingTrashed: Bool) async throws -> [DocumentFolder] {
+        try validateLibrary(libraryID)
+        var results: [DocumentFolder] = []
+        let enumerator = fileManager.enumerator(
+            at: access.rootURL,
+            includingPropertiesForKeys: [.isDirectoryKey, .isHiddenKey, .creationDateKey],
+            options: [.skipsHiddenFiles, .skipsPackageDescendants]
+        )
+        while let url = enumerator?.nextObject() as? URL {
+            let values = try url.resourceValues(forKeys: [.isDirectoryKey, .isHiddenKey])
+            guard values.isDirectory == true, values.isHidden != true else { continue }
+            let relative = relativePath(for: url)
+            let trashed = index.trashedFolders.contains(relative)
+            guard includingTrashed || !trashed else { continue }
+            let id = folderIdentity(for: relative)
+            let parentPath = (relative as NSString).deletingLastPathComponent
+            let parentID = parentPath.isEmpty || parentPath == "." ? nil : FolderID(rawValue: folderIdentity(for: parentPath))
+            results.append(DocumentFolder(
+                id: FolderID(rawValue: id),
+                libraryID: libraryID,
+                parentID: parentID,
+                name: url.lastPathComponent,
+                isTrashed: trashed
+            ))
+            if index.folders[relative] == nil { index.folders[relative] = id }
+        }
+        try ensureIndexIsSaved()
+        return results.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    func createFolder(_ folder: DocumentFolder) async throws -> DocumentFolder {
+        try validateLibrary(folder.libraryID)
+        let parent = try directoryURL(for: folder.parentID)
+        let target = parent.appendingPathComponent(sanitizedName(folder.name), isDirectory: true)
+        guard !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        try fileManager.createDirectory(at: target, withIntermediateDirectories: false)
+        let relative = relativePath(for: target)
+        index.folders[relative] = folder.id.rawValue
+        try ensureIndexIsSaved()
+        return DocumentFolder(id: folder.id, libraryID: folder.libraryID, parentID: folder.parentID, name: target.lastPathComponent)
+    }
+
+    func renameFolder(id: FolderID, libraryID: UUID, to name: String) async throws -> DocumentFolder {
+        try validateLibrary(libraryID)
+        guard let folder = try await fetchFolder(id: id, libraryID: libraryID) else { throw LocalFolderRepositoryError.notFound }
+        let source = try folderURL(for: id)
+        let target = source.deletingLastPathComponent().appendingPathComponent(sanitizedName(name), isDirectory: true)
+        guard source == target || !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        try fileManager.moveItem(at: source, to: target)
+        remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
+        try ensureIndexIsSaved()
+        return DocumentFolder(id: folder.id, libraryID: libraryID, parentID: folder.parentID, name: target.lastPathComponent)
+    }
+
+    func moveFolder(id: FolderID, libraryID: UUID, to parentID: FolderID?) async throws {
+        try validateLibrary(libraryID)
+        let source = try folderURL(for: id)
+        let destinationFolder = try directoryURL(for: parentID)
+        guard !destinationFolder.standardizedFileURL.path.hasPrefix(source.standardizedFileURL.path + "/") else {
+            throw DocumentRepositoryError.invalidParent
+        }
+        let target = destinationFolder.appendingPathComponent(source.lastPathComponent, isDirectory: true)
+        guard !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        try fileManager.moveItem(at: source, to: target)
+        remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
+        try ensureIndexIsSaved()
+    }
+
+    func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
+        try validateLibrary(libraryID)
+        let relative = relativePath(for: try folderURL(for: id))
+        if isTrashed { index.trashedFolders.insert(relative) }
+        else { index.trashedFolders.remove(relative) }
+        try ensureIndexIsSaved()
+    }
+
+    private func validateLibrary(_ id: UUID) throws {
+        guard id == access.libraryID.rawValue else { throw DocumentRepositoryError.libraryMismatch }
+    }
+
+    private func markdownFiles() throws -> [URL] {
+        let enumerator = fileManager.enumerator(
+            at: access.rootURL,
+            includingPropertiesForKeys: [.isRegularFileKey, .isHiddenKey],
+            options: [.skipsHiddenFiles, .skipsPackageDescendants]
+        )
+        var files: [URL] = []
+        while let url = enumerator?.nextObject() as? URL {
+            let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isHiddenKey])
+            if values.isRegularFile == true, values.isHidden != true, url.pathExtension.lowercased() == "md" {
+                files.append(url)
+            }
+        }
+        return files
+    }
+
+    private func documentIdentity(for relative: String) -> UUID {
+        if let id = index.documents[relative] { return id }
+        let id = UUID()
+        index.documents[relative] = id
+        try? ensureIndexIsSaved()
+        return id
+    }
+
+    private func folderIdentity(for relative: String) -> UUID {
+        if let id = index.folders[relative] { return id }
+        let id = UUID()
+        index.folders[relative] = id
+        return id
+    }
+
+    private func directoryURL(for id: FolderID?) throws -> URL {
+        guard let id else { return access.rootURL }
+        return try folderURL(for: id)
+    }
+
+    private func folderURL(for id: FolderID) throws -> URL {
+        if let entry = index.folders.first(where: { $0.value == id.rawValue }) {
+            return try safeURL(for: entry.key)
+        }
+        throw LocalFolderRepositoryError.notFound
+    }
+
+    private func safeURL(for relative: String) throws -> URL {
+        guard !relative.hasPrefix("/"),
+              !relative.split(separator: "/").contains("..") else {
+            throw LocalFolderRepositoryError.invalidPath
+        }
+        let url = access.rootURL.appendingPathComponent(relative).standardizedFileURL
+        guard url.path == access.rootURL.path || url.path.hasPrefix(access.rootURL.path + "/") else {
+            throw LocalFolderRepositoryError.invalidPath
+        }
+        return url
+    }
+
+    private func relativePath(for url: URL) -> String {
+        let prefix = access.rootURL.standardizedFileURL.path + "/"
+        return String(url.standardizedFileURL.path.dropFirst(prefix.count))
+    }
+
+    private func sanitizedName(_ name: String) -> String {
+        let invalid = CharacterSet(charactersIn: "/:")
+        let cleaned = name.components(separatedBy: invalid).joined(separator: "-")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? "未命名" : cleaned
+    }
+
+    private func uniqueMarkdownFilename(_ title: String, in directory: URL, excluding: URL? = nil) throws -> String {
+        let base = sanitizedName(title)
+        var candidate = base + ".md"
+        var suffix = 2
+        while fileManager.fileExists(atPath: directory.appendingPathComponent(candidate).path),
+              directory.appendingPathComponent(candidate).standardizedFileURL != excluding?.standardizedFileURL {
+            candidate = "\(base) \(suffix).md"
+            suffix += 1
+        }
+        return candidate
+    }
+
+    private func uniqueMarkdownURL(_ title: String, in directory: URL) throws -> URL {
+        directory.appendingPathComponent(try uniqueMarkdownFilename(title, in: directory))
+    }
+
+    private func fileFingerprint(size: Int, modifiedAt: Date) -> String {
+        "\(size):\(modifiedAt.timeIntervalSince1970)"
+    }
+
+    private func coordinatedWrite(_ data: Data, to url: URL) throws {
+        var coordinationError: NSError?
+        var writeError: Error?
+        let coordinator = NSFileCoordinator(filePresenter: nil)
+        coordinator.coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { coordinatedURL in
+            do { try data.write(to: coordinatedURL, options: .atomic) }
+            catch { writeError = error }
+        }
+        if let coordinationError { throw coordinationError }
+        if let writeError { throw writeError }
+    }
+
+    private func remapIndexPaths(from old: String, to new: String) {
+        func remap(_ path: String) -> String? {
+            guard path == old || path.hasPrefix(old + "/") else { return nil }
+            return new + path.dropFirst(old.count)
+        }
+        for (path, id) in index.documents {
+            if let mapped = remap(path) {
+                index.documents.removeValue(forKey: path)
+                index.documents[mapped] = id
+                if index.trashedDocuments.remove(path) != nil { index.trashedDocuments.insert(mapped) }
+            }
+        }
+        for (path, id) in index.folders {
+            if let mapped = remap(path) {
+                index.folders.removeValue(forKey: path)
+                index.folders[mapped] = id
+                if index.trashedFolders.remove(path) != nil { index.trashedFolders.insert(mapped) }
+            }
+        }
+    }
+
+    private func ensureIndexIsSaved() throws {
+        let data = try JSONEncoder().encode(index)
+        try data.write(to: indexURL, options: .atomic)
+    }
+}
