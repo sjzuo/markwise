@@ -18,6 +18,8 @@ struct FileTreeView: View {
     @State private var draftName = ""
     @State private var isCommitting = false
     @State private var errorMessage: String?
+    @State private var expandedFolderIDs: Set<UUID> = []
+    private let treeStateStore = WorkbenchTreeStateStore()
 
     private enum EditingTarget: Hashable {
         case document(DocumentID)
@@ -60,11 +62,11 @@ struct FileTreeView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
-                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \.id) { folder in
-                        folderRow(folder)
+                    ForEach(rootFolders, id: \.id) { folder in
+                        folderBranch(folder)
                     }
 
-                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \.id) { document in
+                    ForEach(rootDocuments, id: \.id) { document in
                         documentRow(document)
                     }
 
@@ -102,6 +104,54 @@ struct FileTreeView: View {
             .padding(.vertical, 16)
         }
         .background(palette.fileTree)
+        .onAppear(perform: restoreTreeState)
+        .onChange(of: snapshot.activeLibrary.id) { _, _ in restoreTreeState() }
+    }
+
+    private var rootFolders: [DocumentFolder] {
+        snapshot.folders.filter { $0.parentID == nil }.sorted { $0.sortIndex < $1.sortIndex }
+    }
+
+    private var rootDocuments: [MarkwiseDocument] {
+        snapshot.documents.filter { $0.folderID == nil }.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    @ViewBuilder
+    private func folderBranch(_ folder: DocumentFolder) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            folderRow(folder)
+            if expandedFolderIDs.contains(folder.id.rawValue) {
+                ForEach(childFolders(of: folder), id: \.id) { child in
+                    folderBranch(child)
+                }
+                ForEach(childDocuments(of: folder), id: \.id) { document in
+                    documentRow(document)
+                }
+            }
+        }
+    }
+
+    private func childFolders(of folder: DocumentFolder) -> [DocumentFolder] {
+        snapshot.folders.filter { $0.parentID == folder.id }.sorted { $0.sortIndex < $1.sortIndex }
+    }
+
+    private func childDocuments(of folder: DocumentFolder) -> [MarkwiseDocument] {
+        snapshot.documents.filter { $0.folderID == folder.id }.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    private func restoreTreeState() {
+        expandedFolderIDs = treeStateStore.state(for: snapshot.activeLibrary.id).expandedFolderIDs
+    }
+
+    private func setExpanded(_ expanded: Bool, for folder: DocumentFolder) {
+        if expanded {
+            expandedFolderIDs.insert(folder.id.rawValue)
+        } else {
+            expandedFolderIDs.remove(folder.id.rawValue)
+        }
+        var state = treeStateStore.state(for: snapshot.activeLibrary.id)
+        state.expandedFolderIDs = expandedFolderIDs
+        treeStateStore.save(state, for: snapshot.activeLibrary.id)
     }
 
     @ViewBuilder
@@ -116,6 +166,15 @@ struct FileTreeView: View {
                     .foregroundStyle(palette.primaryInk)
                 nameEditor
             } else {
+                Button {
+                    setExpanded(!expandedFolderIDs.contains(folder.id.rawValue), for: folder)
+                } label: {
+                    Image(systemName: expandedFolderIDs.contains(folder.id.rawValue) ? "chevron.down" : "chevron.right")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(palette.mutedInk)
+                        .frame(width: 16)
+                }
+                .buttonStyle(.plain)
                 Image(systemName: "folder")
                     .foregroundStyle(palette.mutedInk)
                 Text(folder.name)
@@ -128,7 +187,7 @@ struct FileTreeView: View {
         }
         .font(.system(size: 12))
         .padding(.horizontal, 10)
-        .padding(.leading, folder.parentID == nil ? 0 : 14)
+        .padding(.leading, 0)
         .frame(height: 30)
         .padding(.horizontal, 4)
         .background(
