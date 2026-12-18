@@ -12,6 +12,19 @@ private actor InMemoryLibraryRepository: LibraryRepository {
     func insert(_ library: Library) async throws {
         libraries.append(library)
     }
+
+    func update(_ library: Library) async throws {
+        guard let index = libraries.firstIndex(where: { $0.id == library.id }) else {
+            throw LibraryManagementError.notFound
+        }
+        guard !libraries.contains(where: {
+            $0.id != library.id
+                && $0.name.localizedCaseInsensitiveCompare(library.name) == .orderedSame
+        }) else {
+            throw LibraryCreationError.duplicateName
+        }
+        libraries[index] = library
+    }
 }
 
 final class LibraryCreationTests: XCTestCase {
