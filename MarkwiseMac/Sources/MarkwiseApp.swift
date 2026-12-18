@@ -15,7 +15,7 @@ struct MarkwiseApp: App {
 
     var body: some Scene {
         WindowGroup("Markwise") {
-            EditorHostView()
+            WorkbenchView(container: modelContainer)
                 .modelContainer(modelContainer)
                 .frame(minWidth: 900, minHeight: 620)
         }
