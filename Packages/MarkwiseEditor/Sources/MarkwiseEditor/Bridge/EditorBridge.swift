@@ -109,12 +109,29 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         expectsReply: Bool
     ) async throws -> Any? {
         guard let webView else { throw TransportError.webViewUnavailable }
-        let script = expectsReply
-            ? "return await window.__bridge.handle(env)"
-            : "await window.__bridge.handle(env); return null;"
+        let channel = envelope["channel"] as? String
+        let timeoutMilliseconds = channel == "doc.load" ? 8_000 : 3_000
+        let script = """
+        let timer;
+        try {
+            const result = await Promise.race([
+                window.__bridge.handle(env),
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error("TIMEOUT")), timeoutMilliseconds);
+                })
+            ]);
+            return expectsReply ? result : null;
+        } finally {
+            if (timer !== undefined) clearTimeout(timer);
+        }
+        """
         return try await webView.callAsyncJavaScript(
             script,
-            arguments: ["env": envelope],
+            arguments: [
+                "env": envelope,
+                "timeoutMilliseconds": timeoutMilliseconds,
+                "expectsReply": expectsReply
+            ],
             in: nil,
             contentWorld: .page
         )
