@@ -43,16 +43,18 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 2. 将可复用领域模型、用例和协议收敛到 MarkwiseCore，保持 Core 不依赖 App Target。
 3. 审查 H5 资源打包、Bridge 协议与 WKWebView 生命周期，抽离平台无关部分。
 4. 检查 iPhone/iPad UI 设计覆盖；设计缺失的页面和状态不得自行实现。
-5. 在现有 Xcode 工程中新增 MarkwiseiOS Target，配置部署版本、签名、资源、Entitlements 和 Core 依赖。
+5. 在现有 Xcode 工程中新增 MarkwiseiOS Target，最低部署版本固定为 iOS 27.0，并配置签名、资源、Entitlements 和 Core 依赖。
 6. 为 macOS、iOS 分别建立构建与测试 CI，共享 Core 测试单独执行。
 7. 先完成 iOS 空壳构建与 H5 宿主技术验证，再按已确认设计逐模块实现。
 
-### CI 工具链策略
+### CI 工具链与平台部署基线（已决策，按 ADR-017 执行）
 
-- CI 明确选择 Xcode 主版本，不依赖 macos-latest 隐式升级。
-- GitHub-hosted Xcode 27 runner 使用 xcode-27 或 xcode-27-xlarge 标签，当前为 Apple Silicon arm64 runner。
-- 迁移前验证项目依赖、模拟器测试、签名能力与 runner 额度成本；可先增加独立 Xcode 27 验证任务，保留现有稳定工具链作为兼容基线。
-- CI 成功只证明对应 runner 上的构建/自动化测试，不替代真实设备的触控、IME、文件授权和 UI 验收。
+- GitHub Actions 固定使用 `xcode-27` Runner，并明确选择 Xcode 27.0，不使用 `macos-latest` 隐式选择工具链。
+- macOS SDK 与 iOS SDK 均校验为 27.0；Runner 为 Apple Silicon arm64。
+- macOS App 最低部署版本为 macOS 27.0；未来 iOS App Target 最低部署版本为 iOS 27.0。
+- MarkwiseCore Package 的 macOS/iOS 平台最低版本均为 27.0。
+- 当前 CI 执行 H5 构建、JSBridge 测试、Core 测试和 macOS App 构建；iOS App Target 创建后，必须增加 iOS 27 Simulator 构建与测试。
+- CI 成功只证明对应 Runner 上的构建/自动化测试，不替代真实设备的触控、IME、文件授权和 UI 验收。
 
 ## 3. 阶段路线图
 
