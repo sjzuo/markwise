@@ -78,7 +78,7 @@ Web → Native 的 `fold.change` 是 event，payload 必须且只能包含：
 
 - `stableID` 为 12 位小写十六进制 SHA-1 前缀；同一文稿内必须唯一。
 - `folds` 是当前文稿完整标题集合，不是仅包含已折叠标题的增量集合；无可折叠内容的标题不进入集合。
-- H5 在折叠/展开或文稿标题结构变化后 300ms trailing 发送全量状态。
+- H5 在折叠/展开或文稿标题结构变化后 300ms trailing 发送全量状态；页面隐藏、pagehide 和 beforeunload 时立即 flush 尚未发送的状态。
 - Native 必须校验 docId、字段集合、stableID、标题级别和唯一性；非法载荷返回 `BAD_REQUEST`。
 - 持久化只更新 `Document.folds`，不得增加 `contentRevision`、更新正文 `updatedAt` 或改变 `lastSyncedRevision`。
 - `doc.load` 从持久化文稿读取完整折叠集合；H5 按当前 stableID 映射恢复，未命中项静默丢弃。
