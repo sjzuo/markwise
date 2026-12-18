@@ -17,7 +17,7 @@ struct FileTreeView: View {
     @State private var editingTarget: EditingTarget?
     @State private var draftName = ""
     @State private var isCommitting = false
-    @State private var errorMessage: String?
+    @State private var errorMessage: String?\n    @State private var isShowingLibraryInfo = false
     @State private var expandedFolderIDs: Set<UUID> = []
     private let treeStateStore = WorkbenchTreeStateStore()
 
@@ -32,33 +32,69 @@ struct FileTreeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(snapshot.activeLibrary.name)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(palette.primaryInk)
-                .lineLimit(1)
-                .padding(.horizontal, 16)
-                .padding(.top, 22)
-
-            HStack(spacing: 8) {
-                Menu {
-                    Button("新建文稿", systemImage: "doc.badge.plus") {
-                        Task { await createDocument(in: nil) }
-                    }
-                    Button("新建文件夹", systemImage: "folder.badge.plus") {
-                        Task { await createFolder(in: nil) }
-                    }
+            HStack(spacing: 7) {
+                Text(snapshot.activeLibrary.name)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(palette.primaryInk)
+                    .lineLimit(1)
+                Button {
+                    isShowingLibraryInfo = true
                 } label: {
-                    Image(systemName: "plus")
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 12))
+                        .foregroundStyle(palette.mutedInk)
                 }
-                .menuStyle(.borderlessButton)
-                .help("新建文稿或文件夹")
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(palette.secondaryInk)
+                .buttonStyle(.plain)
+                .help("目录与简介")
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 16)
-            .padding(.bottom, 12)
+            .padding(.top, 18)
+            .padding(.bottom, 10)
+
+            Button {
+                isShowingLibraryInfo = true
+            } label: {
+                Label("目录与简介", systemImage: "text.alignleft")
+                    .font(.system(size: 12))
+                    .foregroundStyle(palette.secondaryInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10)
+                    .frame(height: 30)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 8)
+
+            Rectangle()
+                .fill(palette.divider)
+                .frame(height: 1)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 8)
+
+            HStack(spacing: 8) {
+                Button {
+                    Task { await createDocument(in: nil) }
+                } label: {
+                    Label("新建文稿", systemImage: "doc.badge.plus")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(palette.secondaryInk)
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    Task { await createFolder(in: nil) }
+                } label: {
+                    Label("新建文件夹", systemImage: "folder.badge.plus")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(palette.secondaryInk)
+                }
+                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
@@ -106,6 +142,11 @@ struct FileTreeView: View {
         .background(palette.fileTree)
         .onAppear(perform: restoreTreeState)
         .onChange(of: snapshot.activeLibrary.id) { _, _ in restoreTreeState() }
+        .alert("目录与简介", isPresented: $isShowingLibraryInfo) {
+            Button("好", role: .cancel) {}
+        } message: {
+            Text("\(snapshot.activeLibrary.name) · \(snapshot.folders.count) 个文件夹 · \(snapshot.documents.count) 篇文稿")
+        }
     }
 
     private var rootFolders: [DocumentFolder] {

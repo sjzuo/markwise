@@ -16,8 +16,8 @@ html, body, #editor-root {
 
 body {
   overflow: hidden;
-  background: var(--editor-canvas, #fbfaf7);
-  color: var(--editor-text, #242424);
+  background: var(--editor-canvas, #ffffff);
+  color: var(--editor-text, #111111);
 }
 
 #editor-root { height: 100%; }
@@ -28,7 +28,7 @@ body {
   background: transparent;
 }
 
-.cm-content { caret-color: var(--editor-accent, #6657a8); }
+.cm-content { caret-color: var(--editor-accent, #111111); }
 
 .cm-line { padding: 0; }
 
@@ -74,11 +74,11 @@ body {
 .cm-inline-code {
   padding: 0 0.22em;
   border-radius: 3px;
-  background: var(--md-color-code-bg, rgba(0, 0, 0, 0.06));
+  background: var(--md-color-code-bg, #f4f4f4);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .cm-markdown-link {
-  color: var(--md-color-accent, var(--editor-accent, #6657a8));
+  color: var(--md-color-accent, var(--editor-accent, #111111));
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -90,10 +90,10 @@ body {
   border-left-color: var(--md-color-accent, var(--editor-accent, #6657a8));
 }
 .cm-selectionBackground, .cm-content ::selection {
-  background: var(--md-color-selection, rgba(102, 87, 168, 0.22));
+  background: var(--md-color-selection, rgba(17, 17, 17, 0.14));
 }
 .cm-focused .cm-selectionBackground {
-  background: var(--md-color-selection, rgba(102, 87, 168, 0.28));
+  background: var(--md-color-selection, rgba(17, 17, 17, 0.18));
 }
 
 
@@ -104,7 +104,7 @@ body {
   height: 16px;
   margin: 0 0.55em 0 0.1em;
   vertical-align: -0.12em;
-  border: 1px solid var(--md-color-outline, #b9b6ae);
+  border: 1px solid var(--md-color-outline, #8e8e93);
   border-radius: 4px;
   background: transparent;
   cursor: pointer;
@@ -112,14 +112,14 @@ body {
 .cm-task-checkbox:checked {
   border-color: var(--md-color-accent, var(--editor-accent, #6657a8));
   background: var(--md-color-accent, var(--editor-accent, #6657a8));
-  box-shadow: inset 0 0 0 3px var(--editor-canvas, #fbfaf7);
+  box-shadow: inset 0 0 0 3px var(--editor-canvas, #ffffff);
 }
 .cm-task-checkbox:focus-visible {
   outline: 2px solid var(--md-color-accent, var(--editor-accent, #6657a8));
   outline-offset: 2px;
 }
 
-.cm-task-complete { color: var(--md-color-text-secondary, #77736d); }
+.cm-task-complete { color: var(--md-color-text-secondary, #555555); }
 .cm-task-complete { text-decoration: line-through; }
 
 
@@ -211,7 +211,7 @@ body {
 .cm-fold-placeholder {
   display: block;
   padding: 0 0.5em;
-  color: var(--md-color-text-tertiary, #96918a);
+  color: var(--md-color-text-tertiary, #8e8e93);
   font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   user-select: none;
 }
@@ -235,5 +235,5 @@ body {
   background: var(--md-color-fill-hover, rgba(0, 0, 0, 0.055));
 }
 .cm-code-block-copy:disabled { cursor: default; opacity: 0.65; }
-.cm-code-block-copy[data-state="success"] { color: var(--md-color-success, #36835a); }
-.cm-code-block-copy[data-state="error"] { color: var(--md-color-danger, #b94a48); }
+.cm-code-block-copy[data-state="success"] { color: var(--md-color-text, #111111); }
+.cm-code-block-copy[data-state="error"] { color: var(--md-color-text-secondary, #555555); }

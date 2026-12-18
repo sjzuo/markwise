@@ -69,9 +69,9 @@ const state = EditorState.create({
       "&": { height: "100%", backgroundColor: "transparent" },
       ".cm-scroller": {
         overflow: "auto",
-        fontFamily: "ui-serif, Georgia, serif",
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
         fontSize: "16px",
-        lineHeight: "1.8"
+        lineHeight: "1.75"
       },
       ".cm-content": {
         maxWidth: "760px",

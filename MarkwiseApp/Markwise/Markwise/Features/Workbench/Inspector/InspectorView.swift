@@ -15,89 +15,133 @@ struct InspectorView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("检查器")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(palette.primaryInk)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(palette.secondaryInk)
                 Spacer()
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 12))
                     .foregroundStyle(palette.mutedInk)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 22)
-            .padding(.bottom, 18)
+            .frame(height: 48)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(palette.divider).frame(height: 1)
+            }
 
             if let document {
-                outlineSection(for: document)
-                Divider().overlay(palette.divider)
-                    .padding(.vertical, 16)
-                statisticsSection(for: document)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        outlineSection(for: document)
+                        sectionDivider
+                        statisticsSection(for: document)
+                        sectionDivider
+                        appearanceSection
+                    }
+                    .padding(16)
+                }
             } else {
                 Text("选择一篇文稿以查看大纲与统计信息。")
                     .font(.system(size: 12))
                     .foregroundStyle(palette.mutedInk)
-                    .padding(.horizontal, 16)
+                    .padding(16)
+                Spacer(minLength: 0)
             }
-
-            Spacer(minLength: 0)
         }
         .frame(maxHeight: .infinity)
         .background(palette.inspector)
     }
 
-    private func outlineSection(for document: MarkwiseDocument) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("文档大纲")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(palette.secondaryInk)
-                .padding(.horizontal, 16)
+    private var sectionDivider: some View {
+        Rectangle().fill(palette.divider).frame(height: 1)
+    }
 
+    private func outlineSection(for document: MarkwiseDocument) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle("文档大纲")
             let headings = headingItems(in: document.body)
             if headings.isEmpty {
                 Text("暂无标题")
                     .font(.system(size: 12))
                     .foregroundStyle(palette.mutedInk)
-                    .padding(.horizontal, 16)
             } else {
                 ForEach(headings.indices, id: \.self) { index in
                     let item = headings[index]
                     HStack(spacing: 8) {
                         Text("H\(item.level)")
-                            .font(.system(size: 9, weight: .medium, design: .monospaced))
+                            .font(.system(size: 10, weight: .medium, design: .monospaced))
                             .foregroundStyle(palette.mutedInk)
                             .frame(width: 20, alignment: .leading)
                         Text(item.title)
                             .font(.system(size: 12))
                             .foregroundStyle(palette.primaryInk)
                             .lineLimit(1)
+                        Spacer(minLength: 0)
                     }
-                    .padding(.leading, CGFloat(item.level - 1) * 8 + 16)
-                    .padding(.trailing, 12)
+                    .padding(.leading, CGFloat(item.level - 1) * 8 + 8)
+                    .padding(.trailing, 4)
+                    .padding(.vertical, 4)
+                    .background(
+                        index == 0 ? palette.selection : .clear,
+                        in: RoundedRectangle(cornerRadius: 4)
+                    )
                 }
             }
         }
     }
 
     private func statisticsSection(for document: MarkwiseDocument) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("文档统计")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(palette.secondaryInk)
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle("文档统计")
             statisticRow("字数", value: document.wordCount.formatted())
-            statisticRow("行数", value: document.lineCount.formatted())
+            statisticRow("字符数", value: document.body.count.formatted())
+            statisticRow("预计阅读", value: "\(max(1, (document.wordCount + 219) / 220)) 分钟")
+            statisticRow("标题 / 表格", value: "\(headingItems(in: document.body).count) / \(tableCount(in: document.body))")
         }
-        .padding(.horizontal, 16)
+    }
+
+    private var appearanceSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("外观设置")
+            HStack {
+                Text("画布主题")
+                    .foregroundStyle(palette.secondaryInk)
+                Spacer()
+                Text(colorScheme == .dark ? "夜间" : "纯白")
+                    .foregroundStyle(palette.primaryInk)
+            }
+            .font(.system(size: 12))
+            HStack {
+                Text("正文字号")
+                    .foregroundStyle(palette.secondaryInk)
+                Spacer()
+                Text("16 pt")
+                    .foregroundStyle(palette.primaryInk)
+                    .monospacedDigit()
+            }
+            .font(.system(size: 12))
+        }
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(palette.secondaryInk)
     }
 
     private func statisticRow(_ title: String, value: String) -> some View {
         HStack {
-            Text(title)
-                .foregroundStyle(palette.secondaryInk)
+            Text(title).foregroundStyle(palette.secondaryInk)
             Spacer()
-            Text(value)
-                .foregroundStyle(palette.primaryInk)
-                .monospacedDigit()
+            Text(value).foregroundStyle(palette.primaryInk).monospacedDigit()
         }
-        .font(.system(size: 11))
+        .font(.system(size: 12))
+        .padding(.vertical, 2)
+    }
+
+    private func tableCount(in text: String) -> Int {
+        text.components(separatedBy: .newlines)
+            .filter { $0.trimmingCharacters(in: .whitespaces).hasPrefix("|") && $0.contains("---") }
+            .count
     }
 
     private func headingItems(in text: String) -> [HeadingItem] {
@@ -117,5 +161,4 @@ private struct HeadingItem {
     let level: Int
     let title: String
 }
-
 #endif
