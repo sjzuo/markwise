@@ -1,20 +1,24 @@
 import Foundation
 
 public struct WorkbenchSnapshot: Sendable, Equatable {
-    public let library: Library
+    public let libraries: [Library]
+    public let activeLibrary: Library
     public let folders: [DocumentFolder]
     public let documents: [MarkwiseDocument]
 
     public init(
-        library: Library,
+        libraries: [Library],
+        activeLibrary: Library,
         folders: [DocumentFolder],
         documents: [MarkwiseDocument]
     ) throws {
-        guard folders.allSatisfy({ $0.libraryID == library.id.rawValue }),
-              documents.allSatisfy({ $0.libraryID == library.id.rawValue }) else {
+        guard libraries.contains(activeLibrary),
+              folders.allSatisfy({ $0.libraryID == activeLibrary.id.rawValue }),
+              documents.allSatisfy({ $0.libraryID == activeLibrary.id.rawValue }) else {
             throw WorkbenchLoadError.repositoryScopeViolation
         }
-        self.library = library
+        self.libraries = libraries
+        self.activeLibrary = activeLibrary
         self.folders = folders.filter { !$0.isTrashed }
         self.documents = documents.filter { !$0.isTrashed }
     }
@@ -60,7 +64,8 @@ public struct LoadWorkbench: Sendable {
                 includingTrashed: false
             )
             let snapshot = try WorkbenchSnapshot(
-                library: library,
+                libraries: libraries,
+                activeLibrary: library,
                 folders: folders,
                 documents: documents
             )
