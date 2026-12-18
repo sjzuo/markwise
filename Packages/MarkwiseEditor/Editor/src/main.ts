@@ -1,4 +1,4 @@
-import { Compartment, EditorState, type Extension } from "@codemirror/state";
+import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown } from "@codemirror/lang-markdown";
@@ -35,7 +35,9 @@ const contentSync = createContentChangeHandler(
   version => { baseVersion = version; },
 );
 
-const extensions: Extension[] = [
+const state = EditorState.create({
+  doc: initialDocument,
+  extensions: [
     history(),
     readOnlyCompartment.of(EditorState.readOnly.of(true)),
     markdown({ extensions: GFM }),
@@ -44,9 +46,7 @@ const extensions: Extension[] = [
     codeBlocks,
     headingGutterExtension,
     EditorView.updateListener.of(update => {
-      // Never persist the transient connection placeholder, even if a future
-      // history regression accidentally makes it reachable after document load.
-      if (update.state.doc.toString() !== initialDocument) contentSync.onUpdate(update);
+      contentSync.onUpdate(update);
       if ((update.docChanged || update.selectionSet) && activeDocumentId) scheduleMetrics();
       if (activeDocumentId && (update.docChanged ||
         JSON.stringify(getPersistedFoldState(update.startState)) !==
@@ -72,10 +72,8 @@ const extensions: Extension[] = [
       ".cm-gutters": { backgroundColor: "transparent", border: "none" },
       ".cm-focused": { outline: "none" }
     })
-  ];
-
-const createEditorState = (doc: string) => EditorState.create({ doc, extensions });
-const state = createEditorState(initialDocument);
+  ]
+});
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
 let foldsTimer: ReturnType<typeof setTimeout> | undefined;
@@ -125,12 +123,10 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     });
   },
   loadDocument: payload => {
-    const loaded = applyDocumentLoad(() => {}, payload);
-    // Recreate the complete EditorState for each document. CodeMirror's history()
-    // extension reuses a module-level StateField, so reconfiguring a compartment
-    // with history() does not clear its previous value. setState creates a fresh
-    // history field and makes the loading placeholder unreachable by undo.
-    view.setState(createEditorState(loaded.text));
+    const loaded = applyDocumentLoad(
+      text => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } }),
+      payload,
+    );
     view.dispatch({
       effects: [
         readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
@@ -154,11 +150,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
   },
 });
 
-const commitCurrentDocument = () => {
-  const text = view.state.doc.toString();
-  if (text === initialDocument) return Promise.resolve();
-  return contentSync.commit(text).catch(() => undefined);
-};
+const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()).catch(() => undefined);
 
 window.addEventListener("blur", commitCurrentDocument);
 view.dom.addEventListener("blur", commitCurrentDocument, true);
