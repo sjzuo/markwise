@@ -9,7 +9,7 @@ struct LibrarySidebarView: View {
     let onCreateLibrary: () -> Void
     let onRename: (Library, String) async throws -> Void
 
-    @Environment(\\.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var isNameFieldFocused: Bool
     @State private var editingLibraryID: LibraryID?
     @State private var draftName = ""
