@@ -15,8 +15,10 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     private weak var webView: WKWebView?
     private var isReady = false
     private var queuedMessages: [PendingNativeMessage] = []
+    private var queuedTimeoutTasks: [UUID: Task<Void, Never>] = []
 
     private struct PendingNativeMessage {
+        let id: UUID
         let envelope: [String: Any]
         let expectsReply: Bool
         let continuation: CheckedContinuation<Any?, Error>?
@@ -24,7 +26,11 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     private enum TransportError: Error {
         case webViewUnavailable
+        case timedOut
     }
+
+    private static let defaultRequestTimeoutNanoseconds: UInt64 = 3_000_000_000
+    private static let documentLoadTimeoutNanoseconds: UInt64 = 8_000_000_000
 
     init(sessionCoordinator: EditorSessionCoordinator) {
         self.sessionCoordinator = sessionCoordinator
@@ -73,14 +79,28 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
             return try await invoke(envelope, expectsReply: expectsReply)
         }
 
+        let timeout = channel == "doc.load"
+            ? Self.documentLoadTimeoutNanoseconds
+            : Self.defaultRequestTimeoutNanoseconds
+
         return try await withCheckedThrowingContinuation { continuation in
+            let messageID = UUID()
             queuedMessages.append(
                 PendingNativeMessage(
+                    id: messageID,
                     envelope: envelope,
                     expectsReply: expectsReply,
                     continuation: continuation
                 )
             )
+            queuedTimeoutTasks[messageID] = Task { @MainActor [weak self] in
+                do {
+                    try await Task.sleep(nanoseconds: timeout)
+                } catch {
+                    return
+                }
+                self?.expireQueuedMessage(id: messageID)
+            }
         }
     }
 
@@ -100,11 +120,25 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         )
     }
 
+    private func expireQueuedMessage(id: UUID) {
+        guard let index = queuedMessages.firstIndex(where: { $0.id == id }) else {
+            queuedTimeoutTasks[id]?.cancel()
+            queuedTimeoutTasks[id] = nil
+            return
+        }
+
+        let message = queuedMessages.remove(at: index)
+        queuedTimeoutTasks[id] = nil
+        message.continuation?.resume(throwing: TransportError.timedOut)
+    }
+
     private func flushQueue() {
         let pending = queuedMessages
         queuedMessages.removeAll()
 
         for message in pending {
+            queuedTimeoutTasks[message.id]?.cancel()
+            queuedTimeoutTasks[message.id] = nil
             Task { @MainActor [weak self] in
                 guard let self else {
                     message.continuation?.resume(throwing: TransportError.webViewUnavailable)
