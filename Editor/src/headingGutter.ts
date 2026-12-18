@@ -1,15 +1,27 @@
 import { syntaxTree } from "@codemirror/language";
 import { RangeSetBuilder, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, GutterMarker, WidgetType, gutter } from "@codemirror/view";
+import { buildHeadingStableIDs } from "./folding/stableHeadingID";
 
 type FoldRange = {
+  stableID: string;
   headingFrom: number;
   from: number;
   to: number;
   level: number;
 };
 
-const toggleFoldEffect = StateEffect.define<FoldRange>();
+type FoldIntent = { stableID: string; level: number };
+
+const toggleFoldEffect = StateEffect.define<FoldIntent>();
+const restoreFoldEffect = StateEffect.define<readonly string[]>();
+
+/** Restore only persisted folded IDs that still exist in the current document. */
+export function restoreFoldState(
+  folds: readonly { stableID: string; level: number; folded: boolean }[],
+) {
+  return restoreFoldEffect.of(folds.filter(fold => fold.folded).map(fold => fold.stableID));
+}
 
 class FoldPlaceholder extends WidgetType {
   toDOM(): HTMLElement {
@@ -31,8 +43,8 @@ class FoldPlaceholder extends WidgetType {
 
 class HeadingGutterMarker extends GutterMarker {
   constructor(
+    readonly stableID: string,
     readonly level: number,
-    readonly headingFrom: number,
     readonly foldRange: FoldRange,
     readonly collapsed: boolean,
   ) {
@@ -41,8 +53,8 @@ class HeadingGutterMarker extends GutterMarker {
 
   eq(other: GutterMarker): boolean {
     return other instanceof HeadingGutterMarker &&
+      other.stableID === this.stableID &&
       other.level === this.level &&
-      other.headingFrom === this.headingFrom &&
       other.collapsed === this.collapsed;
   }
 
@@ -63,7 +75,7 @@ class HeadingGutterMarker extends GutterMarker {
     button.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      view.dispatch({ effects: toggleFoldEffect.of(this.foldRange) });
+      view.dispatch({ effects: toggleFoldEffect.of({ stableID: this.stableID, level: this.level }) });
     });
     return button;
   }
@@ -73,33 +85,58 @@ class HeadingGutterMarker extends GutterMarker {
   }
 }
 
+function collectHeadings(state: EditorView["state"]): FoldRange[] {
+  const nodes: Array<{ level: number; from: number; text: string }> = [];
+  syntaxTree(state).iterate({
+    enter(node) {
+      const match = /^ATXHeading([1-6])$/.exec(node.name);
+      if (!match) return;
+      const line = state.doc.lineAt(node.from);
+      const heading = /^#{1,6}\s+(.*)$/.exec(line.text);
+      nodes.push({ level: Number(match[1]), from: node.from, text: heading?.[1] ?? "" });
+    },
+  });
+
+  const identities = buildHeadingStableIDs(nodes);
+  return nodes.map((node, index) => {
+    const headingLine = state.doc.lineAt(node.from);
+    const nextHeading = nodes.slice(index + 1).find(candidate => candidate.level <= node.level);
+    const from = Math.min(
+      headingLine.to + (headingLine.to < state.doc.length ? 1 : 0),
+      state.doc.length,
+    );
+    const to = nextHeading ? state.doc.lineAt(nextHeading.from).from : state.doc.length;
+    return {
+      stableID: identities[index].stableID,
+      level: node.level,
+      headingFrom: node.from,
+      from,
+      to,
+    };
+  }).filter(range => range.from < range.to);
+}
+
 const foldedRanges = StateField.define<readonly FoldRange[]>({
   create: () => [],
   update(value, transaction) {
-    let ranges = value.map(range => ({
-      ...range,
-      headingFrom: transaction.changes.mapPos(range.headingFrom, 1),
-      from: transaction.changes.mapPos(range.from, 1),
-      to: transaction.changes.mapPos(range.to, -1),
-    })).filter(range => range.from < range.to);
+    let foldedIDs = value.map(range => range.stableID);
 
     for (const effect of transaction.effects) {
-      if (!effect.is(toggleFoldEffect)) continue;
-      const existing = ranges.findIndex(range => range.headingFrom === effect.value.headingFrom);
-      if (existing >= 0) {
-        ranges = ranges.filter((_, index) => index !== existing);
-      } else {
-        ranges = [...ranges, effect.value];
+      if (effect.is(toggleFoldEffect)) {
+        const existing = foldedIDs.indexOf(effect.value.stableID);
+        foldedIDs = existing >= 0
+          ? foldedIDs.filter(id => id !== effect.value.stableID)
+          : [...foldedIDs, effect.value.stableID];
+      } else if (effect.is(restoreFoldEffect)) {
+        foldedIDs = [...effect.value];
       }
     }
 
-    if (transaction.docChanged) {
-      const headings = collectHeadings(transaction.state);
-      ranges = ranges.filter(range =>
-        headings.some(heading => heading.headingFrom === range.headingFrom),
-      );
-    }
-    return ranges;
+    const headings = collectHeadings(transaction.state);
+    const validIDs = new Set(headings.map(heading => heading.stableID));
+    foldedIDs = foldedIDs.filter(id => validIDs.has(id));
+
+    return headings.filter(heading => foldedIDs.includes(heading.stableID));
   },
   provide: field => EditorView.decorations.from(field, ranges =>
     Decoration.set(ranges.map(range =>
@@ -111,43 +148,15 @@ const foldedRanges = StateField.define<readonly FoldRange[]>({
   ),
 });
 
-function collectHeadings(state: EditorView["state"]): Array<{
-  level: number;
-  headingFrom: number;
-  foldRange: FoldRange;
-}> {
-  const nodes: Array<{ level: number; from: number }> = [];
-  syntaxTree(state).iterate({
-    enter(node) {
-      const match = /^ATXHeading([1-6])$/.exec(node.name);
-      if (match) nodes.push({ level: Number(match[1]), from: node.from });
-    },
-  });
-
-  return nodes.map((node, index) => {
-    const headingLine = state.doc.lineAt(node.from);
-    const nextHeading = nodes.slice(index + 1).find(candidate => candidate.level <= node.level);
-    const from = Math.min(headingLine.to + (headingLine.to < state.doc.length ? 1 : 0), state.doc.length);
-    const to = nextHeading
-      ? state.doc.lineAt(nextHeading.from).from
-      : state.doc.length;
-    return {
-      level: node.level,
-      headingFrom: node.from,
-      foldRange: { headingFrom: node.from, from, to, level: node.level },
-    };
-  }).filter(item => item.foldRange.from < item.foldRange.to);
-}
-
 function headingGutter(view: EditorView) {
   const folded = view.state.field(foldedRanges);
   const builder = new RangeSetBuilder<GutterMarker>();
   for (const heading of collectHeadings(view.state)) {
-    const collapsed = folded.some(range => range.headingFrom === heading.headingFrom);
+    const collapsed = folded.some(range => range.stableID === heading.stableID);
     builder.add(
       heading.headingFrom,
       heading.headingFrom,
-      new HeadingGutterMarker(heading.level, heading.headingFrom, heading.foldRange, collapsed),
+      new HeadingGutterMarker(heading.stableID, heading.level, heading, collapsed),
     );
   }
   return builder.finish();
@@ -158,6 +167,11 @@ export const headingGutterExtension = [
   gutter({
     class: "cm-heading-gutter",
     markers: headingGutter,
-    initialSpacer: () => new HeadingGutterMarker(1, 0, { headingFrom: 0, from: 0, to: 0, level: 1 }, false),
+    initialSpacer: () => new HeadingGutterMarker(
+      "",
+      1,
+      { stableID: "", headingFrom: 0, from: 0, to: 0, level: 1 },
+      false,
+    ),
   }),
 ];
