@@ -1,0 +1,59 @@
+# 标题数量与显示数量核对
+
+## 结论：本轮未能取得运行态核对数据（BLOCKED）
+
+原因不是 Inspector 代码，而是**无法把任何大文稿载入到可渲染的界面**：
+
+1. 新建「本地文件夹」文库被拒（沙盒只给只读权限），无法让 App 扫描 `/tmp/r6lib` 或 `~/Desktop/Markwise-DataSafety-Regression` 中的 25 个对照文稿；
+2. 改用「数据库存储」文库后，新建文稿可以创建，但画布不渲染正文、不接受输入，字数恒为 0，Inspector 恒为「0 / 0」，无法触发大纲生成。
+
+因此下表「预期值」一列来自代码与文稿统计，「实测值」一律为「未取得」。
+
+## 预期值（来自文稿统计与代码常量）
+
+| 文稿 | 字节 | 标题（`##`）总数 | 预期可见条数 | 预期剩余提示 |
+|---|---|---|---|---|
+| PF-headings-2.38MiB | 2,495,608 | 15,696 | 200 | 还有 15,496 个标题未显示 |
+| PF-headings-5MiB | 5,242,880 | 32,975 | 200 | 还有 32,775 个标题未显示 |
+| PF-headings-8MiB | 8,388,608 | 52,759 | 200 | 还有 52,559 个标题未显示 |
+| PF-headings-12MiB | 12,582,911 | 79,138 | 200 | 还有 78,938 个标题未显示 |
+| PF-headings-15MiB | 15,728,639 | 98,923 | 200 | 还有 98,723 个标题未显示 |
+
+标题数由 `grep -c '^## ' <file>` 实测。
+
+## 代码依据（仅静态阅读，不等于验证通过）
+
+```swift
+private struct InspectorDocumentSummary: Sendable {
+    static let maximumVisibleHeadings = 200
+    ...
+    body.enumerateLines { line, _ in
+        ...
+        totalHeadings += 1
+        if headings.count < Self.maximumVisibleHeadings {
+            headings.append(InspectorHeadingItem(level: prefix.count, title: title))
+        }
+        ...
+    }
+    var remainingHeadingCount: Int {
+        max(0, headingCount - visibleHeadings.count)
+    }
+}
+```
+
+- 可见条数上限：200（`maximumVisibleHeadings`）
+- 剩余数量：`headingCount - visibleHeadings.count`
+- 总计统计：`totalHeadings` 独立累加，不受 200 上限影响
+- 渲染结构：`LazyVStack { ForEach(summary.visibleHeadings) }`
+- 统计计算：`.task(id: request)` 内 `Task.detached(priority: .userInitiated)`，计算完成前 `summary == nil` → 显示「正在生成大纲…」「计算中…」
+
+## 实测值
+
+| 检查项 | 实测 |
+|---|---|
+| Inspector 可见标题条数 | 未取得（大纲始终显示「暂无标题」） |
+| 剩余标题提示文案 | 未取得 |
+| 标题 / 表格统计数字 | 始终为 `0 / 0`（文稿为空，无法排除「统计未刷新」与「无内容」两种解释） |
+| 是否出现数万 SwiftUI 节点 | 未取得（可用崩溃报告/节点计数佐证，本轮无数据） |
+
+> 说明：为避免把「空文稿统计为 0」误当成缺陷，报告中不把它列为统计错误，只列为「无法进入被测场景」。
