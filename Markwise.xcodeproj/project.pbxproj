@@ -280,12 +280,12 @@
 /* Begin XCBuildConfiguration section */
     AB0000000000000000000001 /* Debug project */ = {
       isa = XCBuildConfiguration;
-      buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
+      buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 27.0; MACOSX_DEPLOYMENT_TARGET = 27.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
       name = Debug;
     };
     AB0000000000000000000002 /* Release project */ = {
       isa = XCBuildConfiguration;
-      buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
+      buildSettings = { MACOSX_DEPLOYMENT_TARGET = 27.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
       name = Release;
     };
     AB0000000000000000000003 /* Debug target */ = {
@@ -295,7 +295,7 @@
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = Markwise;
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-        MACOSX_DEPLOYMENT_TARGET = 14.0;
+        MACOSX_DEPLOYMENT_TARGET = 27.0;
         PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
         PRODUCT_NAME = "$(TARGET_NAME)";
         SWIFT_EMIT_LOC_STRINGS = YES;
@@ -310,7 +310,7 @@
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = Markwise;
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-        MACOSX_DEPLOYMENT_TARGET = 14.0;
+        MACOSX_DEPLOYMENT_TARGET = 27.0;
         PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
         PRODUCT_NAME = "$(TARGET_NAME)";
         SWIFT_EMIT_LOC_STRINGS = YES;
