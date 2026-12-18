@@ -5,7 +5,7 @@ import { calculateEditorMetrics } from "../src/bridge/metrics.ts";
 test("counts CJK characters and Latin words using the product rule", () => {
   assert.deepEqual(calculateEditorMetrics("你好 Markwise editor 2026"), {
     words: 5,
-    chars: 22,
+    chars: 23,
     lines: 1,
     readingMinutes: 1,
     cursorLine: 1,
