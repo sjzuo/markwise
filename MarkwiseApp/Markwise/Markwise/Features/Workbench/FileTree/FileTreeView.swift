@@ -17,7 +17,8 @@ struct FileTreeView: View {
     @State private var editingTarget: EditingTarget?
     @State private var draftName = ""
     @State private var isCommitting = false
-    @State private var errorMessage: String?\n    @State private var isShowingLibraryInfo = false
+    @State private var errorMessage: String?
+    @State private var isShowingLibraryInfo = false
     @State private var expandedFolderIDs: Set<UUID> = []
     private let treeStateStore = WorkbenchTreeStateStore()
 

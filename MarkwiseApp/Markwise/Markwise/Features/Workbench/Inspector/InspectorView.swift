@@ -3,7 +3,8 @@ import SwiftUI
 import MarkwiseCore
 
 struct InspectorView: View {
-    let document: MarkwiseDocument?\n    let onClose: () -> Void
+    let document: MarkwiseDocument?
+    let onClose: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
