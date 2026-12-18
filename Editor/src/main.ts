@@ -12,6 +12,7 @@ import { installNativeBridge } from "./bridge/router";
 import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
 import { applyDocumentLoad, createContentChangeHandler } from "./bridge/contentSync";
 import { sendNativeEvent } from "./bridge/native";
+import { calculateEditorMetrics } from "./bridge/metrics";
 
 declare global {
   interface Window {
@@ -53,7 +54,10 @@ const state = EditorState.create({
     taskList,
     codeBlocks,
     headingGutterExtension,
-    EditorView.updateListener.of(contentSync.onUpdate),
+    EditorView.updateListener.of(update => {
+      contentSync.onUpdate(update);
+      if (update.docChanged && activeDocumentId) scheduleMetrics();
+    }),
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.theme({
@@ -74,6 +78,20 @@ const state = EditorState.create({
     })
   ]
 });
+
+let metricsTimer: ReturnType<typeof setTimeout> | undefined;
+function scheduleMetrics() {
+  if (metricsTimer) clearTimeout(metricsTimer);
+  metricsTimer = setTimeout(() => {
+    metricsTimer = undefined;
+    if (!activeDocumentId) return;
+    const cursorLine = view.state.doc.lineAt(view.state.selection.main.head).number;
+    void sendNativeEvent(
+      "metrics.change",
+      calculateEditorMetrics(view.state.doc.toString(), cursorLine),
+    ).catch(() => undefined);
+  }, 800);
+}
 
 const view = new EditorView({
   state,
@@ -98,6 +116,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     activeDocumentId = loaded.documentId;
     baseVersion = loaded.version;
     contentSync.setBaseText(loaded.text);
+    scheduleMetrics();
     return loaded.documentId;
   },
   setDocumentVersion: (documentId, version) => {
@@ -132,6 +151,7 @@ if (bootDocumentID) {
 }
 
 window.addEventListener("beforeunload", () => {
+  if (metricsTimer) clearTimeout(metricsTimer);
   unregisterNativeHandlers();
   view.dom.removeEventListener("blur", commitCurrentDocument, true);
   view.destroy();
