@@ -25,7 +25,7 @@
     A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* MarkwiseiOSApp.swift */; };
     A10000000000000000000014 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000002 /* MarkwiseCore */; };
     A10000000000000000000015 /* DocumentCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* DocumentCreationService.swift */; };
-    A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
+    A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };\n    A10000000000000000000016 /* WorkbenchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* WorkbenchTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,7 +45,7 @@
     A20000000000000000000011 /* SwiftDataDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataDocumentRepository.swift; sourceTree = "<group>"; };
     A20000000000000000000012 /* LibrarySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySelectionStore.swift; sourceTree = "<group>"; };
     A20000000000000000000013 /* MarkwiseiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseiOSApp.swift; sourceTree = "<group>"; };
-    A20000000000000000000015 /* DocumentCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCreationService.swift; sourceTree = "<group>"; };
+    A20000000000000000000015 /* DocumentCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCreationService.swift; sourceTree = "<group>"; };\n    A20000000000000000000016 /* WorkbenchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTheme.swift; sourceTree = "<group>"; };
     A30000000000000000000002 /* MarkwiseiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -94,7 +94,7 @@
         A5000000000000000000000D /* Documents */,
       );
     };
-    A5000000000000000000000D /* Documents */ = {
+    A50000000000000000000012 /* Workbench */ = {\n      isa = PBXGroup;\n      path = Workbench;\n      sourceTree = "<group>";\n      children = (A50000000000000000000013 /* Theme */,);\n    };\n    A50000000000000000000013 /* Theme */ = {\n      isa = PBXGroup;\n      path = Theme;\n      sourceTree = "<group>";\n      children = (A20000000000000000000016 /* WorkbenchTheme.swift */,);\n    };\n    A5000000000000000000000D /* Documents */ = {
       isa = PBXGroup;
       path = Documents;
       sourceTree = "<group>";
