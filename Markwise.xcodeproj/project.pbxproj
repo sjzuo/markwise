@@ -21,6 +21,7 @@
     A1000000000000000000000F /* DocumentRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* DocumentRecord.swift */; };
     A10000000000000000000010 /* FolderRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* FolderRecord.swift */; };
     A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* SwiftDataDocumentRepository.swift */; };
+    A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* LibrarySelectionStore.swift */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
 /* End PBXBuildFile section */
 
@@ -39,6 +40,7 @@
     A2000000000000000000000F /* DocumentRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentRecord.swift; sourceTree = "<group>"; };
     A20000000000000000000010 /* FolderRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderRecord.swift; sourceTree = "<group>"; };
     A20000000000000000000011 /* SwiftDataDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataDocumentRepository.swift; sourceTree = "<group>"; };
+    A20000000000000000000012 /* LibrarySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySelectionStore.swift; sourceTree = "<group>"; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -130,6 +132,7 @@
         
         A2000000000000000000000C /* LibraryPersistenceController.swift */,
         A2000000000000000000000D /* LocalFolderAuthorization.swift */,
+        A20000000000000000000012 /* LibrarySelectionStore.swift */,
       );
     };
     A50000000000000000000007 /* Editor */ = {
@@ -250,6 +253,7 @@
         A1000000000000000000000F /* DocumentRecord.swift in Sources */,
         A10000000000000000000010 /* FolderRecord.swift in Sources */,
         A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */,
+        A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */,
       );
       runOnlyForDeploymentPostprocessing = 0;
     };
