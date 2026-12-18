@@ -1,0 +1,32 @@
+# Markwise 应用运行日志（2026-12-19 本轮真实启动，共 3 次）
+# 产物：.build/MarkwiseMac/Build/Products/Debug/Markwise.app（可执行文件时间戳 2026-12-19 06:35:23）
+# 启动方式：shell 直接运行 Contents/MacOS/Markwise，stdout/stderr 重定向到 /tmp/fr/logs/runN.log
+
+===== run1.log（pid 89447，06:35 启动）=====
+总行数: 6019
+doc.load failed: 0
+业务日志: 无 doc.load / Code=2 / 业务异常；其余均为 SwiftUI 字体描述符（NSFontDescriptor / NSFontSizeAttribute）噪声
+备注: 本次运行中打开 DS-05（2.38MB）成功渲染；点击 FR-BIG-A-15MiB 后窗口画面停止刷新，
+      随后 AX 持续返回 WINDOW_AX_UNAVAILABLE(-25204)，进程 RSS 约 1.6GB。
+
+===== run2.log（pid 91441，06:45 启动）=====
+总行数: 10693
+doc.load failed: 2
+  1) 2026-12-19 06:49:08.575 Markwise[91441] [MarkwiseEditor] doc.load failed for 4e35479c-d0de-47a5-a396-61f83265ca72: Error Domain=MarkwiseBridge Code=2 "(null)"
+     -> 对应 FR-BIG-B-17MiB（17,826,095 B / JSON 18,224,461 B）
+  2) 2026-12-19 06:50:04.692 Markwise[91441] [MarkwiseEditor] doc.load failed for a91f6791-dbf5-44d3-9c8a-ba89cd4a0bdc: Error Domain=MarkwiseBridge Code=2 "(null)"
+     -> 对应 FR-ESC-15.5MiB-转义（15,503,020 B / JSON 19,274,037 B）
+关键结论: 每个超限文稿仅 1 次失败日志，未出现上一轮“每秒重试”的循环。
+性能证据: 打开 FR-BIG-A-15MiB 后 ps 采样 Markwise %CPU 90.0~98.9、RSS 1,545,200 KB -> 2,113,168 KB 持续增长，
+          进程状态 R（忙循环），窗口画面冻结，必须 kill -9 才能恢复。
+
+===== run3.log（pid 92692，06:56 启动）=====
+总行数: 2156
+doc.load failed: 0
+业务日志: 仅一条 TSM AdjustCapsLockLEDForKeyTransitionHandling 系统输入法提示
+用途: 重启后验证（B-08 / D-05）；DS-06 内容与统计（21 字 / 195 字符）与磁盘逐字符一致。
+
+===== 其他系统级证据 =====
+- ~/Library/Logs/DiagnosticReports 最新条目为 intelligencetasksd，无 Markwise / WebKit 崩溃报告。
+- 屏幕右上角曾出现系统级 “PosterBoard 意外退出” 对话框（macOS 壁纸进程，与本项目无关），
+  该对话框在测试期间一直存在，属环境噪声，已在报告中标注。

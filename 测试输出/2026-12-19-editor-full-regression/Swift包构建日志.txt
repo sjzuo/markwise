@@ -1,0 +1,17 @@
+=== 2026-12-19 06:35:12 swift build ===
+Building for debugging...
+[1 / 6]
+[2 / 5] MarkwiseEditor
+[8 / 11] MarkwiseEditor
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m303 |[0;0m                             self.hasTerminalLoadFailure = true
+[0;36m304 |[0;0m                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+[0;36m305 |[0;0m                             [4;39mtry? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")[0;0m
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m306 |[0;0m                         }
+[0;36m307 |[0;0m                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[12 / 14] MarkwiseEditor_MarkwiseEditor
+Build complete! (1.28秒)
+=== exit=0 ===
