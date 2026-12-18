@@ -133,6 +133,32 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(saved.folds, [fold])
     }
 
+    func testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt() async throws {
+        let originalDate = Date(timeIntervalSince1970: 1_700_000_000)
+        let initial = MarkwiseDocument(
+            libraryID: UUID(),
+            body: "你好",
+            contentRevision: 8,
+            updatedAt: originalDate,
+            wordCount: 2,
+            lineCount: 1
+        )
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        try await persistence.apply(metrics: EditorMetrics(
+            words: 12, chars: 20, lines: 4, readingMinutes: 1, cursorLine: 3
+        ))
+
+        let saved = await repository.currentDocument()
+        let snapshot = await persistence.snapshot()
+        XCTAssertEqual(saved.wordCount, 12)
+        XCTAssertEqual(saved.lineCount, 4)
+        XCTAssertEqual(saved.contentRevision, 8)
+        XCTAssertEqual(saved.updatedAt, originalDate)
+        XCTAssertEqual(snapshot.contentRevision, 8)
+    }
+
     func testDocumentMismatchDoesNotPersist() async throws {
         let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 3)
         let repository = InMemoryDocumentRepository(document: initial)
