@@ -38,7 +38,7 @@ private enum EditorWebViewFactory {
         let bootstrapJSON = (try? JSONSerialization.data(withJSONObject: bootstrapPayload))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         let bootstrapScript = WKUserScript(
-            source: "window.__MARKWISE_BOOT__ = \\(bootstrapJSON);",
+            source: "window.__MARKWISE_BOOT__ = \(bootstrapJSON);",
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
         )
@@ -52,19 +52,27 @@ private enum EditorWebViewFactory {
         )
         coordinator.bridge = bridge
 
+        // The scheme handler has to be registered before the web view is created,
+        // otherwise `load` falls back to about:blank and macOS asks LaunchServices
+        // to open the URL. `file://` pages are not allowed to load ES module
+        // scripts, which is why the packaged editor is served from this scheme.
+        let editorRoot = Bundle.module.url(
+            forResource: "editor-dist",
+            withExtension: nil
+        )
+        if let editorRoot {
+            configuration.setURLSchemeHandler(
+                EditorResourceSchemeHandler(rootDirectory: editorRoot),
+                forURLScheme: EditorResourceSchemeHandler.scheme
+            )
+        }
+
         let webView = WKWebView(frame: .zero, configuration: configuration)
         bridge.attach(webView)
         webView.allowsBackForwardNavigationGestures = false
 
-        if let editorURL = Bundle.module.url(
-            forResource: "index",
-            withExtension: "html",
-            subdirectory: "editor-dist"
-        ) {
-            webView.loadFileURL(
-                editorURL,
-                allowingReadAccessTo: editorURL.deletingLastPathComponent()
-            )
+        if editorRoot != nil {
+            webView.load(URLRequest(url: EditorResourceSchemeHandler.entryURL))
         } else {
             webView.loadHTMLString(
                 #"<main style="font: 15px -apple-system; padding: 32px">Editor resources are missing. Run npm run build in Packages/MarkwiseEditor.</main>"#,
