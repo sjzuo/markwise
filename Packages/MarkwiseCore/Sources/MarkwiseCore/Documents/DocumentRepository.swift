@@ -25,6 +25,8 @@ public protocol DocumentRepository: Sendable {
     func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument
     /// Updates editor-derived counters without changing contentRevision or updatedAt.
     func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws
+    /// Persists heading fold state without advancing the body revision or updatedAt.
+    func updateDocumentFolds(id: DocumentID, libraryID: UUID, folds: [DocumentFoldState]) async throws
     func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws
     func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws
 
@@ -34,4 +36,10 @@ public protocol DocumentRepository: Sendable {
     func renameFolder(id: FolderID, libraryID: UUID, to name: String) async throws -> DocumentFolder
     func moveFolder(id: FolderID, libraryID: UUID, to parentID: FolderID?) async throws
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws
+}
+
+public extension DocumentRepository {
+    func updateDocumentFolds(id: DocumentID, libraryID: UUID, folds: [DocumentFoldState]) async throws {
+        throw DocumentRepositoryError.unsupportedOperation
+    }
 }
