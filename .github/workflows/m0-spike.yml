@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           XCODE_VERSION="$(xcodebuild -version)"
-          printf '%s\\n' "$XCODE_VERSION"
+          printf '%s\n' "$XCODE_VERSION"
           grep -qE '^Xcode 27[.]0$' <<< "$XCODE_VERSION"
           test "$(xcrun --sdk macosx --show-sdk-version)" = "27.0"
           test "$(xcrun --sdk iphoneos --show-sdk-version)" = "27.0"
@@ -49,6 +49,10 @@ jobs:
       - name: Type-check and build packaged H5 editor resources
         working-directory: Packages/MarkwiseEditor
         run: npm run build
+
+      - name: Verify package-local H5 build output
+        working-directory: Packages/MarkwiseEditor
+        run: test -f Resources/editor-dist/index.html
 
       - name: Test packaged JSBridge protocol
         working-directory: Packages/MarkwiseEditor
