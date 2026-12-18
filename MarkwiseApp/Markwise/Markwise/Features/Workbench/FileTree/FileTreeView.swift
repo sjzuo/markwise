@@ -6,9 +6,22 @@ struct FileTreeView: View {
     let snapshot: WorkbenchSnapshot
     let selectedDocumentID: DocumentID?
     let onSelectDocument: (MarkwiseDocument) -> Void
-    let onCreateDocument: () -> Void
+    let onCreateDocument: (FolderID?) async throws -> MarkwiseDocument
+    let onCreateFolder: (FolderID?) async throws -> DocumentFolder
+    let onRenameDocument: (MarkwiseDocument, String) async throws -> Void
+    let onRenameFolder: (DocumentFolder, String) async throws -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\\.colorScheme) private var colorScheme
+    @FocusState private var isNameFieldFocused: Bool
+    @State private var editingTarget: EditingTarget?
+    @State private var draftName = ""
+    @State private var isCommitting = false
+    @State private var errorMessage: String?
+
+    private enum EditingTarget: Hashable {
+        case document(DocumentID)
+        case folder(FolderID)
+    }
 
     private var palette: WorkbenchTheme.Palette {
         WorkbenchTheme.palette(for: colorScheme)
@@ -24,11 +37,17 @@ struct FileTreeView: View {
                 .padding(.top, 22)
 
             HStack(spacing: 8) {
-                Button(action: onCreateDocument) {
-                    Label("新建文稿", systemImage: "plus")
-                        .labelStyle(.titleAndIcon)
+                Menu {
+                    Button("新建文稿", systemImage: "doc.badge.plus") {
+                        Task { await createDocument(in: nil) }
+                    }
+                    Button("新建文件夹", systemImage: "folder.badge.plus") {
+                        Task { await createFolder(in: nil) }
+                    }
+                } label: {
+                    Label("新建", systemImage: "plus")
                 }
-                .buttonStyle(.plain)
+                .menuStyle(.borderlessButton)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(palette.secondaryInk)
                 Spacer(minLength: 0)
@@ -39,46 +58,28 @@ struct FileTreeView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
-                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \.id) { folder in
-                        HStack(spacing: 8) {
-                            Image(systemName: "folder")
-                                .foregroundStyle(palette.mutedInk)
-                            Text(folder.name)
-                                .lineLimit(1)
-                                .foregroundStyle(palette.secondaryInk)
-                            Spacer(minLength: 0)
-                        }
-                        .font(.system(size: 12))
-                        .padding(.horizontal, 10)
-                        .frame(height: 30)
+                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \\.id) { folder in
+                        folderRow(folder)
                     }
 
-                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \.id) { document in
-                        Button {
-                            onSelectDocument(document)
-                        } label: {
-                            HStack(spacing: 8) {
-                                Image(systemName: "doc.text")
-                                    .foregroundStyle(palette.mutedInk)
-                                Text(document.title)
-                                    .lineLimit(1)
-                                    .foregroundStyle(palette.primaryInk)
-                                Spacer(minLength: 0)
-                            }
-                            .font(.system(size: 12, weight: document.id == selectedDocumentID ? .medium : .regular))
-                            .padding(.horizontal, 10)
-                            .frame(height: 30)
-                            .background(
-                                document.id == selectedDocumentID ? palette.selection : .clear,
-                                in: RoundedRectangle(cornerRadius: WorkbenchTheme.compactCornerRadius)
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal, 8)
-                        .padding(.leading, document.folderID == nil ? 0 : 14)
+                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \\.id) { document in
+                        documentRow(document)
+                    }
+
+                    if let errorMessage {
+                        Text(errorMessage)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.red)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 4)
                     }
                 }
                 .padding(.vertical, 4)
+            }
+            .onChange(of: isNameFieldFocused) { _, focused in
+                if !focused && editingTarget != nil && !isCommitting {
+                    commitEditing()
+                }
             }
 
             Spacer(minLength: 0)
@@ -95,6 +96,165 @@ struct FileTreeView: View {
         }
         .background(palette.fileTree)
     }
-}
 
+    @ViewBuilder
+    private func folderRow(_ folder: DocumentFolder) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "folder")
+                .foregroundStyle(palette.mutedInk)
+            if editingTarget == .folder(folder.id) {
+                nameEditor
+            } else {
+                Text(folder.name)
+                    .lineLimit(1)
+                    .foregroundStyle(palette.secondaryInk)
+                    .contentShape(Rectangle())
+                    .onTapGesture(count: 2) { beginEditing(folder) }
+            }
+            Spacer(minLength: 0)
+        }
+        .font(.system(size: 12))
+        .padding(.horizontal, 10)
+        .padding(.leading, folder.parentID == nil ? 0 : 14)
+        .frame(height: 30)
+        .contentShape(Rectangle())
+        .contextMenu {
+            Button("新建文稿", systemImage: "doc.badge.plus") {
+                Task { await createDocument(in: folder.id) }
+            }
+            Button("新建子文件夹", systemImage: "folder.badge.plus") {
+                Task { await createFolder(in: folder.id) }
+            }
+            Button("重命名", systemImage: "pencil") {
+                beginEditing(folder)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func documentRow(_ document: MarkwiseDocument) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "doc.text")
+                .foregroundStyle(palette.mutedInk)
+            if editingTarget == .document(document.id) {
+                nameEditor
+            } else {
+                Text(document.title)
+                    .lineLimit(1)
+                    .foregroundStyle(palette.primaryInk)
+                    .contentShape(Rectangle())
+                    .onTapGesture(count: 2) { beginEditing(document) }
+            }
+            Spacer(minLength: 0)
+        }
+        .font(.system(size: 12, weight: document.id == selectedDocumentID ? .medium : .regular))
+        .padding(.horizontal, 10)
+        .frame(height: 30)
+        .background(
+            document.id == selectedDocumentID ? palette.selection : .clear,
+            in: RoundedRectangle(cornerRadius: WorkbenchTheme.compactCornerRadius)
+        )
+        .padding(.horizontal, 8)
+        .padding(.leading, document.folderID == nil ? 0 : 14)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if editingTarget == nil { onSelectDocument(document) }
+        }
+        .contextMenu {
+            Button("重命名", systemImage: "pencil") {
+                beginEditing(document)
+            }
+        }
+    }
+
+    private var nameEditor: some View {
+        TextField("名称", text: $draftName)
+            .textFieldStyle(.plain)
+            .focused($isNameFieldFocused)
+            .onSubmit(commitEditing)
+            .onAppear {
+                isNameFieldFocused = true
+            }
+    }
+
+    private func beginEditing(_ document: MarkwiseDocument) {
+        editingTarget = .document(document.id)
+        draftName = document.title
+        errorMessage = nil
+        isNameFieldFocused = true
+    }
+
+    private func beginEditing(_ folder: DocumentFolder) {
+        editingTarget = .folder(folder.id)
+        draftName = folder.name
+        errorMessage = nil
+        isNameFieldFocused = true
+    }
+
+    private func createDocument(in folderID: FolderID?) async {
+        do {
+            let document = try await onCreateDocument(folderID)
+            beginEditing(document)
+        } catch {
+            errorMessage = Self.message(for: error)
+        }
+    }
+
+    private func createFolder(in parentID: FolderID?) async {
+        do {
+            let folder = try await onCreateFolder(parentID)
+            beginEditing(folder)
+        } catch {
+            errorMessage = Self.message(for: error)
+        }
+    }
+
+    private func commitEditing() {
+        guard let target = editingTarget, !isCommitting else { return }
+        isCommitting = true
+        let name = draftName
+        Task {
+            defer { isCommitting = false }
+            do {
+                switch target {
+                case .document(let id):
+                    guard let document = snapshot.documents.first(where: { $0.id == id }) else {
+                        throw DocumentRepositoryError.notFound
+                    }
+                    _ = try DocumentNameValidator.normalized(name)
+                    try await onRenameDocument(document, name)
+                case .folder(let id):
+                    guard let folder = snapshot.folders.first(where: { $0.id == id }) else {
+                        throw DocumentRepositoryError.notFound
+                    }
+                    _ = try DocumentNameValidator.normalized(name)
+                    try await onRenameFolder(folder, name)
+                }
+                editingTarget = nil
+                errorMessage = nil
+                isNameFieldFocused = false
+            } catch {
+                errorMessage = Self.message(for: error)
+                isNameFieldFocused = true
+            }
+        }
+    }
+
+    private static func message(for error: Error) -> String {
+        if let error = error as? DocumentNameValidationError {
+            switch error {
+            case .emptyName: return "名称不能为空。"
+            case .invalidName: return "名称不能包含斜杠或控制字符。"
+            }
+        }
+        if let error = error as? DocumentRepositoryError {
+            switch error {
+            case .duplicateName: return "同一位置已存在同名项目。"
+            case .notFound: return "项目已不存在，请刷新后重试。"
+            default: return "无法保存名称，请重试。"
+            }
+        }
+        return error.localizedDescription
+    }
+}
 #endif
