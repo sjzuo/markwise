@@ -7,6 +7,19 @@
 
 在 macOS、iPadOS、iOS 提供一致的 Markdown 编辑行为；原生层负责应用体验、数据与系统集成，H5 层负责共享编辑内核。通过明确的会话和协议边界控制跨进程/跨运行时复杂度。
 
+## 工程与 Target 结构
+
+采用一个 Git 仓库、一个 Markwise.xcodeproj、两个 App Target 和一个共享 Swift Package：
+
+- MarkwiseMac：macOS 原生 App Target。
+- MarkwiseiOS：iOS 原生 App Target，同时覆盖 iPhone 与 iPad，不另建 iPad Target。
+- Packages/MarkwiseCore：平台无关领域模型、业务规则、用例、仓储协议和共享协调逻辑。
+- Editor/：共享 H5 编辑器与公共编辑协议；WKWebView 宿主和平台集成按平台适配。
+
+共享业务规则、数据契约和编辑内核，不强求所有 UI 共用。平台专属文件访问、窗口/场景、菜单、快捷键、触控与键盘适配留在对应 Target。Core 不得反向依赖任一 App Target。
+
+当前工程只有 MarkwiseMac Target；MarkwiseCore 已声明支持 macOS/iOS；MarkwiseiOS Target 尚未创建。此处是目标架构，不代表双平台工程已落地。
+
 ## 逻辑分层
 
 | 层 | 主要职责 | 主要组件 |
