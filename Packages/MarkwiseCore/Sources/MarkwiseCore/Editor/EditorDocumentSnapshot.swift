@@ -44,6 +44,18 @@ public struct EditorFoldRange: Codable, Hashable, Sendable {
         self.level = level
         self.folded = folded
     }
+
+    public static func isValidCollection(_ folds: [EditorFoldRange]) -> Bool {
+        var identifiers = Set<String>()
+        return folds.allSatisfy { fold in
+            guard fold.stableID.range(of: "^[0-9a-f]{12}$", options: .regularExpression) != nil,
+                  (1...6).contains(fold.level),
+                  identifiers.insert(fold.stableID).inserted else {
+                return false
+            }
+            return true
+        }
+    }
 }
 
 /// One-based line and zero-based character column used by doc.load restoration.
