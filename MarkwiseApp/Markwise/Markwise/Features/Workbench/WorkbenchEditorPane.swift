@@ -55,7 +55,7 @@ struct WorkbenchEditorPane: View {
             Spacer(minLength: 12)
 
             toolbarButton(
-                isInspectorVisible ? "sidebar.right" : "sidebar.right",
+                "list.bullet",
                 help: isInspectorVisible ? "隐藏检查器" : "显示检查器",
                 action: onToggleInspector,
                 isActive: isInspectorVisible

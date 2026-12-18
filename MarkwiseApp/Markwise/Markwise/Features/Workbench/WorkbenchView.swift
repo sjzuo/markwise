@@ -121,8 +121,13 @@ struct WorkbenchView: View {
 
             if isInspectorVisible {
                 WorkbenchDivider(color: palette.divider)
-                InspectorView(document: model.selectedDocument)
-                    .frame(width: 240)
+                InspectorView(
+                    document: model.selectedDocument,
+                    onClose: { withAnimation(.easeOut(duration: 0.12)) {
+                        isInspectorVisible = false
+                    } }
+                )
+                .frame(width: 240)
             }
         }
         .background(palette.appBackground)

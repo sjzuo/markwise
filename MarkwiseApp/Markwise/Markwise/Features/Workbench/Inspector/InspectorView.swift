@@ -3,7 +3,7 @@ import SwiftUI
 import MarkwiseCore
 
 struct InspectorView: View {
-    let document: MarkwiseDocument?
+    let document: MarkwiseDocument?\n    let onClose: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -18,9 +18,15 @@ struct InspectorView: View {
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(palette.secondaryInk)
                 Spacer()
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 12))
-                    .foregroundStyle(palette.mutedInk)
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(palette.mutedInk)
+                        .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("收起检查器")
             }
             .padding(.horizontal, 16)
             .frame(height: 48)

@@ -116,6 +116,19 @@ struct LibrarySidebarView: View {
                 .font(.system(size: 10))
                 .foregroundStyle(palette.mutedInk)
                 .help(library.storageKind == .database ? "数据库存储" : "本地文件夹存储")
+
+            Menu {
+                Button("重命名库", systemImage: "pencil") {
+                    beginEditing(library)
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(palette.mutedInk)
+                    .frame(width: 18, height: 22)
+                    .contentShape(Rectangle())
+            }
+            .menuStyle(.borderlessButton)
         }
         .foregroundStyle(palette.primaryInk)
         .padding(.horizontal, 8)
@@ -125,12 +138,7 @@ struct LibrarySidebarView: View {
             in: RoundedRectangle(cornerRadius: 4)
         )
         .contentShape(Rectangle())
-        .contextMenu {
-            Button("重命名库", systemImage: "pencil") {
-                beginEditing(library)
             }
-        }
-    }
 
     private func beginEditing(_ library: Library) {
         editingLibraryID = library.id

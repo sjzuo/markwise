@@ -47,10 +47,26 @@ struct FileTreeView: View {
                 .buttonStyle(.plain)
                 .help("目录与简介")
                 Spacer(minLength: 0)
+                Menu {
+                    Button("新建文稿", systemImage: "doc.badge.plus") {
+                        Task { await createDocument(in: nil) }
+                    }
+                    Button("新建文件夹", systemImage: "folder.badge.plus") {
+                        Task { await createFolder(in: nil) }
+                    }
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(palette.secondaryInk)
+                        .frame(width: 26, height: 26)
+                        .contentShape(Rectangle())
+                }
+                .menuStyle(.borderlessButton)
+                .help("新建文稿或文件夹")
             }
             .padding(.horizontal, 16)
             .padding(.top, 18)
-            .padding(.bottom, 10)
+            .padding(.bottom, 8)
 
             Button {
                 isShowingLibraryInfo = true
@@ -72,29 +88,6 @@ struct FileTreeView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-
-            HStack(spacing: 8) {
-                Button {
-                    Task { await createDocument(in: nil) }
-                } label: {
-                    Label("新建文稿", systemImage: "doc.badge.plus")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(palette.secondaryInk)
-                }
-                .buttonStyle(.plain)
-
-                Button {
-                    Task { await createFolder(in: nil) }
-                } label: {
-                    Label("新建文件夹", systemImage: "folder.badge.plus")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(palette.secondaryInk)
-                }
-                .buttonStyle(.plain)
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
