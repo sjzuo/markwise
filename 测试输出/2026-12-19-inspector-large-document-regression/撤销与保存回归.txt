@@ -1,0 +1,46 @@
+# 撤销与保存回归（第三轮）
+采集时间：2026-12-19 06:29:47 CST
+基线：574cc45d96498790b7c2050948c4b70996556466
+
+## 结论
+- D-01…D-06（输入/快速输入/撤销重做/切换/重启/静默失败）：BLOCKED，未执行。
+- D-07（BUG-03 末尾换行）：FAIL，沿用上一轮磁盘证据；本轮保存链路代码未改动。
+
+## 一、为什么 BLOCKED
+macOS Debug 构建失败（BUG-04：EditorBridge.swift:305 缺少 try/await），无法启动 574cc45 版本。
+现存 .app 可执行文件时间为 06:09:32（上一轮基线），无法代表本轮代码，故不用于保存类测试。
+
+## 二、计划步骤（未执行）
+1. DS-06 打开，末尾输入「中文English 2026，全角标点：（）；“”」，等自动保存。
+2. 快速连续输入 10 行编号文本，检查顺序与完整性。
+3. Cmd+S，记录控制台是否出现保存错误；核对磁盘 MD5 与画布文本一致。
+4. Cmd+Z 一次、Cmd+Shift+Z 一次，逐字节比对磁盘与编辑器。
+5. 切到 DS-02 再切回 DS-06，检查内容与统计。
+6. 退出应用并重启，再次核对。
+7. 断网/只读目录模拟保存失败，确认是否有可见错误（E-07）。
+
+## 三、BUG-03 证据链
+1. 基线文件 /tmp/dsr/baseline/DS-01-撤销边界.md：133 B，末字节 0a，MD5 2835921399c56198cf53cdc3b87f4d39。
+2. 上一轮编辑并保存后 DS-01：171 B，末字节 42（'B'），MD5 d1ab11d712560eb68b4311f41081bf3f。
+3. 基线 DS-06：155 B，末字节 0a，MD5 e1d417310cc436e79919456c2262c68f；保存后 301 B，末字节 51 41（'QA'），MD5 660ad56f26174dbd76d289df20556b61。
+4. 两次保存均丢失文件末尾换行，且文件其余内容保持一致，属稳定复现。
+5. 本轮 diff（2a15b39..574cc45）不包含任何持久化/保存逻辑文件，缺陷无修复迹象。
+
+## 四、撤销边界实现核对（只读）
+  27:const initialDocument = "# 正在连接文档…";
+  49:      if (update.state.doc.toString() !== initialDocument) contentSync.onUpdate(update);
+  77:const createEditorState = (doc: string) => EditorState.create({ doc, extensions });
+  78:const state = createEditorState(initialDocument);
+  133:    view.setState(createEditorState(loaded.text));
+  159:  if (text === initialDocument) return Promise.resolve();
+结论：上一轮的 setState 重建历史修复仍在（main.ts:131-133），但本轮未执行撤销测试，不能给出通过结论。
+
+## 五、保存链路相关文件是否被本轮修改
+  MarkwiseApp/Markwise/Markwise/Features/Workbench/Presentation/WorkbenchViewModel.swift
+  MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchEditorPane.swift
+  MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchView.swift
+  Packages/MarkwiseEditor/Editor/src/main.ts
+  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift
+  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Public/MarkwiseEditorView.swift
+  Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorWebView.swift
+结论：无 MarkwiseCore 持久化、LocalFolderDocumentRepository、EditorSessionPersistence 等保存相关文件改动。

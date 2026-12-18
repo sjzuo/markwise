@@ -1,0 +1,32 @@
+# Inspector 实时同步验证（第三轮）
+采集时间：2026-12-19 06:29:24 CST
+基线：574cc45d96498790b7c2050948c4b70996556466
+
+## 结论：BLOCKED
+macOS 构建失败（BUG-04），无 574cc45 对应可运行产物，B-01…B-09 全部未执行。
+本轮不给出是否实时同步的通过/失败判断。
+
+## 计划执行步骤（未执行）
+1. 打开 DS-01，记录 Inspector 字数/字符数/更新时间与左侧「N 字 · 更新于」。
+2. 输入中文一段 → 输入英文与数字 → 输入 Markdown 标题（# / ##）。
+3. 等待自动保存（约 2 s），观察 Inspector 与左侧列表是否无需重启即刷新。
+4. Cmd+S 后再查，确认无重复刷新、无闪烁。
+5. 切到 DS-02 再切回 DS-01，核对正文与统计一致。
+6. 重启应用，核对统计与磁盘一致。
+7. 全程观察光标是否跳动、焦点是否丢失、编辑状态是否被重置。
+8. 记录控制台是否出现 [MarkwiseWorkbench] document snapshot refresh failed。
+
+## 静态链路核对（只读，不作为通过依据）
+- EditorBridge.swift:333-335：content.change / content.commit / metrics.change 成功后调用 onDocumentUpdated()。
+- WorkbenchView.swift:118-119：onDocumentUpdated → Task { await model.refreshSelectedDocument() }。
+- WorkbenchViewModel.swift:153-166：refreshSelectedDocument() 重新 fetchLibraries/fetchFolders/documents，成功后替换 selectedDocument；失败仅 NSLog，不打断编辑会话。
+
+## 待验证风险（静态推断）
+- 每个 content.change 都触发整库刷新：连续输入时可能每秒数十次文件枚举与 SwiftUI 状态更新。
+- 多个 refresh 任务并发且无序号/取消机制，后返回的旧快照可能覆盖新快照。
+- selectedDocument 被替换为快照中的新对象，若视图身份变化可能导致编辑器重建、光标丢失。
+- 统计来源若仍取快照而非编辑器实时 metrics，可能出现字数滞后一次保存的现象。
+
+## 与上一轮对比
+上一轮（cecb876）实测：DS-01 编辑到 171 B 后 Inspector 仍显示 9 字/57 字符，左侧更新时间不变。
+本轮仅确认新增了刷新回调代码，未获得任何运行时反证或正证。
