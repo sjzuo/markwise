@@ -20,6 +20,16 @@
 | FileIndexer / FileLibraryService | 文件支撑库索引、文件协调读写与冲突检测 |
 | JSBridge | H5 与原生间的消息路由，不直接承担 ModelContext 写入 |
 
+## 启动恢复与设备本地偏好
+
+- 由原生 `LibraryCoordinator` 在窗口内容呈现前解析活动文库；H5 编辑器不负责选择文库。
+- `LibrarySelectionStore` 以稳定 `LibraryID` 持久化当前设备上一次成功打开的文库。建议使用独立的设备本地偏好存储，不把该字段放入 CloudKit 同步的 `LibraryRecord` 或共享 `AppSettings`。
+- 启动解析顺序：读取最近使用 ID → 查询并确认文库仍存在 → 检查本地文件夹访问状态 → 恢复活动文库；无记录/已移除时按 `createdAt` 稳定排序回退到第一个文库。
+- 若文库仍存在但本地文件夹书签失效/目录不可达，结果应明确区分为“需要恢复访问”，保留最近使用 ID，不覆盖成回退文库。
+- 空库列表由原生应用壳显示空状态；不在启动时自动创建库。
+- 最近使用文库的写入时机应是用户成功切换/打开文库之后；不能在启动解析尚未成功时覆盖原值。
+- 文稿、光标和编辑器会话的恢复由独立的 EditorSession/文稿恢复机制负责。
+
 ## 数据模型基线
 
 原始设计列出七个 SwiftData 模型：Library、Folder、Document、Tag、ThemePreset、EditorAppearanceConfig、AppSettings。主要标识与关系使用 UUID；关系字段同时保留影子 UUID 列以支持索引与一致性修复（具体字段以 v1.1.2 §3.2.2 为准）。
