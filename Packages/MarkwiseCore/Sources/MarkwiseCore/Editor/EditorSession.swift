@@ -87,6 +87,14 @@ public struct EditorSession: Sendable {
         self.metrics = metrics
     }
 
+    /// Replaces persisted fold intent without changing the document body revision.
+    @discardableResult
+    public mutating func apply(folds: [EditorFoldRange]) -> Bool {
+        guard EditorFoldRangeValidation.isValid(folds) else { return false }
+        snapshot.folds = folds
+        return true
+    }
+
     /// Metrics are editor-authored derived data; native code validates and stores
     /// them but never recalculates the product's language-specific word count.
     @discardableResult
