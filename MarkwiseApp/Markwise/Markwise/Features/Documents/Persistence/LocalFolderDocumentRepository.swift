@@ -138,6 +138,50 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         return try await fetchDocument(id: document.id, libraryID: document.libraryID) ?? document
     }
 
+    func renameDocument(id: DocumentID, libraryID: UUID, to title: String) async throws -> MarkwiseDocument {
+        try validateLibrary(libraryID)
+        guard let document = try await fetchDocument(id: id, libraryID: libraryID),
+              let oldRelative = document.relativePath else {
+            throw LocalFolderRepositoryError.notFound
+        }
+        let normalized = try DocumentNameValidator.normalized(title)
+        let siblings = try await fetchDocuments(libraryID: libraryID, includingTrashed: false)
+            .filter { $0.id != id && $0.folderID == document.folderID }
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.title)) else {
+            throw DocumentRepositoryError.duplicateName
+        }
+
+        let source = try safeURL(for: oldRelative)
+        let target = source.deletingLastPathComponent()
+            .appendingPathComponent(sanitizedName(normalized) + ".md")
+        guard source.standardizedFileURL == target.standardizedFileURL
+                || !fileManager.fileExists(atPath: target.path) else {
+            throw DocumentRepositoryError.duplicateName
+        }
+        if source.standardizedFileURL != target.standardizedFileURL {
+            try fileManager.moveItem(at: source, to: target)
+            let newRelative = relativePath(for: target)
+            let identity = index.documents.removeValue(forKey: oldRelative) ?? id.rawValue
+            index.documents[newRelative] = identity
+            if index.trashedDocuments.remove(oldRelative) != nil {
+                index.trashedDocuments.insert(newRelative)
+            }
+            try ensureIndexIsSaved()
+        }
+        return try await fetchDocument(id: id, libraryID: libraryID)
+            ?? MarkwiseDocument(
+                id: document.id,
+                libraryID: document.libraryID,
+                folderID: document.folderID,
+                title: normalized,
+                body: document.body,
+                bodyStorage: document.bodyStorage,
+                createdAt: document.createdAt,
+                updatedAt: .now,
+                relativePath: relativePath(for: target)
+            )
+    }
+
     func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws {
         try validateLibrary(libraryID)
         guard wordCount >= 0, lineCount >= 1,
@@ -228,9 +272,18 @@ final class LocalFolderDocumentRepository: DocumentRepository {
     func renameFolder(id: FolderID, libraryID: UUID, to name: String) async throws -> DocumentFolder {
         try validateLibrary(libraryID)
         guard let folder = try await fetchFolder(id: id, libraryID: libraryID) else { throw LocalFolderRepositoryError.notFound }
+        let normalized = try DocumentNameValidator.normalized(name)
+        let siblings = try await fetchFolders(libraryID: libraryID, includingTrashed: false)
+            .filter { $0.id != id && $0.parentID == folder.parentID }
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.name)) else {
+            throw DocumentRepositoryError.duplicateName
+        }
         let source = try folderURL(for: id)
-        let target = source.deletingLastPathComponent().appendingPathComponent(sanitizedName(name), isDirectory: true)
-        guard source == target || !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        let target = source.deletingLastPathComponent().appendingPathComponent(sanitizedName(normalized), isDirectory: true)
+        guard source.standardizedFileURL == target.standardizedFileURL
+                || !fileManager.fileExists(atPath: target.path) else {
+            throw DocumentRepositoryError.duplicateName
+        }
         try fileManager.moveItem(at: source, to: target)
         remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
         try ensureIndexIsSaved()
