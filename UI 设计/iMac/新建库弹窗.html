@@ -889,18 +889,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-sm">
           <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">存储方式</span>
           <div class="grid grid-cols-2 gap-gutter-sm" data-storage-group>
-            <button type="button" data-storage-option="local" aria-pressed="true" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md border border-light-on-surface bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <button type="button" data-storage-option="local" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder_open</span>
               <span>本地存储</span>
             </button>
-            <button type="button" data-storage-option="database" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <button type="button" data-storage-option="database" aria-pressed="true" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md border border-light-on-surface bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">database</span>
               <span>数据库存储</span>
             </button>
           </div>
 
-          <!-- Mode 1 Details: 本地存储 (Visible by default) -->
-          <div id="storage-detail-local" class="rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/70 px-gutter-md py-gutter-sm flex flex-col gap-1">
+          <!-- Mode 1 Details: 本地存储 (Hidden when 数据库存储 is selected) -->
+          <div id="storage-detail-local" hidden class="rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/70 px-gutter-md py-gutter-sm flex flex-col gap-1">
             <div class="flex items-center justify-between gap-gutter-sm">
               <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">本地存储（文件夹）</span>
               <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">同步：不同步（仅本机）</span>
@@ -908,31 +908,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-light-on-surface-variant leading-snug">以标准 .md 文件与子文件夹存放在选定目录中，便于外部工具直接访问；卸载应用不会删除该目录中的文件。</p>
           </div>
 
-          <!-- Mode 2 Details: 数据库存储 + iCloud 同步开关 (Hidden when 本地存储 is selected) -->
-          <div id="storage-detail-database" hidden class="rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/70 px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+          <!-- Mode 2 Details: 数据库存储 (Visible by default, no inline iCloud toggle) -->
+          <div id="storage-detail-database" class="rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/70 px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
             <div class="flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">数据库存储（应用管理）</span>
-                <span id="db-sync-badge" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">同步：仅本机（不同步）</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">默认仅本机存储</span>
               </div>
               <p class="font-body text-body-md text-light-on-surface-variant leading-snug">由应用数据库统一存储与索引，适合结构化管理与快速检索。</p>
             </div>
             <div class="border-t border-light-outline-variant/50"></div>
-            <div class="flex flex-col gap-1">
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">iCloud 同步</span>
-                <span class="inline-flex items-center gap-gutter-sm">
-                  <span id="db-icloud-state-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">关</span>
-                  <input id="db-icloud-toggle" type="checkbox" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary/30 cursor-pointer">
-                </span>
-              </label>
-              <p id="db-icloud-desc" class="font-body text-body-md text-light-on-surface-variant leading-snug">关闭时仅本机存储、不同步，卸载应用将清除本机数据（建议定期导出备份）；开启后支持跨设备访问，云端数据不随单机卸载丢失，且每个库独立记录同步状态。</p>
-            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-snug">当前默认仅保存在本机。如需跨设备同步，请在创建后前往「设置」中开启 iCloud 存储。</p>
           </div>
         </div>
 
         <!-- 3. Local Folder Picker Row (visible when "本地存储" is selected) -->
-        <div id="local-folder-row" class="flex flex-col gap-gutter-xs">
+        <div id="local-folder-row" hidden class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本地文件夹位置</span>
           <div class="flex items-center gap-gutter-sm">
             <div class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
@@ -1168,19 +1159,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       const storageDetailLocal = document.getElementById('storage-detail-local');
       const storageDetailDatabase = document.getElementById('storage-detail-database');
-      const dbIcloudToggle = document.getElementById('db-icloud-toggle');
-      const dbIcloudStateLabel = document.getElementById('db-icloud-state-label');
-      const dbSyncBadge = document.getElementById('db-sync-badge');
-
-      if (dbIcloudToggle) {
-        dbIcloudToggle.addEventListener('change', function () {
-          const on = dbIcloudToggle.checked;
-          if (dbIcloudStateLabel) dbIcloudStateLabel.textContent = on ? '开' : '关';
-          if (dbSyncBadge) {
-            dbSyncBadge.textContent = on ? '同步：iCloud 自动同步（独立状态）' : '同步：仅本机（不同步）';
-          }
-        });
-      }
 
       document.querySelectorAll('[data-storage-option]').forEach(function (btn) {
         btn.addEventListener('click', function () {
