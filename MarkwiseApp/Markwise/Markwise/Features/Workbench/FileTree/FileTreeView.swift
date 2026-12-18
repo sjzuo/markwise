@@ -5,6 +5,7 @@ import MarkwiseCore
 struct FileTreeView: View {
     let snapshot: WorkbenchSnapshot
     let selectedDocumentID: DocumentID?
+    let newlyCreatedDocumentID: DocumentID?
     let onSelectDocument: (MarkwiseDocument) -> Void
     let onCreateDocument: (FolderID?) async throws -> MarkwiseDocument
     let onCreateFolder: (FolderID?) async throws -> DocumentFolder
