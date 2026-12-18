@@ -2,6 +2,7 @@
 import SwiftUI
 import SwiftData
 import MarkwiseCore
+import MarkwiseEditor
 
 struct WorkbenchView: View {
     @Environment(\.colorScheme) private var colorScheme
@@ -97,7 +98,7 @@ struct WorkbenchView: View {
 
             Group {
                 if let document = model.selectedDocument {
-                    EditorHostView(document: document, repository: model.activeDocumentRepository)
+                    MarkwiseEditorView(document: document, repository: model.activeDocumentRepository)
                 } else {
                     WorkbenchEmptyDocumentView {
                         Task { _ = try? await model.createDocument() }

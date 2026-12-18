@@ -1,6 +1,7 @@
 #if os(macOS)
 import AppKit
-import WebKit
+#elseif os(iOS)
+import UIKitimport WebKit
 
 @MainActor
 final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
@@ -164,8 +165,16 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                     replyHandler(nil, "BAD_REQUEST")
                     return
                 }
+                #if os(macOS)
                 NSPasteboard.general.clearContents()
-                if NSPasteboard.general.setString(text, forType: .string) {
+                let didCopy = NSPasteboard.general.setString(text, forType: .string)
+                #elseif os(iOS)
+                UIPasteboard.general.string = text
+                let didCopy = true
+                #else
+                let didCopy = false
+                #endif
+                if didCopy {
                     replyHandler(["ok": true], nil)
                 } else {
                     replyHandler(nil, "IO_ERROR")
