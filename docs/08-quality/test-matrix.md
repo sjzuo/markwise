@@ -8,6 +8,7 @@
 | Area | Scenarios | Expected invariant | Priority |
 |---|---|---|---|
 | Editor startup | Cold launch, offline bundle, ready handshake | Measured startup; no blank dead-end | P0 |
+| Active library restoration | First launch, last-used library, removed library, invalid local bookmark, empty library list, multiple devices | Restore by device-local LibraryID; deterministic first-library fallback; never silently switch on access failure; no auto-created library | P0 |
 | Editing / IME | Chinese composition, candidate selection, deletion, title edit | No lost or duplicated characters | P0 |
 | Markdown | Headings, emphasis, links, tasks, tables, code fences | Render and export remain consistent; WYSIWYG only | P0 |
 | Undo / redo | Formatting, table operations, external patches | Remote patches do not pollute local undo | P0 |
