@@ -59,8 +59,9 @@ public actor EditorSessionPersistence {
 
     @discardableResult
     public func apply(_ commit: EditorContentCommit) async throws -> EditorSessionUpdate {
-        await acquire()
+        guard await acquire() else { throw CancellationError() }
         defer { release() }
+        try Task.checkCancellation()
 
         var candidate = session
         let update = candidate.apply(commit)
