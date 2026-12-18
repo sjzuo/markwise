@@ -23,16 +23,25 @@ public actor EditorSessionPersistence {
     public init(document: MarkwiseDocument, repository: any DocumentRepository) {
         self.document = document
         self.repository = repository
-        session = EditorSession(snapshot: EditorDocumentSnapshot(
-            id: EditorDocumentID(rawValue: document.id.rawValue),
-            title: document.title,
-            text: document.body,
-            contentRevision: document.contentRevision,
-            lastSyncedRevision: document.lastSyncedRevision,
-            folds: document.folds.map {
-                EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
-            }
-        ))
+        session = EditorSession(
+            snapshot: EditorDocumentSnapshot(
+                id: EditorDocumentID(rawValue: document.id.rawValue),
+                title: document.title,
+                text: document.body,
+                contentRevision: document.contentRevision,
+                lastSyncedRevision: document.lastSyncedRevision,
+                folds: document.folds.map {
+                    EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
+                }
+            ),
+            metrics: EditorMetrics(
+                words: document.wordCount,
+                chars: 0,
+                lines: max(1, document.lineCount),
+                readingMinutes: 0,
+                cursorLine: 1
+            )
+        )
     }
 
     public func snapshot() -> EditorDocumentSnapshot {
@@ -68,6 +77,30 @@ public actor EditorSessionPersistence {
         guard case .applied = update else { return update }
         try await persist(candidate)
         return update
+    }
+
+    public func apply(metrics: EditorMetrics) async throws {
+        guard await acquire() else { throw CancellationError() }
+        defer { release() }
+        try Task.checkCancellation()
+
+        var candidate = session
+        guard candidate.apply(metrics: metrics) else {
+            throw EditorSessionPersistenceError.persistenceFailure
+        }
+        do {
+            try await repository.updateDocumentMetrics(
+                id: document.id,
+                libraryID: document.libraryID,
+                wordCount: metrics.words,
+                lineCount: metrics.lines
+            )
+            document.wordCount = metrics.words
+            document.lineCount = metrics.lines
+            session = candidate
+        } catch {
+            throw EditorSessionPersistenceError.persistenceFailure
+        }
     }
 
     private func persist(_ candidate: EditorSession) async throws {
