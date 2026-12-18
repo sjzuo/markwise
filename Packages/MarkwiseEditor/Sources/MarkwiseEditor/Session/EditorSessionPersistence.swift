@@ -50,6 +50,39 @@ public actor EditorSessionPersistence {
         session.snapshot
     }
 
+    /// Refreshes a newly-created editor session from the repository rather than
+    /// trusting a potentially stale workbench list snapshot. This is especially
+    /// important when a document is closed and reopened in the same app session.
+    public func refreshFromRepository() async throws {
+        guard let latest = try await repository.fetchDocument(
+            id: document.id,
+            libraryID: document.libraryID
+        ) else {
+            throw DocumentRepositoryError.notFound
+        }
+
+        document = latest
+        session = EditorSession(
+            snapshot: EditorDocumentSnapshot(
+                id: EditorDocumentID(rawValue: latest.id.rawValue),
+                title: latest.title,
+                text: latest.body,
+                contentRevision: latest.contentRevision,
+                lastSyncedRevision: latest.lastSyncedRevision,
+                folds: latest.folds.map {
+                    EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
+                }
+            ),
+            metrics: EditorMetrics(
+                words: latest.wordCount,
+                chars: latest.body.count,
+                lines: max(1, latest.lineCount),
+                readingMinutes: max(1, (latest.wordCount + 219) / 220),
+                cursorLine: 1
+            )
+        )
+    }
+
     // Internal observation point for deterministic serialization tests.
     func queuedMutationCountForTesting() -> Int {
         waiters.count
