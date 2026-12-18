@@ -173,7 +173,12 @@ final class EditorSessionCoordinator {
     }
 }
 
-private struct EditorFoldChange: Decodable {\n    let docId: String\n    let folds: [EditorFoldRange]\n}\n\nenum BridgePayloadError: Error {
+private struct EditorFoldChange: Decodable {
+    let docId: String
+    let folds: [EditorFoldRange]
+}
+
+enum BridgePayloadError: Error {
     case invalidPayload
     case documentMismatch
     case conflict
