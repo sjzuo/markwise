@@ -52,7 +52,7 @@ jobs:
         run: npm run test:bridge
 
       - name: Validate Xcode project file
-        run: plutil -lint Markwise.xcodeproj/project.pbxproj
+        run: xcodebuild -list -project Markwise.xcodeproj
 
       - name: Resolve local Swift packages
         run: |
