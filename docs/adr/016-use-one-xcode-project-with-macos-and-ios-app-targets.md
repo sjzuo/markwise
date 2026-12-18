@@ -47,11 +47,13 @@ MarkwiseEditorView(document: document, repository: repository)
 
 CI 已调整为先构建 H5 资源，再测试两个 Swift Packages，并构建 macOS 与 iOS App。构建与运行结论以当前 HEAD 对应的 Actions 结果及实际设备验收为准。
 
-## 后续步骤
+## 验证结果与剩余工作
 
-1. 验证 MarkwiseEditor 的 Swift 测试、H5 构建和 JSBridge 测试。
-2. 验证 macOS 与 iOS App 都包含 Package 资源 Bundle，并能从 `Bundle.module` 加载编辑器入口。
-3. 清理旧的根目录 Xcode 工程和旧 App 源码，确保没有活动引用。
-4. 更新剩余工程文档与开发命令。
-5. 按确认后的移动端设计接入 iOS 应用壳；不在没有设计稿时发明移动端 UI。
-6. 在真实 Mac / iPhone / iPad 或模拟器完成交互验收。
+- [x] MarkwiseEditor 的 Swift 测试、H5 构建和 JSBridge 测试通过。
+- [x] macOS 与 iOS App 均构建成功，且两端 App 产品都包含 `editor-dist/index.html`。
+- [x] 清理旧根目录 Xcode 工程和旧 App 源码；正式工程只保留 `MarkwiseApp/Markwise/Markwise.xcodeproj`。
+- [x] 更新工程架构、编辑器架构、构建发布与 M0 状态文档。
+- [ ] 按确认后的移动端设计接入 iOS 应用壳；不在没有设计稿时发明移动端 UI。
+- [ ] 在真实 Mac / iPhone / iPad 或模拟器完成光标、中文 IME、快捷键、失焦提交和触控等交互验收。
+
+CI 结果：分支 HEAD `dae9cf9052f7becb0714aec66d31c2e83c2b99aa` 的 Actions runs `50297808859` 与 `50297818808` 均成功。CI 通过只证明自动化构建和资源打包检查，不等同真实设备运行验收。

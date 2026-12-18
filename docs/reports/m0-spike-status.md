@@ -26,15 +26,17 @@
 
 ## 当前验证状态
 
-- 已将编辑器代码迁入 Package 并更新 App 的本地 Package 依赖。
-- 最新代码验证必须以当前分支 HEAD 对应的 GitHub Actions 结果为准；尚未据此宣称 CI 通过。
-- 尚未完成用户真实 Mac 环境的光标、中文 IME、失焦提交等交互验收。
-- Package 内提供 iOS UIKit/WebKit 宿主适配；iOS App 壳与移动端 UI 尚未按最终设计接入。
-- 旧根目录 Xcode 工程与旧 App 源码尚待在新工程 CI 验证后清理。
+- 编辑器已迁入独立 `MarkwiseEditor` Package，App 通过公开 `MarkwiseEditorView` 使用。
+- 分支 HEAD：`dae9cf9052f7becb0714aec66d31c2e83c2b99aa`。
+- GitHub Actions runs `50297808859` 与 `50297818808` 均成功：Xcode 27.0 / Apple SDK 检查、H5 TypeScript/Vite 构建、JSBridge 测试、两个 Swift Package 测试、Xcode 依赖解析、macOS/iOS App 构建及两端 H5 资源打包检查全部通过。
+- 旧根目录 Xcode 工程与旧 App 源码已清理；正式工程为 `MarkwiseApp/Markwise/Markwise.xcodeproj`。
+- Package 提供 macOS AppKit 与 iOS UIKit/WebKit 宿主适配；iOS App 壳与移动端 UI 尚未按最终设计接入。
+- 尚未完成真实 Mac / iPhone / iPad 的光标、中文 IME、快捷键、失焦提交和触控交互验收。
+- H5 生产产物由 Package 内 npm/Vite 构建生成；干净 checkout 需先执行 `npm install` 与 `npm run build`，再构建 Swift Package / App。CI 已验证该顺序。
 
 ## 尚未完成 / 未验证
 
-- macOS/iOS 两端从 Package resource bundle 实际加载 H5 的运行时验收。
+- macOS/iOS 两端从 Package resource bundle 实际加载 H5 的设备运行时验收（CI 已确认资源存在于两个 App 产品中）。
 - 连续增量更新、commit、外部变更冲突与三方合并的完整往返流程。
 - 用户真实设备上的光标、中文 IME、失焦提交、快捷键与触控验收。
 - 编辑器多窗口共享会话及完整恢复流程。
