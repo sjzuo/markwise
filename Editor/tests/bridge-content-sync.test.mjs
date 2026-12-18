@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyDocumentLoad, createContentChangeHandler } from "../src/bridge/contentSync.ts";
+import { applyDocumentLoad, createContentChangeHandler, resolveDocumentCursorOffset } from "../src/bridge/contentSync.ts";
 
 function installBridge(postMessage) {
   const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -199,4 +199,12 @@ test("doc.load rejects malformed encoding, fold ranges, and cursor positions bef
     );
     assert.equal(dispatched, false);
   }
+});
+
+
+test("restores one-based cursor lines and clamps positions to document bounds", () => {
+  const text = "first\\nsecond\\nthird";
+  assert.equal(resolveDocumentCursorOffset(text, { line: 2, ch: 3 }), 9);
+  assert.equal(resolveDocumentCursorOffset(text, { line: 99, ch: 99 }), text.length);
+  assert.equal(resolveDocumentCursorOffset(text, { line: 1, ch: 99 }), 5);
 });
