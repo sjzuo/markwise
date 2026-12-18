@@ -76,7 +76,7 @@ const state = EditorState.create({
       ".cm-content": {
         maxWidth: "760px",
         margin: "0 auto",
-        padding: "48px 28px 96px"
+        padding: "8px 28px 96px"
       },
       ".cm-gutters": { backgroundColor: "transparent", border: "none" },
       ".cm-focused": { outline: "none" }
