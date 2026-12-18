@@ -1,35 +1,34 @@
 # 系统总体架构
 
-> 状态：Draft（架构方案整理，尚未通过技术 Spike）
-> 来源：v1.1.2 §0 ADR-01–13、§3、§4、§5、§6
+> 状态：Draft（架构方案与当前实现并列维护）
+> 来源：v1.1.2 ADR-01–13、§3、§4、§5、§6
 
 ## 架构目标
 
-在 macOS、iPadOS、iOS 提供一致的 Markdown 编辑行为；原生层负责应用体验、数据与系统集成，H5 层负责共享编辑内核。通过明确的会话和协议边界控制跨进程/跨运行时复杂度。
+在 macOS、iPadOS、iOS 提供一致的 Markdown 编辑行为；原生 App 负责应用体验、数据与系统集成，H5 负责共享编辑内核。编辑器以独立 Swift Package 交付，外部 App 只依赖公开入口。
 
-## 工程与 Target 结构
+## 工程与 Package 结构
 
-采用一个 Git 仓库、一个 Markwise.xcodeproj、两个 App Target 和一个共享 Swift Package：
+当前正式工程与 Package 结构：
 
-- MarkwiseMac：macOS 原生 App Target。
-- MarkwiseiOS：iOS 原生 App Target，同时覆盖 iPhone 与 iPad，不另建 iPad Target。
-- Packages/MarkwiseCore：平台无关领域模型、业务规则、用例、仓储协议和共享协调逻辑。
-- Editor/：共享 H5 编辑器与公共编辑协议；WKWebView 宿主和平台集成按平台适配。
+- `MarkwiseApp/Markwise/Markwise.xcodeproj`：一个跨平台 `Markwise` App Target，构建 macOS 与 iOS/iPadOS。
+- `Packages/MarkwiseCore`：平台无关领域模型、业务规则、用例和仓储协议。
+- `Packages/MarkwiseEditor`：自包含编辑器 Package，包含 Swift 编辑器会话、WKWebView 宿主、JSBridge、H5 源码、Bridge 测试、Node/Vite 构建配置和编译资源。
+- `Packages/MarkwiseEditor/Editor`：H5/CodeMirror 源码。
+- `Packages/MarkwiseEditor/Resources/editor-dist`：Vite 生产构建输出，由 SwiftPM 复制到资源 Bundle。
 
-共享业务规则、数据契约和编辑内核，不强求所有 UI 共用。平台专属文件访问、窗口/场景、菜单、快捷键、触控与键盘适配留在对应 Target。Core 不得反向依赖任一 App Target。
-
-当前工程只有 MarkwiseMac Target；MarkwiseCore 已声明支持 macOS/iOS；MarkwiseiOS Target 尚未创建。此处是目标架构，不代表双平台工程已落地。
+依赖方向为 `MarkwiseApp → MarkwiseEditor → MarkwiseCore`，App 也可直接依赖 Core；Core 不得依赖 Editor。Editor Package 内部用条件编译适配 macOS `NSViewRepresentable` 和 iOS `UIViewRepresentable`，资源通过 `Bundle.module` 加载。应用窗口、导航、库列表、文件树、Inspector、菜单和设置均由原生 App 实现。
 
 ## 逻辑分层
 
 | 层 | 主要职责 | 主要组件 |
 |---|---|---|
-| SwiftUI 应用层 | 导航、侧栏、工具栏、设置、窗口与系统交互 | RootView、LibraryCoordinator、原生 Popover |
-| 原生应用服务层 | 文稿会话、主题广播、行操作、回收站、导入导出 | EditorSession、AppearanceCenter、RowActionService、TrashService |
+| SwiftUI 应用层 | 导航、侧栏、工具栏、设置、窗口与系统交互 | WorkbenchView、LibrarySidebarView、FileTreeView、InspectorView |
+| 原生应用服务层 | 文稿会话、主题广播、行操作、回收站、导入导出 | Library/Document services、EditorSessionPersistence |
 | 数据与存储层 | 模型、仓储、同步、外部文件与文件支撑库 | SwiftData、DocumentRepository、CloudKit、FileLibraryService |
-| Bridge 层 | Native/H5 请求、响应、事件、错误与版本控制 | JSBridge、Envelope、通道路由 |
+| Bridge 层 | Native/H5 请求、响应、事件、错误与版本控制 | MarkwiseEditor 内的 EditorBridge、Envelope、通道路由 |
 | H5 编辑器层 | 编辑事务、Live Preview、折叠、大纲、主题令牌 | CodeMirror 6、Vite、TypeScript |
-| 平台运行时 | WebView 生命周期、键盘、剪贴板、文件访问 | WKWebView、NSFileCoordinator、系统 API |
+| 平台运行时 | WebView 生命周期、键盘、剪贴板、文件访问 | Package 内 WKWebView 适配、NSFileCoordinator、系统 API |
 
 ## 关键架构决策
 
@@ -47,7 +46,7 @@
 ## 启动与活动文库恢复
 
 - `LibrarySelectionStore`（原生实现）只持久化当前设备最近一次成功打开的稳定 `LibraryID`；该偏好存放在设备本地设置，不进入 `LibraryRecord`、SwiftData 同步模型或 CloudKit。
-- `LibraryCoordinator` 启动时先读取该 ID，再通过 `LibraryRepository` 解析并验证文库是否仍登记。
+- 原生 Workbench 启动时先读取该 ID，再通过 `LibraryRepository` 解析并验证文库是否仍登记。
 - 历史 ID 缺失或对应文库已移除时，按稳定的创建时间顺序选择第一个可用文库；不得依赖未排序的数据库 fetch 结果。
 - 本地文件夹授权失效与文库不存在是不同状态。授权失效时保留活动文库 ID，交由文件夹访问恢复流程处理，不自动回退。
 - 无文库时进入空状态；应用不得自动创建示例文库。
@@ -56,12 +55,15 @@
 ## 核心数据流
 
 ### 编辑与保存
-CM6 产生 ChangeSet → JSBridge content.change → EditorSession → DocumentRepository。增量事件用于持续更新；失焦、保存或页面隐藏时 content.commit 提交全量文本。
+
+CM6 产生 ChangeSet → JSBridge content.change → Package 内 EditorSession / EditorSessionPersistence → DocumentRepository。增量事件用于持续更新；失焦、保存或页面隐藏时 content.commit 提交全量文本。
 
 ### 外部更新
+
 CloudKit/外部文件变化 → 仓储检测版本与差异 → doc.patch → CM6 应用外部变更。外部 patch 不进入用户撤销栈；版本不匹配时不直接套用旧 patch，而进入全量提交/合并路径。
 
 ### 主题
+
 设置面板 → AppearanceCenter / ThemeSnapshot → SwiftUI 环境与各 EditorSession → theme.apply → CSS Variables → theme.applied 回执。H5 不回写主题值。
 
 ## 存储形态
@@ -75,7 +77,7 @@ CloudKit/外部文件变化 → 仓储检测版本与差异 → doc.patch → CM
 
 1. SwiftData 底层使用 `NSPersistentCloudKitContainer`，但公开 `ModelContainer` API 未暴露内部容器实例；原始 `eventChangedNotification` 监听代码不能直接认定为 SwiftData 可用实现。详见 [SwiftData 与 CloudKit 技术核查](../07-storage-sync/swiftdata-cloudkit-design.md)。
 2. SwiftData + CloudKit 的模型约束、关系、外置字段大小与并发冲突必须通过 Spike 验证。
-3. `searchText` 前 8KB 截断与全库正文搜索需求冲突，暂不裁决。
+3. `searchText` 前 8KB 截断与全文搜索需求冲突，暂不裁决。
 4. Bridge 吞吐、WKWebView 冷启动、IME、主题零闪烁均为待实测目标。
 5. 文件支撑库的文件协调、索引删除二次确认和权限恢复需单独测试。
 

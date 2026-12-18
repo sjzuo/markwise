@@ -1,19 +1,41 @@
 # 编辑器架构（CodeMirror 6）
 
-> 状态：Draft（技术方案；Spike 未验证）
+> 状态：Draft（当前实现与待验证设计并列）
 > 来源：v1.1.2 ADR-01、ADR-07、ADR-09、ADR-13、§2.6、§4
+
+## Package 归属
+
+完整编辑器能力位于 `Packages/MarkwiseEditor`。App 通过公开 SwiftUI API 使用：
+
+```swift
+import MarkwiseEditor
+
+MarkwiseEditorView(document: document, repository: repository)
+```
+
+Package 内部包含：
+
+- `Sources/MarkwiseEditor/Public`：公开入口。
+- `Sources/MarkwiseEditor/WebView`：WKWebView 与 macOS/iOS SwiftUI representable 适配。
+- `Sources/MarkwiseEditor/Bridge`：原生 JSBridge 与会话协调。
+- `Sources/MarkwiseEditor/Session`：文档快照、增量补丁、内容完整性、会话和持久化。
+- `Editor`：Vite + TypeScript + CodeMirror 6 H5 源码与测试。
+- `Resources/editor-dist`：H5 生产构建输出，由 SwiftPM 资源 Bundle 打包。
+
+H5 资源通过 `Bundle.module` 加载；不依赖 App 的 `Bundle.main`，也不把 WebView 生命周期或 H5 产物放在 App 目录。
 
 ## 设计目标
 
-以单一 CodeMirror 6 编辑器包服务 macOS、iPadOS、iOS，通过 WKWebView 加载本地 Vite/TypeScript 构建产物。编辑器负责正文与 Markdown 结构；SwiftUI 原生层负责工具栏、导航、系统菜单和持久化。
+以单一 CodeMirror 6 编辑器服务 macOS、iPadOS、iOS，通过 WKWebView 加载本地 Vite/TypeScript 构建产物。编辑器负责正文与 Markdown 结构；SwiftUI 原生 App 负责工具栏、导航、系统菜单和持久化外围业务。
 
 ## 运行结构
 
 - WKWebView 加载本地 `editor-dist/index.html`，使用 loadFileURL 与受限资源读取范围。
-- H5 工程由 Vite + TypeScript 构建。
+- H5 工程由 Vite + TypeScript 构建，Vite `base` 使用相对路径以支持离线文件加载。
 - CodeMirror 6 管理正文状态、事务、选择、语法树与扩展。
 - 画布标题区是 CM6 外部的独立 textarea。
 - CSS Variables 接收原生主题令牌。
+- macOS 宿主使用 `NSViewRepresentable`；iOS 宿主使用 `UIViewRepresentable`；两者均封装在 Package 内部。
 
 ## 编辑呈现与扩展
 
@@ -24,7 +46,7 @@
 - H1–H6 Gutter 徽标、折叠箭头与稳定标题 ID；
 - 折叠意图状态与 FoldRange 持久化；
 - 代码块语言标签、语法高亮、复制按钮；
-- 表格上下文识别与七种结构操作；
+- 表格上下文识别与结构操作；
 - 大纲构建与稳定节点 ID；
 - 块类型转换（段落、H1–H6、引用、无序列表、任务列表、分隔线）；
 - 标题 DOM、滚动联动与统计；
@@ -46,6 +68,8 @@
 
 ## 构建与安全
 
+- 在 `Packages/MarkwiseEditor` 执行 `npm install` 与 `npm run build`，产物写入 `Resources/editor-dist`。
+- SwiftPM 通过 `.copy("Resources/editor-dist")` 将编译资源打入 Package resource bundle。
 - 仅加载 App 内打包资源，不设计远程 H5 加载。
 - 资源读取范围限制在 editor-dist 目录。
 - Markdown HTML 块在 V1 不渲染；链接 scheme 白名单为 http/https/mailto。
@@ -54,4 +78,4 @@
 
 ## 待验证
 
-WKWebView 冷启动、CM6 大文档性能、中文 IME、表格语法边界、装饰与折叠稳定性、WebKit 各平台差异均需 M0/M1 实测。当前仓库无源代码，因此此处是设计方案而非代码审查结论。
+Swift Package macOS/iOS 编译、资源 Bundle 实际加载、WKWebView 冷启动、CM6 大文档性能、中文 IME、表格语法边界、装饰与折叠稳定性、WebKit 各平台差异均需 CI 和设备验收。CI 通过不等同于真实设备交互验收。
