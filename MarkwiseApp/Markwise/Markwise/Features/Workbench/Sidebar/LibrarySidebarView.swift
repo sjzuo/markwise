@@ -6,6 +6,7 @@ struct LibrarySidebarView: View {
     let libraries: [Library]
     let activeLibraryID: LibraryID
     let onSelect: (Library) -> Void
+    let onCreateLibrary: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -15,12 +16,24 @@ struct LibrarySidebarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("文库")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(palette.mutedInk)
-                .padding(.horizontal, 16)
-                .padding(.top, 22)
-                .padding(.bottom, 12)
+            HStack {
+                Text("文库")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(palette.mutedInk)
+                Spacer()
+                Button(action: onCreateLibrary) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(palette.secondaryInk)
+                        .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("新建文库")
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 22)
+            .padding(.bottom, 12)
 
             VStack(spacing: 3) {
                 ForEach(libraries) { library in
@@ -64,5 +77,4 @@ struct LibrarySidebarView: View {
         .background(palette.libraryRail)
     }
 }
-
 #endif
