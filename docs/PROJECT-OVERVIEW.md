@@ -26,7 +26,7 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 ├── AGENTS.md                         # 唯一根目录规则文件
 ├── Markwise.xcodeproj/               # 正式 Xcode 工程
 ├── MarkwiseMac/                      # macOS App Target
-├── MarkwiseiOS/                       # iOS App Target（iPhone + iPad）
+├── MarkwiseiOS/                       # iOS App Target（待创建；iPhone + iPad）
 ├── Packages/MarkwiseCore/             # 跨平台共享核心 Package
 ├── Editor/                           # H5 编辑器（Vite + TypeScript + CodeMirror）
 ├── package.json / tsconfig.json       # H5 工程配置
@@ -46,8 +46,9 @@ Markwise 是面向技术文档维护者与长时间写作者的多端 Markdown �
 ## 当前实现状态
 
 - 已建立一个 Xcode 工程，目前只有 MarkwiseMac Target。
-- MarkwiseCore Package 已支持 macOS 与 iOS，但 MarkwiseiOS App Target 尚未创建。
+- MarkwiseCore Package 已将 macOS/iOS 最低平台版本提升至 27.0；MarkwiseiOS App Target 尚未创建。
 - iPhone 与 iPad 将共用 iOS Target，通过自适应布局与交互适配区分体验。
+- 工程最低部署基线：macOS 27.0、iOS 27.0；CI 固定使用 Xcode 27.0 与对应 27.0 SDK。
 - H5 编辑器与公共协议尽可能共享；平台宿主和系统集成分别实现。
 - 上述是目标架构，未创建的 Target 不得标记为已实现。
 - 设计文档中的功能只有在代码实现并通过相应验证后，才能标记为已实现或已验证。
