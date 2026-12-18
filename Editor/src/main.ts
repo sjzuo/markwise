@@ -7,7 +7,7 @@ import "./style.css";
 import { livePreview } from "./livePreview";
 import { taskList } from "./taskList";
 import { codeBlocks } from "./codeBlocks";
-import { headingGutterExtension } from "./headingGutter";
+import { headingGutterExtension, restoreFoldState } from "./headingGutter";
 import { installNativeBridge } from "./bridge/router";
 import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
 import { applyDocumentLoad, createContentChangeHandler, resolveDocumentCursorOffset } from "./bridge/contentSync";
@@ -111,7 +111,10 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
       payload,
     );
     view.dispatch({
-      effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
+      effects: [
+        readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
+        restoreFoldState(loaded.folds),
+      ],
       ...(loaded.restoreCursor
         ? { selection: { anchor: resolveDocumentCursorOffset(loaded.text, loaded.restoreCursor) } }
         : {}),
