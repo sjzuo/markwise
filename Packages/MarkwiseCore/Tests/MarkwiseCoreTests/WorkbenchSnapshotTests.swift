@@ -32,7 +32,8 @@ final class WorkbenchSnapshotTests: XCTestCase {
         XCTAssertEqual(
             result,
             .ready(try WorkbenchSnapshot(
-                library: selected,
+                libraries: [first, selected],
+                activeLibrary: selected,
                 folders: [folder],
                 documents: [document]
             ))
