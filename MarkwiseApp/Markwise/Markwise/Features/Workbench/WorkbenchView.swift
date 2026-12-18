@@ -64,7 +64,10 @@ struct WorkbenchView: View {
                 libraries: snapshot.libraries,
                 activeLibraryID: snapshot.activeLibrary.id,
                 onSelect: { library in Task { await model.selectLibrary(library) } },
-                onCreateLibrary: { isPresentingLibraryCreation = true }
+                onCreateLibrary: { isPresentingLibraryCreation = true },
+                onRename: { library, name in
+                    try await model.renameLibrary(library, to: name)
+                }
             )
             .frame(width: 184)
 
