@@ -48,7 +48,7 @@ struct WorkbenchEditorPane: View {
                         .foregroundStyle(palette.primaryInk)
                 }
             }
-            .font(.system(size: 12, weight: .medium))
+            .font(WorkbenchTypography.ui(12, weight: .medium))
             .foregroundStyle(palette.secondaryInk)
             .lineLimit(1)
 
@@ -74,7 +74,7 @@ struct WorkbenchEditorPane: View {
             Color.clear.frame(width: 56)
             VStack(alignment: .leading, spacing: 8) {
                 Text(document.title)
-                    .font(.system(size: 36, weight: .semibold))
+                    .font(WorkbenchTypography.display(36, weight: .semibold))
                     .tracking(-0.5)
                     .foregroundStyle(palette.primaryInk)
                     .lineLimit(2)
@@ -84,7 +84,7 @@ struct WorkbenchEditorPane: View {
                     Text("·").foregroundStyle(palette.mutedInk)
                     Text("更新于 \(document.updatedAt.formatted(date: .abbreviated, time: .shortened))")
                 }
-                .font(.system(size: 11, weight: .medium))
+                .font(WorkbenchTypography.ui(12, weight: .medium))
                 .foregroundStyle(palette.mutedInk)
                 .monospacedDigit()
             }

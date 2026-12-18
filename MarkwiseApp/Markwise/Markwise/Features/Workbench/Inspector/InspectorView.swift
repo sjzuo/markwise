@@ -16,7 +16,7 @@ struct InspectorView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("检查器")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(WorkbenchTypography.ui(12, weight: .medium))
                     .foregroundStyle(palette.secondaryInk)
                 Spacer()
                 Button(action: onClose) {
@@ -48,7 +48,7 @@ struct InspectorView: View {
                 }
             } else {
                 Text("选择一篇文稿以查看大纲与统计信息。")
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                     .foregroundStyle(palette.mutedInk)
                     .padding(16)
                 Spacer(minLength: 0)
@@ -68,18 +68,18 @@ struct InspectorView: View {
             let headings = headingItems(in: document.body)
             if headings.isEmpty {
                 Text("暂无标题")
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                     .foregroundStyle(palette.mutedInk)
             } else {
                 ForEach(headings.indices, id: \.self) { index in
                     let item = headings[index]
                     HStack(spacing: 8) {
                         Text("H\(item.level)")
-                            .font(.system(size: 10, weight: .medium, design: .monospaced))
+                            .font(WorkbenchTypography.mono(11, weight: .medium))
                             .foregroundStyle(palette.mutedInk)
                             .frame(width: 20, alignment: .leading)
                         Text(item.title)
-                            .font(.system(size: 12))
+                            .font(WorkbenchTypography.ui(12))
                             .foregroundStyle(palette.primaryInk)
                             .lineLimit(1)
                         Spacer(minLength: 0)
@@ -116,7 +116,7 @@ struct InspectorView: View {
                 Text(colorScheme == .dark ? "夜间" : "纯白")
                     .foregroundStyle(palette.primaryInk)
             }
-            .font(.system(size: 12))
+            .font(WorkbenchTypography.ui(12))
             HStack {
                 Text("正文字号")
                     .foregroundStyle(palette.secondaryInk)
@@ -125,13 +125,13 @@ struct InspectorView: View {
                     .foregroundStyle(palette.primaryInk)
                     .monospacedDigit()
             }
-            .font(.system(size: 12))
+            .font(WorkbenchTypography.ui(12))
         }
     }
 
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
-            .font(.system(size: 11, weight: .semibold))
+            .font(WorkbenchTypography.ui(12, weight: .semibold))
             .foregroundStyle(palette.secondaryInk)
     }
 
@@ -141,7 +141,7 @@ struct InspectorView: View {
             Spacer()
             Text(value).foregroundStyle(palette.primaryInk).monospacedDigit()
         }
-        .font(.system(size: 12))
+        .font(WorkbenchTypography.ui(12))
         .padding(.vertical, 2)
     }
 

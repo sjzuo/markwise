@@ -1,5 +1,8 @@
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-display: "Epilogue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-ui);
   color: #111111;
   background: #ffffff;
   --editor-canvas: #ffffff;
@@ -68,7 +71,7 @@ body {
 .cm-syntax-marker-ghost {
   visibility: hidden;
   white-space: pre;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: inherit;
   font-weight: 400;
   letter-spacing: 0;
@@ -77,7 +80,7 @@ body {
 
 .cm-syntax-marker-revealed {
   opacity: 0.4;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -86,12 +89,12 @@ body {
   font-weight: 600;
 }
 
-.cm-h1 { font-size: 24px; line-height: 32px; }
-.cm-h2 { font-size: 20px; line-height: 28px; }
-.cm-h3 { font-size: 16px; line-height: 24px; }
-.cm-h4 { font-size: 14px; line-height: 22px; }
-.cm-h5 { font-size: 13px; line-height: 20px; }
-.cm-h6 { font-size: 12px; line-height: 18px; }
+.cm-h1 { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.25px; }
+.cm-h2 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.15px; }
+.cm-h3 { font-family: var(--font-ui); font-size: 16px; line-height: 24px; font-weight: 600; }
+.cm-h4 { font-family: var(--font-ui); font-size: 14px; line-height: 22px; font-weight: 600; }
+.cm-h5 { font-family: var(--font-ui); font-size: 13px; line-height: 20px; font-weight: 600; }
+.cm-h6 { font-family: var(--font-ui); font-size: 12px; line-height: 18px; font-weight: 600; }
 
 .cm-strong { font-weight: 700; }
 .cm-emphasis { font-style: italic; }
@@ -99,7 +102,7 @@ body {
   padding: 0 0.22em;
   border-radius: 3px;
   background: var(--md-color-code-bg, #f4f4f4);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
 }
 .cm-markdown-link {
   color: var(--md-color-accent, var(--editor-accent, #111111));
@@ -166,7 +169,7 @@ body {
   padding-left: 14px !important;
   padding-right: 14px !important;
   background: var(--md-color-code-bg, rgba(0, 0, 0, 0.035));
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   line-height: 22px !important;
 }
@@ -176,7 +179,7 @@ body {
 }
 .cm-code-block-editing {
   background: transparent;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
 }
 

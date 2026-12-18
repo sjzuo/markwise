@@ -35,14 +35,14 @@ struct FileTreeView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 7) {
                 Text(snapshot.activeLibrary.name)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(WorkbenchTypography.ui(14, weight: .semibold))
                     .foregroundStyle(palette.primaryInk)
                     .lineLimit(1)
                 Button {
                     isShowingLibraryInfo = true
                 } label: {
                     Image(systemName: "info.circle")
-                        .font(.system(size: 12))
+                        .font(WorkbenchTypography.ui(12))
                         .foregroundStyle(palette.mutedInk)
                 }
                 .buttonStyle(.plain)
@@ -73,7 +73,7 @@ struct FileTreeView: View {
                 isShowingLibraryInfo = true
             } label: {
                 Label("目录与简介", systemImage: "text.alignleft")
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                     .foregroundStyle(palette.secondaryInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)
@@ -102,7 +102,7 @@ struct FileTreeView: View {
 
                     if let errorMessage {
                         Text(errorMessage)
-                            .font(.system(size: 11))
+                            .font(WorkbenchTypography.ui(12))
                             .foregroundStyle(.red)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 4)
@@ -128,7 +128,7 @@ struct FileTreeView: View {
                 Text("最近删除")
                 Spacer()
             }
-            .font(.system(size: 12))
+            .font(WorkbenchTypography.ui(12))
             .foregroundStyle(palette.secondaryInk)
             .padding(.horizontal, 16)
             .padding(.vertical, 16)
@@ -234,7 +234,7 @@ struct FileTreeView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(WorkbenchTypography.ui(12, weight: .medium))
                         .foregroundStyle(palette.mutedInk)
                         .frame(width: 20, height: 22)
                         .contentShape(Rectangle())
@@ -242,7 +242,7 @@ struct FileTreeView: View {
                 .menuStyle(.borderlessButton)
             }
         }
-        .font(.system(size: 12))
+        .font(WorkbenchTypography.ui(12))
         .padding(.horizontal, 10)
         .padding(.leading, 0)
         .frame(height: 30)
@@ -289,7 +289,7 @@ struct FileTreeView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(WorkbenchTypography.ui(12, weight: .medium))
                         .foregroundStyle(palette.mutedInk)
                         .frame(width: 20, height: 22)
                         .contentShape(Rectangle())
@@ -322,7 +322,7 @@ struct FileTreeView: View {
     private var nameEditor: some View {
         TextField("名称", text: $draftName)
             .textFieldStyle(.plain)
-            .font(.system(size: 12))
+            .font(WorkbenchTypography.ui(12))
             .foregroundStyle(palette.primaryInk)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)

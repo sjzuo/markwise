@@ -73,7 +73,7 @@ struct WorkbenchView: View {
                         try await model.renameLibrary(library, to: name)
                     }
                 )
-                .frame(width: 160)
+                .frame(width: 184)
 
                 WorkbenchDivider(color: palette.divider)
 
@@ -95,7 +95,7 @@ struct WorkbenchView: View {
                         try await model.renameFolder(folder, to: name)
                     }
                 )
-                .frame(width: 240)
+                .frame(width: 248)
 
                 WorkbenchDivider(color: palette.divider)
             }
