@@ -103,7 +103,7 @@ function collectHeadings(state: EditorView["state"]): FoldRange[] {
       const match = /^ATXHeading([1-6])$/.exec(node.name);
       if (!match) return;
       const line = state.doc.lineAt(node.from);
-      const heading = /^#{1,6}\\s+(.*)$/.exec(line.text);
+      const heading = /^#{1,6}\s+(.*)$/.exec(line.text);
       nodes.push({ level: Number(match[1]), from: node.from, text: heading?.[1] ?? "" });
     },
   });
