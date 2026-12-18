@@ -22,6 +22,8 @@
     A10000000000000000000010 /* FolderRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* FolderRecord.swift */; };
     A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* SwiftDataDocumentRepository.swift */; };
     A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* LibrarySelectionStore.swift */; };
+    A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* MarkwiseiOSApp.swift */; };
+    A10000000000000000000014 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000002 /* MarkwiseCore */; };
     A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
 /* End PBXBuildFile section */
 
@@ -41,12 +43,15 @@
     A20000000000000000000010 /* FolderRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderRecord.swift; sourceTree = "<group>"; };
     A20000000000000000000011 /* SwiftDataDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataDocumentRepository.swift; sourceTree = "<group>"; };
     A20000000000000000000012 /* LibrarySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySelectionStore.swift; sourceTree = "<group>"; };
+    A20000000000000000000013 /* MarkwiseiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseiOSApp.swift; sourceTree = "<group>"; };
+    A30000000000000000000002 /* MarkwiseiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
     A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
     A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
     A40000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000004 /* MarkwiseCore in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
+    A40000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000014 /* MarkwiseCore in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -54,6 +59,7 @@
       isa = PBXGroup;
       children = (
         A50000000000000000000002 /* MarkwiseMac */,
+        A5000000000000000000000F /* MarkwiseiOS */,
         A50000000000000000000003 /* Products */,
       );
       sourceTree = "<group>";
@@ -170,12 +176,29 @@
         A20000000000000000000003 /* editor-dist */,
       );
     };
+    A5000000000000000000000F /* MarkwiseiOS */ = {
+      isa = PBXGroup;
+      path = MarkwiseiOS;
+      sourceTree = "<group>";
+      children = (
+        A50000000000000000000010 /* Sources */,
+      );
+    };
+    A50000000000000000000010 /* Sources */ = {
+      isa = PBXGroup;
+      path = Sources;
+      sourceTree = "<group>";
+      children = (
+        A20000000000000000000013 /* MarkwiseiOSApp.swift */,
+      );
+    };
     A50000000000000000000003 /* Products */ = {
       isa = PBXGroup;
       name = Products;
       sourceTree = "<group>";
       children = (
         A30000000000000000000001 /* MarkwiseMac.app */,
+        A30000000000000000000002 /* MarkwiseiOS.app */,
       );
     };
 /* End PBXGroup section */
@@ -197,6 +220,22 @@
       packageProductDependencies = (AC0000000000000000000001 /* MarkwiseCore */,);
       productType = "com.apple.product-type.application";
     };
+    A60000000000000000000002 /* MarkwiseiOS */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */;
+      buildPhases = (
+        A70000000000000000000002 /* Sources */,
+        A40000000000000000000002 /* Frameworks */,
+        A80000000000000000000002 /* Resources */,
+      );
+      buildRules = ();
+      dependencies = ();
+      name = MarkwiseiOS;
+      productName = MarkwiseiOS;
+      productReference = A30000000000000000000002 /* MarkwiseiOS.app */;
+      packageProductDependencies = (AC0000000000000000000002 /* MarkwiseCore */,);
+      productType = "com.apple.product-type.application";
+    };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -207,6 +246,7 @@
         LastUpgradeCheck = 1600;
         TargetAttributes = {
           A60000000000000000000001 = {CreatedOnToolsVersion = 16.0; };
+          A60000000000000000000002 = {CreatedOnToolsVersion = 27.0; };
         };
       };
       buildConfigurationList = A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */;
@@ -219,11 +259,17 @@
       projectDirPath = "";
       projectRoot = "";
       packageReferences = (AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,);
-      targets = (A60000000000000000000001 /* MarkwiseMac */,);
+      targets = (A60000000000000000000001 /* MarkwiseMac */, A60000000000000000000002 /* MarkwiseiOS */,);
     };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+    A80000000000000000000002 /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = ();
+      runOnlyForDeploymentPostprocessing = 0;
+    };
     A80000000000000000000001 /* Resources */ = {
       isa = PBXResourcesBuildPhase;
       buildActionMask = 2147483647;
@@ -235,6 +281,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+    A70000000000000000000002 /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+        A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */,
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
     A70000000000000000000001 /* Sources */ = {
       isa = PBXSourcesBuildPhase;
       buildActionMask = 2147483647;
@@ -271,6 +325,11 @@
 
 /* Begin XCSwiftPackageProductDependency section */
     AC0000000000000000000001 /* MarkwiseCore */ = {
+      isa = XCSwiftPackageProductDependency;
+      package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
+      productName = MarkwiseCore;
+    };
+    AC0000000000000000000002 /* MarkwiseCore */ = {
       isa = XCSwiftPackageProductDependency;
       package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
       productName = MarkwiseCore;
@@ -320,6 +379,42 @@
     };
 /* End XCBuildConfiguration section */
 
+    AB0000000000000000000005 /* Debug iOS target */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SDKROOT = iphoneos;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SWIFT_EMIT_LOC_STRINGS = YES;
+        SWIFT_VERSION = 5.0;
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      name = Debug;
+    };
+    AB0000000000000000000006 /* Release iOS target */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SDKROOT = iphoneos;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SWIFT_EMIT_LOC_STRINGS = YES;
+        SWIFT_VERSION = 5.0;
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      name = Release;
+    };
 /* Begin XCConfigurationList section */
     A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */ = {
       isa = XCConfigurationList;
@@ -335,6 +430,15 @@
       buildConfigurations = (
         AB0000000000000000000003 /* Debug target */,
         AB0000000000000000000004 /* Release target */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        AB0000000000000000000005 /* Debug iOS target */,
+        AB0000000000000000000006 /* Release iOS target */,
       );
       defaultConfigurationIsVisible = 0;
       defaultConfigurationName = Release;
