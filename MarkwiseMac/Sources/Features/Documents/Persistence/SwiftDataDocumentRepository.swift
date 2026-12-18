@@ -32,6 +32,16 @@ final class SwiftDataDocumentRepository: DocumentRepository {
             throw DocumentRepositoryError.duplicateName
         }
         try validateFolder(document.folderID, libraryID: document.libraryID)
+        let siblingRecords = try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.libraryID == document.libraryID }
+        ))
+        guard !siblingRecords.contains(where: {
+            !$0.isTrashed
+                && $0.folderID == document.folderID?.rawValue
+                && $0.title.localizedCaseInsensitiveCompare(document.title) == .orderedSame
+        }) else {
+            throw DocumentRepositoryError.duplicateName
+        }
         do {
             context.insert(try DocumentRecord(document: document))
             try context.save()
