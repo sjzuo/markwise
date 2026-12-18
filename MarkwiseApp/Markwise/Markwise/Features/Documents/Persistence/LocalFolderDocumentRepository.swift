@@ -147,7 +147,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         let normalized = try DocumentNameValidator.normalized(title)
         let siblings = try await fetchDocuments(libraryID: libraryID, includingTrashed: false)
             .filter { $0.id != id && $0.folderID == document.folderID }
-        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.title)) else {
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\.title)) else {
             throw DocumentRepositoryError.duplicateName
         }
 
@@ -262,7 +262,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         let normalized = try DocumentNameValidator.normalized(folder.name)
         let siblings = try await fetchFolders(libraryID: folder.libraryID, includingTrashed: false)
             .filter { $0.parentID == folder.parentID }
-        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.name)) else {
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\.name)) else {
             throw DocumentRepositoryError.duplicateName
         }
         let parent = try directoryURL(for: folder.parentID)
@@ -281,7 +281,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         let normalized = try DocumentNameValidator.normalized(name)
         let siblings = try await fetchFolders(libraryID: libraryID, includingTrashed: false)
             .filter { $0.id != id && $0.parentID == folder.parentID }
-        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\\.name)) else {
+        guard !DocumentNameValidator.conflicts(normalized, with: siblings.map(\.name)) else {
             throw DocumentRepositoryError.duplicateName
         }
         let source = try folderURL(for: id)
