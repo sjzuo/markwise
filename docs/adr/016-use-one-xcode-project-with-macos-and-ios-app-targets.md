@@ -31,7 +31,7 @@ Core 不得依赖 Editor；Editor 可以依赖 Core 的文稿模型与仓储协�
 - Editor Package 负责编辑器能力的完整生命周期。外部 App 只通过公开 API 使用编辑器，不复制或管理内部 WebView、Bridge、Session 或 H5 资源。
 - macOS 使用 `NSViewRepresentable`，iOS 使用 `UIViewRepresentable`；平台差异封装在 Editor Package 内部。
 - H5 资源通过 SwiftPM resource bundle 打包，并由 Package 内部使用 `Bundle.module` 加载；不得依赖 `Bundle.main` 或 App 的资源目录。
-- H5 编译产物输出到 `Packages/MarkwiseEditor/Resources/editor-dist`。构建 H5 后再构建 Swift Package / App。
+- H5 编译产物输出到 `Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist`。构建 H5 后再构建 Swift Package / App。
 - Core 不包含平台专属 UI、App 生命周期或编辑器实现。
 - iPhone 与 iPad 共用 iOS 构建目标；移动端应用壳与布局仍须以确认后的设计为准。
 

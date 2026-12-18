@@ -18,7 +18,7 @@
 
 ## H5 资源构建与加载
 
-- H5 构建输出：`Packages/MarkwiseEditor/Resources/editor-dist`。
+- H5 构建输出：`Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist`。
 - Swift Package 通过 `.copy("Resources/editor-dist")` 将输出复制到资源 Bundle。
 - 运行时通过 `Bundle.module` 查找 `editor-dist/index.html`，不再依赖 App 的 `Bundle.main`。
 - 干净 checkout 中的 `.gitkeep` 仅用于保留资源目录；运行编辑器前必须在 `Packages/MarkwiseEditor` 执行 `npm install` 与 `npm run build`。

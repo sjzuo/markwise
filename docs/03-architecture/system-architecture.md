@@ -15,7 +15,7 @@
 - `Packages/MarkwiseCore`：平台无关领域模型、业务规则、用例和仓储协议。
 - `Packages/MarkwiseEditor`：自包含编辑器 Package，包含 Swift 编辑器会话、WKWebView 宿主、JSBridge、H5 源码、Bridge 测试、Node/Vite 构建配置和编译资源。
 - `Packages/MarkwiseEditor/Editor`：H5/CodeMirror 源码。
-- `Packages/MarkwiseEditor/Resources/editor-dist`：Vite 生产构建输出，由 SwiftPM 复制到资源 Bundle。
+- `Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist`：Vite 生产构建输出，由 SwiftPM 复制到资源 Bundle。
 
 依赖方向为 `MarkwiseApp → MarkwiseEditor → MarkwiseCore`，App 也可直接依赖 Core；Core 不得依赖 Editor。Editor Package 内部用条件编译适配 macOS `NSViewRepresentable` 和 iOS `UIViewRepresentable`，资源通过 `Bundle.module` 加载。应用窗口、导航、库列表、文件树、Inspector、菜单和设置均由原生 App 实现。
 

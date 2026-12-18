@@ -9,7 +9,7 @@
 - Shared domain package: `Packages/MarkwiseCore`
 - Self-contained editor package: `Packages/MarkwiseEditor`
 - H5 source: `Packages/MarkwiseEditor/Editor`
-- Vite output / SwiftPM resources: `Packages/MarkwiseEditor/Resources/editor-dist`
+- Vite output / SwiftPM resources: `Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist`
 
 The editor Package owns the H5 source, npm dependencies, build configuration, bridge tests, native WKWebView host, JSBridge, session layer and compiled web resources. The App consumes the public `MarkwiseEditorView` entry point.
 

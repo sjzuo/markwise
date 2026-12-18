@@ -52,7 +52,7 @@ jobs:
 
       - name: Verify package-local H5 build output
         working-directory: Packages/MarkwiseEditor
-        run: test -f Resources/editor-dist/index.html
+        run: test -f Sources/MarkwiseEditor/Resources/editor-dist/index.html
 
       - name: Test packaged JSBridge protocol
         working-directory: Packages/MarkwiseEditor
