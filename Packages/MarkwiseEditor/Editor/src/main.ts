@@ -22,19 +22,9 @@ declare global {
 
 installNativeBridge();
 
-const initialDocument = [
-  "# 欢迎使用 Markwise",
-  "",
-  "这是一个单画布 Markdown 编辑器技术验证版本。",
-  "",
-  "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
-  "",
-  "## 开始写作",
-  "",
-  "- 输入 Markdown 内容",
-  "- 使用标准编辑快捷键",
-  "- 验证中文输入法与光标行为"
-].join("\n");
+// Never expose editable placeholder content as if it were a real document.
+// The native host must complete doc.load before the editor becomes writable.
+const initialDocument = "# 正在连接文档…";
 
 const readOnlyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
@@ -48,7 +38,7 @@ const state = EditorState.create({
   doc: initialDocument,
   extensions: [
     history(),
-    readOnlyCompartment.of(EditorState.readOnly.of(false)),
+    readOnlyCompartment.of(EditorState.readOnly.of(true)),
     markdown({ extensions: GFM }),
     livePreview,
     taskList,
