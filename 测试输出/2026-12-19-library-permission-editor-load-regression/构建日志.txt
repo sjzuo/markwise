@@ -1,0 +1,60 @@
+# 构建日志（第七轮，基线 9a1ac58）
+
+执行时间：2026-12-19 07:40（本地 UTC+8）
+环境：macOS 27.2.1 (26B131) / Xcode 27.2 (27B52) / arm64
+
+## 1. H5 TypeScript 类型检查
+命令: cd Packages/MarkwiseEditor && npx tsc --noEmit
+退出码: 0
+TSC_EXIT=0
+
+## 2. H5 production build
+命令: cd Packages/MarkwiseEditor && npm run build
+退出码: 0
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 460ms
+BUILD_EXIT=0
+
+## 3. MarkwiseEditor Swift Package build
+命令: swift build --package-path Packages/MarkwiseEditor
+退出码: 0
+Building for debugging...
+[1 / 3] MarkwiseEditor
+Build complete! (0.22秒)
+SWIFT_EXIT=0
+
+## 4. macOS Debug App 完整构建（clean build，不复用旧产物）
+命令: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS' -derivedDataPath .build/MarkwiseMac clean build
+** BUILD SUCCEEDED **
+退出码: 0
+
+### 编译警告（全部，未修改代码）
+MarkwiseApp/Markwise/Markwise/Features/Workbench/Inspector/InspectorView.swift:54:25: warning: main actor-isolated initializer 'init(request:body:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: warning: result of 'try?' is unused [#NoUsage]
+
+警告说明：
+- InspectorView.swift:54:25  main actor-isolated initializer 'init(request:body:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+  → 即任务要求重点记录的 MainActor 隔离警告，属实存在，按只读原则未修改。
+- EditorBridge.swift:305:29  result of 'try?' is unused  → 历史遗留（第四轮已确认），未修改。
+- appintentsmetadataprocessor: Metadata extraction skipped, no AppIntents.framework dependency found → 工具链提示，非代码问题。
+
+### 产物
+total 9640
+-rwxr-xr-x@ 1 sjzuo  staff    34928 Dec 19 07:40 __preview.dylib
+-rwxr-xr-x@ 1 sjzuo  staff    58928 Dec 19 07:40 Markwise
+-rwxr-xr-x@ 1 sjzuo  staff  4835024 Dec 19 07:40 Markwise.debug.dylib
+
+### 打包的 H5 资源
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/:
+total 8
+drwxr-xr-x@ 4 sjzuo  staff  128 Dec 19 07:40 assets
+-rw-r--r--@ 1 sjzuo  staff  509 Dec 19 07:40 index.html
+
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/assets/:
+total 1056
+-rw-r--r--@ 1 sjzuo  staff    6489 Dec 19 07:40 index-BiRwFvq1.css
+-rw-r--r--@ 1 sjzuo  staff  532016 Dec 19 07:40 index-Dh2XSDct.js
