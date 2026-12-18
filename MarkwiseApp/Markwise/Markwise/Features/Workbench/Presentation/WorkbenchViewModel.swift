@@ -27,6 +27,7 @@ final class WorkbenchViewModel {
 
     private let librarySelectionStore: LibrarySelectionStore
     private let documentCreationService: DocumentCreationService
+    private let libraryCreationService: LibraryCreationService
 
     init(container: ModelContainer) {
         libraryRepository = SwiftDataLibraryRepository(container: container)
@@ -35,6 +36,7 @@ final class WorkbenchViewModel {
         activeDocumentRepository = documentRepository
         librarySelectionStore = LibrarySelectionStore()
         documentCreationService = DocumentCreationService(container: container)
+        libraryCreationService = LibraryCreationService(container: container)
     }
 
     func load() async {
@@ -42,6 +44,27 @@ final class WorkbenchViewModel {
     }
 
     func selectLibrary(_ library: Library) async {
+        await loadLibrary(preferredID: library.id)
+    }
+
+    func createLibrary(
+        name: String,
+        storageKind: LibraryStorageKind,
+        directoryURL: URL?
+    ) async throws {
+        let library: Library
+        switch storageKind {
+        case .database:
+            library = try await libraryCreationService.createDatabaseLibrary(name: name)
+        case .localFolder:
+            guard let directoryURL else {
+                throw LibraryCreationError.missingFolderAuthorization
+            }
+            library = try await libraryCreationService.createLocalFolderLibrary(
+                name: name,
+                directoryURL: directoryURL
+            )
+        }
         await loadLibrary(preferredID: library.id)
     }
 
