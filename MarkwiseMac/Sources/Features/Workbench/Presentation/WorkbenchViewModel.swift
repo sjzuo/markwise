@@ -20,14 +20,18 @@ final class WorkbenchViewModel {
     private(set) var selectedDocument: MarkwiseDocument?
 
     let libraryRepository: SwiftDataLibraryRepository
-    let documentRepository: SwiftDataDocumentRepository
+    private let databaseDocumentRepository: SwiftDataDocumentRepository
+    private(set) var activeDocumentRepository: any DocumentRepository
+    private var localFolderAccessSession: LocalFolderAccessSession?
 
     private let librarySelectionStore: LibrarySelectionStore
     private let documentCreationService: DocumentCreationService
 
     init(container: ModelContainer) {
         libraryRepository = SwiftDataLibraryRepository(container: container)
-        documentRepository = SwiftDataDocumentRepository(container: container)
+        let documentRepository = SwiftDataDocumentRepository(container: container)
+        databaseDocumentRepository = documentRepository
+        activeDocumentRepository = documentRepository
         librarySelectionStore = LibrarySelectionStore()
         documentCreationService = DocumentCreationService(container: container)
     }
@@ -46,18 +50,28 @@ final class WorkbenchViewModel {
     }
 
     func createDocument() async {
-        guard let library = snapshot?.activeLibrary,
-              library.storageKind == .database else { return }
+        guard let library = snapshot?.activeLibrary else { return }
         do {
-            let document = try await documentCreationService.createDocument(in: library.id.rawValue)
-            let documents = try await documentRepository.fetchDocuments(
+            let document: MarkwiseDocument
+            if library.storageKind == .database {
+                document = try await documentCreationService.createDocument(in: library.id.rawValue)
+            } else {
+                document = try await activeDocumentRepository.createDocument(
+                    MarkwiseDocument(libraryID: library.id.rawValue)
+                )
+            }
+            let documents = try await activeDocumentRepository.fetchDocuments(
+                libraryID: library.id.rawValue,
+                includingTrashed: false
+            )
+            let folders = try await activeDocumentRepository.fetchFolders(
                 libraryID: library.id.rawValue,
                 includingTrashed: false
             )
             let refreshed = try WorkbenchSnapshot(
                 libraries: snapshot?.libraries ?? [library],
                 activeLibrary: library,
-                folders: snapshot?.folders ?? [],
+                folders: folders,
                 documents: documents
             )
             snapshot = refreshed
@@ -70,6 +84,9 @@ final class WorkbenchViewModel {
     private func loadLibrary(preferredID: LibraryID?) async {
         state = .loading
         selectedDocument = nil
+        localFolderAccessSession?.close()
+        localFolderAccessSession = nil
+        activeDocumentRepository = databaseDocumentRepository
 
         do {
             let libraries = try await libraryRepository.fetchLibraries()
@@ -104,19 +121,28 @@ final class WorkbenchViewModel {
                 activeLibrary = library
             }
 
-            // Never route a local-folder library through the SwiftData adapter.
-            // Its file-backed repository must be selected before it can be opened.
-            guard activeLibrary.storageKind == .database else {
-                snapshot = nil
-                state = .localFolderStorageUnavailable(activeLibrary)
-                return
+            let selectedRepository: any DocumentRepository
+            if activeLibrary.storageKind == .database {
+                selectedRepository = databaseDocumentRepository
+            } else {
+                do {
+                    let access = try LocalFolderAccessSession.open(activeLibrary)
+                    let repository = try LocalFolderDocumentRepository(access: access)
+                    localFolderAccessSession = access
+                    selectedRepository = repository
+                } catch {
+                    snapshot = nil
+                    state = .requiresFolderAccess(activeLibrary)
+                    return
+                }
             }
+            activeDocumentRepository = selectedRepository
 
-            let folders = try await documentRepository.fetchFolders(
+            let folders = try await selectedRepository.fetchFolders(
                 libraryID: activeLibrary.id.rawValue,
                 includingTrashed: false
             )
-            let documents = try await documentRepository.fetchDocuments(
+            let documents = try await selectedRepository.fetchDocuments(
                 libraryID: activeLibrary.id.rawValue,
                 includingTrashed: false
             )
