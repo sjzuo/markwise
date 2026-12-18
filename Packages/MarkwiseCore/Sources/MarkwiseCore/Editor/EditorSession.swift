@@ -78,6 +78,7 @@ public enum EditorSessionUpdate: Equatable, Sendable {
 /// Persistence and UI state intentionally remain outside MarkwiseCore.
 public struct EditorSession: Sendable {
     public private(set) var snapshot: EditorDocumentSnapshot
+    public private(set) var metrics: EditorMetrics
 
     public init(snapshot: EditorDocumentSnapshot, metrics: EditorMetrics = EditorMetrics(
         words: 0, chars: 0, lines: 1, readingMinutes: 0, cursorLine: 1
