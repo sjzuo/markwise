@@ -221,6 +221,26 @@ struct FileTreeView: View {
                     .onTapGesture(count: 2) { beginEditing(folder) }
             }
             Spacer(minLength: 0)
+            if editingTarget != .folder(folder.id) {
+                Menu {
+                    Button("新建文稿", systemImage: "doc.badge.plus") {
+                        Task { await createDocument(in: folder.id) }
+                    }
+                    Button("新建子文件夹", systemImage: "folder.badge.plus") {
+                        Task { await createFolder(in: folder.id) }
+                    }
+                    Button("重命名", systemImage: "pencil") {
+                        beginEditing(folder)
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(palette.mutedInk)
+                        .frame(width: 20, height: 22)
+                        .contentShape(Rectangle())
+                }
+                .menuStyle(.borderlessButton)
+            }
         }
         .font(.system(size: 12))
         .padding(.horizontal, 10)
@@ -262,6 +282,20 @@ struct FileTreeView: View {
                     .onTapGesture(count: 2) { beginEditing(document) }
             }
             Spacer(minLength: 0)
+            if editingTarget != .document(document.id) {
+                Menu {
+                    Button("重命名", systemImage: "pencil") {
+                        beginEditing(document)
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(palette.mutedInk)
+                        .frame(width: 20, height: 22)
+                        .contentShape(Rectangle())
+                }
+                .menuStyle(.borderlessButton)
+            }
         }
         .font(.system(size: 12, weight: document.id == selectedDocumentID ? .medium : .regular))
         .padding(.horizontal, 10)
