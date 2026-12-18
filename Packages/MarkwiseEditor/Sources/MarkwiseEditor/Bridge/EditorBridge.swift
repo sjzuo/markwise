@@ -15,7 +15,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     private weak var webView: WKWebView?
     private var isReady = false
     private var queuedMessages: [PendingNativeMessage] = []
-    private var queuedTimeoutTasks: [UUID: Task<Void, Never>] = []
+    private var queuedTimeoutTasks: [UUID: Task<Void, Never>] = [:]
 
     private struct PendingNativeMessage {
         let id: UUID
