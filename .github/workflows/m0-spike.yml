@@ -16,12 +16,24 @@ concurrency:
 
 jobs:
   build:
-    name: Build H5 editor and macOS app
-    runs-on: macos-15
+    name: Build H5 editor and macOS app (Xcode 27.0)
+    runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Verify Xcode 27.0 and Apple SDKs 27.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -version | grep -qE '^Xcode 27\.0$'
+          test "$(xcrun --sdk macosx --show-sdk-version)" = "27.0"
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = "27.0"
+          sw_vers
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
