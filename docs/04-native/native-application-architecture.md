@@ -7,6 +7,16 @@
 
 原生层负责多端应用壳、导航与窗口、系统工具栏、文件与剪贴板访问、持久化、同步协调、主题事实来源和 H5 会话生命周期。视图不应直接散落业务写操作；写操作通过服务与仓储收口。
 
+## Xcode 工程与平台边界
+
+项目使用一个 Markwise.xcodeproj，包含 MarkwiseMac 与 MarkwiseiOS 两个 App Target。MarkwiseiOS 同时覆盖 iPhone 与 iPad，通过 SwiftUI 自适应布局、窗口尺寸和输入方式适配，不另建 iPad Target。
+
+两个 Target 共同依赖 Packages/MarkwiseCore。Core 只放平台无关模型、业务规则、用例和协议；不得包含平台专属 UI、App 生命周期或平台文件选择器。平台实现通过协议适配或各自 Target 内服务完成。
+
+macOS 与 iOS 不强求共享相同应用壳 UI。H5 编辑器和 JSBridge 公共契约尽可能共享；WKWebView 宿主、键盘/触控、文件访问与生命周期管理按平台分别实现和测试。
+
+当前状态：仓库已有 macOS Target 和支持 iOS 的 Core Package，但 iOS Target 尚未创建。新增 Target 前应完成跨平台依赖审计和 iOS 设计覆盖检查。
+
 ## 主要组件
 
 | 组件 | 职责 |
