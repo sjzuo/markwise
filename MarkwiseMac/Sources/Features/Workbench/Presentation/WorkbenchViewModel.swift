@@ -23,14 +23,12 @@ final class WorkbenchViewModel {
     let documentRepository: SwiftDataDocumentRepository
 
     private let librarySelectionStore: LibrarySelectionStore
-    private let treeStateStore: WorkbenchTreeStateStore
     private let documentCreationService: DocumentCreationService
 
     init(container: ModelContainer) {
         libraryRepository = SwiftDataLibraryRepository(container: container)
         documentRepository = SwiftDataDocumentRepository(container: container)
         librarySelectionStore = LibrarySelectionStore()
-        treeStateStore = WorkbenchTreeStateStore()
         documentCreationService = DocumentCreationService(container: container)
     }
 
@@ -45,7 +43,6 @@ final class WorkbenchViewModel {
     func selectDocument(_ document: MarkwiseDocument) {
         guard let snapshot, document.libraryID == snapshot.activeLibrary.id.rawValue else { return }
         selectedDocument = document
-        treeStateStore.recordOpenedDocument(document.id.rawValue, in: snapshot.activeLibrary.id)
     }
 
     func createDocument() async {
@@ -132,15 +129,8 @@ final class WorkbenchViewModel {
             snapshot = loadedSnapshot
             librarySelectionStore.recordSuccessfulOpen(of: activeLibrary.id)
 
-            let savedDocumentID = treeStateStore.state(for: activeLibrary.id).lastOpenedDocumentID
-            selectedDocument = documents.first { $0.id.rawValue == savedDocumentID }
-                ?? documents.max(by: { $0.updatedAt < $1.updatedAt })
-            if let selectedDocument {
-                treeStateStore.recordOpenedDocument(
-                    selectedDocument.id.rawValue,
-                    in: activeLibrary.id
-                )
-            }
+            // Library restoration is independent from document/session restoration.
+            // Leave document selection empty until the editor-session restore flow is connected.
             state = .ready
         } catch {
             snapshot = nil
