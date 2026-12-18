@@ -86,17 +86,24 @@ const state = EditorState.create({
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
 let foldsTimer: ReturnType<typeof setTimeout> | undefined;
+let lastFoldPayload = "";
+function flushFoldPersistence() {
+  if (foldsTimer) clearTimeout(foldsTimer);
+  foldsTimer = undefined;
+  const docId = activeDocumentId;
+  if (!docId) return;
+  const folds = getPersistedFoldState(view.state);
+  const payloadKey = JSON.stringify({ docId, folds });
+  if (payloadKey === lastFoldPayload) return;
+  lastFoldPayload = payloadKey;
+  void sendNativeEvent("fold.change", { docId, folds }).catch(() => {
+    if (lastFoldPayload === payloadKey) lastFoldPayload = "";
+  });
+}
+
 function scheduleFoldPersistence() {
   if (foldsTimer) clearTimeout(foldsTimer);
-  foldsTimer = setTimeout(() => {
-    foldsTimer = undefined;
-    const docId = activeDocumentId;
-    if (!docId) return;
-    void sendNativeEvent("fold.change", {
-      docId,
-      folds: getPersistedFoldState(view.state),
-    }).catch(() => undefined);
-  }, 300);
+  foldsTimer = setTimeout(flushFoldPersistence, 300);
 }
 
 function scheduleMetrics() {
@@ -139,6 +146,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
         : {}),
     });
     activeDocumentId = loaded.documentId;
+    lastFoldPayload = "";
     baseVersion = loaded.version;
     contentSync.setBaseText(loaded.text);
     scheduleMetrics();
@@ -154,9 +162,15 @@ const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()
 
 window.addEventListener("blur", commitCurrentDocument);
 view.dom.addEventListener("blur", commitCurrentDocument, true);
-window.addEventListener("pagehide", commitCurrentDocument);
+window.addEventListener("pagehide", () => {
+  commitCurrentDocument();
+  flushFoldPersistence();
+});
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") commitCurrentDocument();
+  if (document.visibilityState === "hidden") {
+    commitCurrentDocument();
+    flushFoldPersistence();
+  }
 });
 window.addEventListener("keydown", event => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
@@ -177,7 +191,7 @@ if (bootDocumentID) {
 
 window.addEventListener("beforeunload", () => {
   if (metricsTimer) clearTimeout(metricsTimer);
-  if (foldsTimer) clearTimeout(foldsTimer);
+  flushFoldPersistence();
   unregisterNativeHandlers();
   view.dom.removeEventListener("blur", commitCurrentDocument, true);
   view.destroy();
