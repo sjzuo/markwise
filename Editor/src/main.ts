@@ -56,7 +56,7 @@ const state = EditorState.create({
     headingGutterExtension,
     EditorView.updateListener.of(update => {
       contentSync.onUpdate(update);
-      if (update.docChanged && activeDocumentId) scheduleMetrics();
+      if ((update.docChanged || update.selectionSet) && activeDocumentId) scheduleMetrics();
     }),
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
