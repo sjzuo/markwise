@@ -1,4 +1,4 @@
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown } from "@codemirror/lang-markdown";
@@ -27,7 +27,6 @@ installNativeBridge();
 const initialDocument = "# 正在连接文档…";
 
 const readOnlyCompartment = new Compartment();
-const historyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
 let isDocumentLoaded = false;
 let baseVersion = 0;
@@ -36,10 +35,8 @@ const contentSync = createContentChangeHandler(
   version => { baseVersion = version; },
 );
 
-const state = EditorState.create({
-  doc: initialDocument,
-  extensions: [
-    historyCompartment.of(history()),
+const extensions: Extension[] = [
+    history(),
     readOnlyCompartment.of(EditorState.readOnly.of(true)),
     markdown({ extensions: GFM }),
     livePreview,
@@ -73,8 +70,10 @@ const state = EditorState.create({
       ".cm-gutters": { backgroundColor: "transparent", border: "none" },
       ".cm-focused": { outline: "none" }
     })
-  ]
-});
+  ];
+
+const createEditorState = (doc: string) => EditorState.create({ doc, extensions });
+const state = createEditorState(initialDocument);
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
 let foldsTimer: ReturnType<typeof setTimeout> | undefined;
@@ -124,15 +123,14 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     });
   },
   loadDocument: payload => {
-    const loaded = applyDocumentLoad(
-      text => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } }),
-      payload,
-    );
+    const loaded = applyDocumentLoad(() => {}, payload);
+    // Recreate the complete EditorState for each document. CodeMirror's history()
+    // extension reuses a module-level StateField, so reconfiguring a compartment
+    // with history() does not clear its previous value. setState creates a fresh
+    // history field and makes the loading placeholder unreachable by undo.
+    view.setState(createEditorState(loaded.text));
     view.dispatch({
       effects: [
-        // A document load is a hard undo boundary. The temporary connection
-        // placeholder must never be reachable through Cmd+Z or persisted.
-        historyCompartment.reconfigure(history()),
         readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
         restoreFoldState(loaded.folds),
       ],

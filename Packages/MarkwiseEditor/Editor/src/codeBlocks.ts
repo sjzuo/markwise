@@ -151,7 +151,7 @@ class InvisibleFenceWidget extends WidgetType {
 export const codeBlocks = StateField.define<ReturnType<typeof Decoration.set>>({
   create: state => Decoration.set(buildCodeBlockDecorations(state), true),
   update: (decorations, transaction) => {
-    if (!transaction.docChanged && !transaction.selectionSet) return decorations;
+    if (!transaction.docChanged && transaction.selection === undefined) return decorations;
     return Decoration.set(buildCodeBlockDecorations(transaction.state), true);
   },
   provide: field => EditorView.decorations.from(field),
