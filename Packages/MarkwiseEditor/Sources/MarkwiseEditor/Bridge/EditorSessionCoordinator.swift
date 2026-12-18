@@ -13,6 +13,7 @@ final class EditorSessionCoordinator {
     }
 
     func documentLoadPayload() async throws -> [String: Any] {
+        try await persistence.refreshFromRepository()
         let snapshot = await persistence.snapshot()
         let payload = EditorDocumentLoadPayload(snapshot: snapshot, encoding: "utf-8")
         let data = try JSONEncoder().encode(payload)
