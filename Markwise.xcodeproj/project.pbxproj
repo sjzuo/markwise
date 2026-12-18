@@ -1,512 +1,592 @@
 // !$*UTF8*$!
 {
-  archiveVersion = 1;
-  classes = {};
-  objectVersion = 56;
-  objects = {
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
 
 /* Begin PBXBuildFile section */
-    A10000000000000000000004 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000001 /* MarkwiseCore */; };
-    A10000000000000000000001 /* MarkwiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* MarkwiseApp.swift */; };
-    A10000000000000000000002 /* EditorHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* EditorHostView.swift */; };
-    A10000000000000000000005 /* EditorWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* EditorWebView.swift */; };
-    A10000000000000000000006 /* EditorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* EditorBridge.swift */; };
-    A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* EditorSessionCoordinator.swift */; };
-    A10000000000000000000008 /* LibraryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* LibraryRecord.swift */; };
-    A10000000000000000000009 /* LocalCloudSyncSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */; };
-    A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* SwiftDataLibraryRepository.swift */; };
-    A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* LibraryPersistenceController.swift */; };
-    A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* LocalFolderAuthorization.swift */; };
-    A1000000000000000000000E /* LibraryCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* LibraryCreationService.swift */; };
-    A1000000000000000000000F /* DocumentRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* DocumentRecord.swift */; };
-    A10000000000000000000010 /* FolderRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* FolderRecord.swift */; };
-    A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* SwiftDataDocumentRepository.swift */; };
-    A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* LibrarySelectionStore.swift */; };
-    A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* MarkwiseiOSApp.swift */; };
-    A10000000000000000000014 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000002 /* MarkwiseCore */; };
-    A10000000000000000000015 /* DocumentCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* DocumentCreationService.swift */; };
-    A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
-    A10000000000000000000016 /* WorkbenchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* WorkbenchTheme.swift */; };
-    A10000000000000000000017 /* WorkbenchTreeStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* WorkbenchTreeStateStore.swift */; };
-    A1000000000000000000001C /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* InspectorView.swift */; };
-    A1000000000000000000001B /* FileTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* FileTreeView.swift */; };
-    A1000000000000000000001A /* LibrarySidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* LibrarySidebarView.swift */; };
-    A10000000000000000000019 /* WorkbenchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* WorkbenchView.swift */; };
-    A10000000000000000000018 /* WorkbenchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* WorkbenchViewModel.swift */; };
-    A1000000000000000000001D /* LocalFolderAccessSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* LocalFolderAccessSession.swift */; };
-    A1000000000000000000001E /* LocalFolderDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001E /* LocalFolderDocumentRepository.swift */; };
+		A10000000000000000000001 /* MarkwiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* MarkwiseApp.swift */; };
+		A10000000000000000000002 /* EditorHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* EditorHostView.swift */; };
+		A10000000000000000000003 /* editor-dist in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* editor-dist */; };
+		A10000000000000000000004 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000001 /* MarkwiseCore */; };
+		A10000000000000000000005 /* EditorWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* EditorWebView.swift */; };
+		A10000000000000000000006 /* EditorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* EditorBridge.swift */; };
+		A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* EditorSessionCoordinator.swift */; };
+		A10000000000000000000008 /* LibraryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* LibraryRecord.swift */; };
+		A10000000000000000000009 /* LocalCloudSyncSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */; };
+		A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* SwiftDataLibraryRepository.swift */; };
+		A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* LibraryPersistenceController.swift */; };
+		A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* LocalFolderAuthorization.swift */; };
+		A1000000000000000000000E /* LibraryCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* LibraryCreationService.swift */; };
+		A1000000000000000000000F /* DocumentRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* DocumentRecord.swift */; };
+		A10000000000000000000010 /* FolderRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* FolderRecord.swift */; };
+		A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* SwiftDataDocumentRepository.swift */; };
+		A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* LibrarySelectionStore.swift */; };
+		A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* MarkwiseiOSApp.swift */; };
+		A10000000000000000000014 /* MarkwiseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000002 /* MarkwiseCore */; };
+		A10000000000000000000015 /* DocumentCreationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* DocumentCreationService.swift */; };
+		A10000000000000000000016 /* WorkbenchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* WorkbenchTheme.swift */; };
+		A10000000000000000000017 /* WorkbenchTreeStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* WorkbenchTreeStateStore.swift */; };
+		A10000000000000000000018 /* WorkbenchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* WorkbenchViewModel.swift */; };
+		A10000000000000000000019 /* WorkbenchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* WorkbenchView.swift */; };
+		A1000000000000000000001A /* LibrarySidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* LibrarySidebarView.swift */; };
+		A1000000000000000000001B /* FileTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* FileTreeView.swift */; };
+		A1000000000000000000001C /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* InspectorView.swift */; };
+		A1000000000000000000001D /* LocalFolderAccessSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* LocalFolderAccessSession.swift */; };
+		A1000000000000000000001E /* LocalFolderDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001E /* LocalFolderDocumentRepository.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-    A20000000000000000000001 /* MarkwiseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseApp.swift; sourceTree = "<group>"; };
-    A20000000000000000000002 /* EditorHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorHostView.swift; sourceTree = "<group>"; };
-    A20000000000000000000005 /* EditorWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWebView.swift; sourceTree = "<group>"; };
-    A20000000000000000000006 /* EditorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorBridge.swift; sourceTree = "<group>"; };
-    A20000000000000000000007 /* EditorSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSessionCoordinator.swift; sourceTree = "<group>"; };
-    A20000000000000000000008 /* LibraryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRecord.swift; sourceTree = "<group>"; };
-    A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCloudSyncSettingsStore.swift; sourceTree = "<group>"; };
-    A2000000000000000000000A /* SwiftDataLibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataLibraryRepository.swift; sourceTree = "<group>"; };
-        A2000000000000000000000C /* LibraryPersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPersistenceController.swift; sourceTree = "<group>"; };
-    A2000000000000000000000D /* LocalFolderAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderAuthorization.swift; sourceTree = "<group>"; };
-    A2000000000000000000000E /* LibraryCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCreationService.swift; sourceTree = "<group>"; };
-    A2000000000000000000000F /* DocumentRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentRecord.swift; sourceTree = "<group>"; };
-    A20000000000000000000010 /* FolderRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderRecord.swift; sourceTree = "<group>"; };
-    A20000000000000000000011 /* SwiftDataDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataDocumentRepository.swift; sourceTree = "<group>"; };
-    A20000000000000000000012 /* LibrarySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySelectionStore.swift; sourceTree = "<group>"; };
-    A20000000000000000000013 /* MarkwiseiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseiOSApp.swift; sourceTree = "<group>"; };
-    A20000000000000000000015 /* DocumentCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCreationService.swift; sourceTree = "<group>"; };
-    A20000000000000000000016 /* WorkbenchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTheme.swift; sourceTree = "<group>"; };
-    A20000000000000000000017 /* WorkbenchTreeStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTreeStateStore.swift; sourceTree = "<group>"; };
-    A2000000000000000000001C /* InspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorView.swift; sourceTree = "<group>"; };
-    A2000000000000000000001B /* FileTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTreeView.swift; sourceTree = "<group>"; };
-    A2000000000000000000001A /* LibrarySidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySidebarView.swift; sourceTree = "<group>"; };
-    A20000000000000000000019 /* WorkbenchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchView.swift; sourceTree = "<group>"; };
-    A20000000000000000000018 /* WorkbenchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchViewModel.swift; sourceTree = "<group>"; };
-    A2000000000000000000001D /* LocalFolderAccessSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderAccessSession.swift; sourceTree = "<group>"; };
-    A2000000000000000000001E /* LocalFolderDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderDocumentRepository.swift; sourceTree = "<group>"; };
-    A30000000000000000000002 /* MarkwiseiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-    A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = editor-dist; sourceTree = "<group>"; };
-    A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000001 /* MarkwiseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* EditorHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorHostView.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* editor-dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "editor-dist"; sourceTree = "<group>"; };
+		A20000000000000000000005 /* EditorWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWebView.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* EditorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorBridge.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* EditorSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSessionCoordinator.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* LibraryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRecord.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCloudSyncSettingsStore.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* SwiftDataLibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataLibraryRepository.swift; sourceTree = "<group>"; };
+		A2000000000000000000000C /* LibraryPersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPersistenceController.swift; sourceTree = "<group>"; };
+		A2000000000000000000000D /* LocalFolderAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderAuthorization.swift; sourceTree = "<group>"; };
+		A2000000000000000000000E /* LibraryCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCreationService.swift; sourceTree = "<group>"; };
+		A2000000000000000000000F /* DocumentRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentRecord.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* FolderRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderRecord.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* SwiftDataDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataDocumentRepository.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* LibrarySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySelectionStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000013 /* MarkwiseiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkwiseiOSApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000015 /* DocumentCreationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCreationService.swift; sourceTree = "<group>"; };
+		A20000000000000000000016 /* WorkbenchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTheme.swift; sourceTree = "<group>"; };
+		A20000000000000000000017 /* WorkbenchTreeStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchTreeStateStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000018 /* WorkbenchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchViewModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000019 /* WorkbenchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbenchView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001A /* LibrarySidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySidebarView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001B /* FileTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTreeView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001C /* InspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001D /* LocalFolderAccessSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderAccessSession.swift; sourceTree = "<group>"; };
+		A2000000000000000000001E /* LocalFolderDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderDocumentRepository.swift; sourceTree = "<group>"; };
+		A30000000000000000000001 /* MarkwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000000000000000000002 /* MarkwiseiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkwiseiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-    A40000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000004 /* MarkwiseCore in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
-    A40000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000014 /* MarkwiseCore in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
+		A40000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000004 /* MarkwiseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000014 /* MarkwiseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-    A50000000000000000000001 = {
-      isa = PBXGroup;
-      children = (
-        A50000000000000000000002 /* MarkwiseMac */,
-        A5000000000000000000000F /* MarkwiseiOS */,
-        A50000000000000000000003 /* Products */,
-      );
-      sourceTree = "<group>";
-    };
-    A50000000000000000000002 /* MarkwiseMac */ = {
-      isa = PBXGroup;
-      path = MarkwiseMac;
-      sourceTree = "<group>";
-      children = (
-        A50000000000000000000004 /* Sources */,
-        A50000000000000000000005 /* Resources */,
-      );
-    };
-    A50000000000000000000004 /* Sources */ = {
-      isa = PBXGroup;
-      path = Sources;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000001 /* MarkwiseApp.swift */,
-        A50000000000000000000006 /* Features */,
-      );
-    };
-    A50000000000000000000006 /* Features */ = {
-      isa = PBXGroup;
-      path = Features;
-      sourceTree = "<group>";
-      children = (
-        A50000000000000000000007 /* Editor */,
-        A5000000000000000000000A /* Libraries */,
-        A5000000000000000000000D /* Documents */,
-        A50000000000000000000012 /* Workbench */,
-      );
-    };
-    A50000000000000000000012 /* Workbench */ = {
-      isa = PBXGroup;
-      path = Workbench;
-      sourceTree = "<group>";
-      children = (A50000000000000000000013 /* Theme */, A50000000000000000000014 /* Presentation */, A50000000000000000000015 /* Sidebar */, A50000000000000000000016 /* FileTree */, A50000000000000000000017 /* Inspector */, A20000000000000000000019 /* WorkbenchView.swift */,);
-    };
-    A50000000000000000000015 /* Sidebar */ = { isa = PBXGroup; path = Sidebar; sourceTree = "<group>"; children = (A2000000000000000000001A /* LibrarySidebarView.swift */,); };
-    A50000000000000000000016 /* FileTree */ = { isa = PBXGroup; path = FileTree; sourceTree = "<group>"; children = (A2000000000000000000001B /* FileTreeView.swift */,); };
-    A50000000000000000000017 /* Inspector */ = { isa = PBXGroup; path = Inspector; sourceTree = "<group>"; children = (A2000000000000000000001C /* InspectorView.swift */,); };
-    A50000000000000000000014 /* Presentation */ = {
-      isa = PBXGroup;
-      path = Presentation;
-      sourceTree = "<group>";
-      children = (A20000000000000000000017 /* WorkbenchTreeStateStore.swift */, A20000000000000000000018 /* WorkbenchViewModel.swift */,);
-    };
-    A50000000000000000000013 /* Theme */ = {
-      isa = PBXGroup;
-      path = Theme;
-      sourceTree = "<group>";
-      children = (A20000000000000000000016 /* WorkbenchTheme.swift */,);
-    };
-    A5000000000000000000000D /* Documents */ = {
-      isa = PBXGroup;
-      path = Documents;
-      sourceTree = "<group>";
-      children = (
-        A50000000000000000000011 /* Creation */,
-        A5000000000000000000000E /* Persistence */,
-      );
-    };
-    A50000000000000000000011 /* Creation */ = {
-      isa = PBXGroup;
-      path = Creation;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000015 /* DocumentCreationService.swift */,
-      );
-    };
-    A5000000000000000000000E /* Persistence */ = {
-      isa = PBXGroup;
-      path = Persistence;
-      sourceTree = "<group>";
-      children = (
-        A2000000000000000000000F /* DocumentRecord.swift */,
-        A20000000000000000000010 /* FolderRecord.swift */,
-        A20000000000000000000011 /* SwiftDataDocumentRepository.swift */,
-        A2000000000000000000001E /* LocalFolderDocumentRepository.swift */,
-      );
-    };
-    A5000000000000000000000A /* Libraries */ = {
-      isa = PBXGroup;
-      path = Libraries;
-      sourceTree = "<group>";
-      children = (
-        A5000000000000000000000B /* Persistence */,
-        A5000000000000000000000C /* Creation */,
-      );
-    };
-    A5000000000000000000000C /* Creation */ = {
-      isa = PBXGroup;
-      path = Creation;
-      sourceTree = "<group>";
-      children = (
-        A2000000000000000000000E /* LibraryCreationService.swift */,
-      );
-    };
-    A5000000000000000000000B /* Persistence */ = {
-      isa = PBXGroup;
-      path = Persistence;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000008 /* LibraryRecord.swift */,
-        A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */,
-        A2000000000000000000000A /* SwiftDataLibraryRepository.swift */,
-        
-        A2000000000000000000000C /* LibraryPersistenceController.swift */,
-        A2000000000000000000000D /* LocalFolderAuthorization.swift */,
-        A2000000000000000000001D /* LocalFolderAccessSession.swift */,
-        A20000000000000000000012 /* LibrarySelectionStore.swift */,
-      );
-    };
-    A50000000000000000000007 /* Editor */ = {
-      isa = PBXGroup;
-      path = Editor;
-      sourceTree = "<group>";
-      children = (
-        A50000000000000000000008 /* Host */,
-        A50000000000000000000009 /* Bridge */,
-      );
-    };
-    A50000000000000000000008 /* Host */ = {
-      isa = PBXGroup;
-      path = Host;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000002 /* EditorHostView.swift */,
-        A20000000000000000000005 /* EditorWebView.swift */,
-      );
-    };
-    A50000000000000000000009 /* Bridge */ = {
-      isa = PBXGroup;
-      path = Bridge;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000006 /* EditorBridge.swift */,
-        A20000000000000000000007 /* EditorSessionCoordinator.swift */,
-      );
-    };
-    A50000000000000000000005 /* Resources */ = {
-      isa = PBXGroup;
-      path = Resources;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000003 /* editor-dist */,
-      );
-    };
-    A5000000000000000000000F /* MarkwiseiOS */ = {
-      isa = PBXGroup;
-      path = MarkwiseiOS;
-      sourceTree = "<group>";
-      children = (
-        A50000000000000000000010 /* Sources */,
-      );
-    };
-    A50000000000000000000010 /* Sources */ = {
-      isa = PBXGroup;
-      path = Sources;
-      sourceTree = "<group>";
-      children = (
-        A20000000000000000000013 /* MarkwiseiOSApp.swift */,
-      );
-    };
-    A50000000000000000000003 /* Products */ = {
-      isa = PBXGroup;
-      name = Products;
-      sourceTree = "<group>";
-      children = (
-        A30000000000000000000001 /* MarkwiseMac.app */,
-        A30000000000000000000002 /* MarkwiseiOS.app */,
-      );
-    };
+		A50000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000002 /* MarkwiseMac */,
+				A5000000000000000000000F /* MarkwiseiOS */,
+				A50000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A50000000000000000000002 /* MarkwiseMac */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000004 /* Sources */,
+				A50000000000000000000005 /* Resources */,
+			);
+			path = MarkwiseMac;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000001 /* MarkwiseMac.app */,
+				A30000000000000000000002 /* MarkwiseiOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000004 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* MarkwiseApp.swift */,
+				A50000000000000000000006 /* Features */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000005 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000003 /* editor-dist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000006 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000007 /* Editor */,
+				A5000000000000000000000A /* Libraries */,
+				A5000000000000000000000D /* Documents */,
+				A50000000000000000000012 /* Workbench */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000007 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000008 /* Host */,
+				A50000000000000000000009 /* Bridge */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000008 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000002 /* EditorHostView.swift */,
+				A20000000000000000000005 /* EditorWebView.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000009 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000006 /* EditorBridge.swift */,
+				A20000000000000000000007 /* EditorSessionCoordinator.swift */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000A /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				A5000000000000000000000B /* Persistence */,
+				A5000000000000000000000C /* Creation */,
+			);
+			path = Libraries;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000B /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000008 /* LibraryRecord.swift */,
+				A20000000000000000000009 /* LocalCloudSyncSettingsStore.swift */,
+				A2000000000000000000000A /* SwiftDataLibraryRepository.swift */,
+				A2000000000000000000000C /* LibraryPersistenceController.swift */,
+				A2000000000000000000000D /* LocalFolderAuthorization.swift */,
+				A2000000000000000000001D /* LocalFolderAccessSession.swift */,
+				A20000000000000000000012 /* LibrarySelectionStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000C /* Creation */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000E /* LibraryCreationService.swift */,
+			);
+			path = Creation;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000D /* Documents */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000011 /* Creation */,
+				A5000000000000000000000E /* Persistence */,
+			);
+			path = Documents;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000E /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000F /* DocumentRecord.swift */,
+				A20000000000000000000010 /* FolderRecord.swift */,
+				A20000000000000000000011 /* SwiftDataDocumentRepository.swift */,
+				A2000000000000000000001E /* LocalFolderDocumentRepository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		A5000000000000000000000F /* MarkwiseiOS */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000010 /* Sources */,
+			);
+			path = MarkwiseiOS;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000010 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000013 /* MarkwiseiOSApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000011 /* Creation */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000015 /* DocumentCreationService.swift */,
+			);
+			path = Creation;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000012 /* Workbench */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000013 /* Theme */,
+				A50000000000000000000014 /* Presentation */,
+				A50000000000000000000015 /* Sidebar */,
+				A50000000000000000000016 /* FileTree */,
+				A50000000000000000000017 /* Inspector */,
+				A20000000000000000000019 /* WorkbenchView.swift */,
+			);
+			path = Workbench;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000013 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000016 /* WorkbenchTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000014 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000017 /* WorkbenchTreeStateStore.swift */,
+				A20000000000000000000018 /* WorkbenchViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000015 /* Sidebar */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001A /* LibrarySidebarView.swift */,
+			);
+			path = Sidebar;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000016 /* FileTree */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001B /* FileTreeView.swift */,
+			);
+			path = FileTree;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000017 /* Inspector */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001C /* InspectorView.swift */,
+			);
+			path = Inspector;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-    A60000000000000000000001 /* MarkwiseMac */ = {
-      isa = PBXNativeTarget;
-      buildConfigurationList = A90000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkwiseMac" */;
-      buildPhases = (
-        A70000000000000000000001 /* Sources */,
-        A40000000000000000000001 /* Frameworks */,
-        A80000000000000000000001 /* Resources */,
-      );
-      buildRules = ();
-      dependencies = ();
-      name = MarkwiseMac;
-      productName = MarkwiseMac;
-      productReference = A30000000000000000000001 /* MarkwiseMac.app */;
-      packageProductDependencies = (AC0000000000000000000001 /* MarkwiseCore */,);
-      productType = "com.apple.product-type.application";
-    };
-    A60000000000000000000002 /* MarkwiseiOS */ = {
-      isa = PBXNativeTarget;
-      buildConfigurationList = A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */;
-      buildPhases = (
-        A70000000000000000000002 /* Sources */,
-        A40000000000000000000002 /* Frameworks */,
-        A80000000000000000000002 /* Resources */,
-      );
-      buildRules = ();
-      dependencies = ();
-      name = MarkwiseiOS;
-      productName = MarkwiseiOS;
-      productReference = A30000000000000000000002 /* MarkwiseiOS.app */;
-      packageProductDependencies = (AC0000000000000000000002 /* MarkwiseCore */,);
-      productType = "com.apple.product-type.application";
-    };
+		A60000000000000000000001 /* MarkwiseMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A90000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkwiseMac" */;
+			buildPhases = (
+				A70000000000000000000001 /* Sources */,
+				A40000000000000000000001 /* Frameworks */,
+				A80000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarkwiseMac;
+			packageProductDependencies = (
+				AC0000000000000000000001 /* MarkwiseCore */,
+			);
+			productName = MarkwiseMac;
+			productReference = A30000000000000000000001 /* MarkwiseMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A60000000000000000000002 /* MarkwiseiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */;
+			buildPhases = (
+				A70000000000000000000002 /* Sources */,
+				A40000000000000000000002 /* Frameworks */,
+				A80000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarkwiseiOS;
+			packageProductDependencies = (
+				AC0000000000000000000002 /* MarkwiseCore */,
+			);
+			productName = MarkwiseiOS;
+			productReference = A30000000000000000000002 /* MarkwiseiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-    AA0000000000000000000001 = {
-      isa = PBXProject;
-      attributes = {
-        BuildIndependentTargetsInParallel = 1;
-        LastUpgradeCheck = 2700;
-        TargetAttributes = {
-          A60000000000000000000001 = {CreatedOnToolsVersion = 16.0; };
-          A60000000000000000000002 = {CreatedOnToolsVersion = 27.0; };
-        };
-      };
-      buildConfigurationList = A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */;
-      compatibilityVersion = "Xcode 14.0";
-      developmentRegion = en;
-      hasScannedForEncodings = 0;
-      knownRegions = (en, Base);
-      mainGroup = A50000000000000000000001;
-      productRefGroup = A50000000000000000000003 /* Products */;
-      projectDirPath = "";
-      projectRoot = "";
-      packageReferences = (AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,);
-      targets = (A60000000000000000000001 /* MarkwiseMac */, A60000000000000000000002 /* MarkwiseiOS */,);
-    };
+		AA0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A60000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A60000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A50000000000000000000001;
+			packageReferences = (
+				AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */,
+			);
+			productRefGroup = A50000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A60000000000000000000001 /* MarkwiseMac */,
+				A60000000000000000000002 /* MarkwiseiOS */,
+			);
+		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-    A80000000000000000000002 /* Resources */ = {
-      isa = PBXResourcesBuildPhase;
-      buildActionMask = 2147483647;
-      files = ();
-      runOnlyForDeploymentPostprocessing = 0;
-    };
-    A80000000000000000000001 /* Resources */ = {
-      isa = PBXResourcesBuildPhase;
-      buildActionMask = 2147483647;
-      files = (
-        A10000000000000000000003 /* editor-dist in Resources */,
-      );
-      runOnlyForDeploymentPostprocessing = 0;
-    };
+		A80000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000003 /* editor-dist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A80000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-    A70000000000000000000002 /* Sources */ = {
-      isa = PBXSourcesBuildPhase;
-      buildActionMask = 2147483647;
-      files = (
-        A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */,
-      );
-      runOnlyForDeploymentPostprocessing = 0;
-    };
-    A70000000000000000000001 /* Sources */ = {
-      isa = PBXSourcesBuildPhase;
-      buildActionMask = 2147483647;
-      files = (
-        A10000000000000000000001 /* MarkwiseApp.swift in Sources */,
-        A10000000000000000000002 /* EditorHostView.swift in Sources */,
-        A10000000000000000000005 /* EditorWebView.swift in Sources */,
-        A10000000000000000000006 /* EditorBridge.swift in Sources */,
-        A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */,
-        A10000000000000000000008 /* LibraryRecord.swift in Sources */,
-        A10000000000000000000009 /* LocalCloudSyncSettingsStore.swift in Sources */,
-        A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */,
-        A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */,
-        A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */,
-        A1000000000000000000000E /* LibraryCreationService.swift in Sources */,
-        A1000000000000000000000F /* DocumentRecord.swift in Sources */,
-        A10000000000000000000010 /* FolderRecord.swift in Sources */,
-        A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */,
-        A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */,
-        A10000000000000000000015 /* DocumentCreationService.swift in Sources */,
-        A10000000000000000000016 /* WorkbenchTheme.swift in Sources */,
-        A10000000000000000000017 /* WorkbenchTreeStateStore.swift in Sources */,
-        A10000000000000000000018 /* WorkbenchViewModel.swift in Sources */,
-        A1000000000000000000001D /* LocalFolderAccessSession.swift in Sources */,
-        A1000000000000000000001E /* LocalFolderDocumentRepository.swift in Sources */,
-        A10000000000000000000019 /* WorkbenchView.swift in Sources */,
-        A1000000000000000000001A /* LibrarySidebarView.swift in Sources */,
-        A1000000000000000000001B /* FileTreeView.swift in Sources */,
-        A1000000000000000000001C /* InspectorView.swift in Sources */,
-      );
-      runOnlyForDeploymentPostprocessing = 0;
-    };
+		A70000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* MarkwiseApp.swift in Sources */,
+				A10000000000000000000002 /* EditorHostView.swift in Sources */,
+				A10000000000000000000005 /* EditorWebView.swift in Sources */,
+				A10000000000000000000006 /* EditorBridge.swift in Sources */,
+				A10000000000000000000007 /* EditorSessionCoordinator.swift in Sources */,
+				A10000000000000000000008 /* LibraryRecord.swift in Sources */,
+				A10000000000000000000009 /* LocalCloudSyncSettingsStore.swift in Sources */,
+				A1000000000000000000000A /* SwiftDataLibraryRepository.swift in Sources */,
+				A1000000000000000000000C /* LibraryPersistenceController.swift in Sources */,
+				A1000000000000000000000D /* LocalFolderAuthorization.swift in Sources */,
+				A1000000000000000000000E /* LibraryCreationService.swift in Sources */,
+				A1000000000000000000000F /* DocumentRecord.swift in Sources */,
+				A10000000000000000000010 /* FolderRecord.swift in Sources */,
+				A10000000000000000000011 /* SwiftDataDocumentRepository.swift in Sources */,
+				A10000000000000000000012 /* LibrarySelectionStore.swift in Sources */,
+				A10000000000000000000015 /* DocumentCreationService.swift in Sources */,
+				A10000000000000000000016 /* WorkbenchTheme.swift in Sources */,
+				A10000000000000000000017 /* WorkbenchTreeStateStore.swift in Sources */,
+				A10000000000000000000018 /* WorkbenchViewModel.swift in Sources */,
+				A1000000000000000000001D /* LocalFolderAccessSession.swift in Sources */,
+				A1000000000000000000001E /* LocalFolderDocumentRepository.swift in Sources */,
+				A10000000000000000000019 /* WorkbenchView.swift in Sources */,
+				A1000000000000000000001A /* LibrarySidebarView.swift in Sources */,
+				A1000000000000000000001B /* FileTreeView.swift in Sources */,
+				A1000000000000000000001C /* InspectorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A70000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000013 /* MarkwiseiOSApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCLocalSwiftPackageReference section */
-    AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */ = {
-      isa = XCLocalSwiftPackageReference;
-      relativePath = Packages/MarkwiseCore;
-    };
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-    AC0000000000000000000001 /* MarkwiseCore */ = {
-      isa = XCSwiftPackageProductDependency;
-      package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
-      productName = MarkwiseCore;
-    };
-    AC0000000000000000000002 /* MarkwiseCore */ = {
-      isa = XCSwiftPackageProductDependency;
-      package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
-      productName = MarkwiseCore;
-    };
-/* End XCSwiftPackageProductDependency section */
-
 /* Begin XCBuildConfiguration section */
-    AB0000000000000000000001 /* Debug project */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 27.0; MACOSX_DEPLOYMENT_TARGET = 27.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
-      name = Debug;
-    };
-    AB0000000000000000000002 /* Release project */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = { MACOSX_DEPLOYMENT_TARGET = 27.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; };
-      name = Release;
-    };
-    AB0000000000000000000003 /* Debug target */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = {
-        CODE_SIGN_STYLE = Automatic;
-        GENERATE_INFOPLIST_FILE = YES;
-        INFOPLIST_KEY_CFBundleDisplayName = Markwise;
-        INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-        MACOSX_DEPLOYMENT_TARGET = 27.0;
-        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
-        PRODUCT_NAME = "$(TARGET_NAME)";
-        SWIFT_EMIT_LOC_STRINGS = YES;
-        SWIFT_VERSION = 5.0;
-      };
-      name = Debug;
-    };
-    AB0000000000000000000004 /* Release target */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = {
-        CODE_SIGN_STYLE = Automatic;
-        GENERATE_INFOPLIST_FILE = YES;
-        INFOPLIST_KEY_CFBundleDisplayName = Markwise;
-        INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-        MACOSX_DEPLOYMENT_TARGET = 27.0;
-        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
-        PRODUCT_NAME = "$(TARGET_NAME)";
-        SWIFT_EMIT_LOC_STRINGS = YES;
-        SWIFT_VERSION = 5.0;
-      };
-      name = Release;
-    };
-    AB0000000000000000000005 /* Debug iOS target */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = {
-        CODE_SIGN_STYLE = Automatic;
-        GENERATE_INFOPLIST_FILE = YES;
-        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-        IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
-        PRODUCT_NAME = "$(TARGET_NAME)";
-        SDKROOT = iphoneos;
-        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-        SWIFT_EMIT_LOC_STRINGS = YES;
-        SWIFT_VERSION = 5.0;
-        TARGETED_DEVICE_FAMILY = "1,2";
-      };
-      name = Debug;
-    };
-    AB0000000000000000000006 /* Release iOS target */ = {
-      isa = XCBuildConfiguration;
-      buildSettings = {
-        CODE_SIGN_STYLE = Automatic;
-        GENERATE_INFOPLIST_FILE = YES;
-        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-        IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-        PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
-        PRODUCT_NAME = "$(TARGET_NAME)";
-        SDKROOT = iphoneos;
-        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-        SWIFT_EMIT_LOC_STRINGS = YES;
-        SWIFT_VERSION = 5.0;
-        TARGETED_DEVICE_FAMILY = "1,2";
-      };
-      name = Release;
-    };
+		AB0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AB0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6U95EEA546;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Markwise;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6U95EEA546;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Markwise;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AB0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6U95EEA546;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AB0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6U95EEA546;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markwise.app.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-    A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */ = {
-      isa = XCConfigurationList;
-      buildConfigurations = (
-        AB0000000000000000000001 /* Debug project */,
-        AB0000000000000000000002 /* Release project */,
-      );
-      defaultConfigurationIsVisible = 0;
-      defaultConfigurationName = Release;
-    };
-    A90000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkwiseMac" */ = {
-      isa = XCConfigurationList;
-      buildConfigurations = (
-        AB0000000000000000000003 /* Debug target */,
-        AB0000000000000000000004 /* Release target */,
-      );
-      defaultConfigurationIsVisible = 0;
-      defaultConfigurationName = Release;
-    };
-    A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */ = {
-      isa = XCConfigurationList;
-      buildConfigurations = (
-        AB0000000000000000000005 /* Debug iOS target */,
-        AB0000000000000000000006 /* Release iOS target */,
-      );
-      defaultConfigurationIsVisible = 0;
-      defaultConfigurationName = Release;
-    };
+		A90000000000000000000001 /* Build configuration list for PBXProject "Markwise" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000001 /* Debug */,
+				AB0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A90000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkwiseMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000003 /* Debug */,
+				AB0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A90000000000000000000003 /* Build configuration list for PBXNativeTarget "MarkwiseiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000005 /* Debug */,
+				AB0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
-  };
-  rootObject = AA0000000000000000000001 /* Project object */;
+
+/* Begin XCLocalSwiftPackageReference section */
+		AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MarkwiseCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AC0000000000000000000001 /* MarkwiseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
+			productName = MarkwiseCore;
+		};
+		AC0000000000000000000002 /* MarkwiseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/MarkwiseCore" */;
+			productName = MarkwiseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA0000000000000000000001 /* Project object */;
 }
