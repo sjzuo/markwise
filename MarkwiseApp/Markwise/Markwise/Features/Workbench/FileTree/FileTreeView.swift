@@ -82,6 +82,11 @@ struct FileTreeView: View {
                     commitEditing()
                 }
             }
+            .onChange(of: newlyCreatedDocumentID) { _, documentID in
+                guard let documentID,
+                      let document = snapshot.documents.first(where: { $0.id == documentID }) else { return }
+                beginEditing(document)
+            }
 
             Spacer(minLength: 0)
 
