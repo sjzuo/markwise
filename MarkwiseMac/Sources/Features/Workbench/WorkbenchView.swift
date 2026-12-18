@@ -74,7 +74,7 @@ struct WorkbenchView: View {
 
             Group {
                 if let document = model.selectedDocument {
-                    EditorHostView(document: document, repository: model.documentRepository)
+                    EditorHostView(document: document, repository: model.activeDocumentRepository)
                 } else {
                     WorkbenchEmptyDocumentView(onCreateDocument: {
                         Task { await model.createDocument() }
