@@ -290,9 +290,11 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 || !fileManager.fileExists(atPath: target.path) else {
             throw DocumentRepositoryError.duplicateName
         }
-        try fileManager.moveItem(at: source, to: target)
-        remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
-        try ensureIndexIsSaved()
+        if source.standardizedFileURL != target.standardizedFileURL {
+            try fileManager.moveItem(at: source, to: target)
+            remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
+            try ensureIndexIsSaved()
+        }
         return DocumentFolder(id: folder.id, libraryID: libraryID, parentID: folder.parentID, name: target.lastPathComponent)
     }
 
