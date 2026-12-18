@@ -52,6 +52,33 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         }
     }
 
+    func renameDocument(id: DocumentID, libraryID: UUID, to title: String) async throws -> MarkwiseDocument {
+        guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
+            throw DocumentRepositoryError.notFound
+        }
+        let normalized = try DocumentNameValidator.normalized(title)
+        let siblings = try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        guard !siblings.contains(where: {
+            $0.id != id.rawValue
+                && !$0.isTrashed
+                && $0.folderID == record.folderID
+                && $0.title.localizedCaseInsensitiveCompare(normalized) == .orderedSame
+        }) else {
+            throw DocumentRepositoryError.duplicateName
+        }
+
+        record.title = normalized
+        record.searchText = [normalized, record.body].joined(separator: "\\n")
+        record.updatedAt = .now
+        try saveContext()
+        guard let updated = record.value() else {
+            throw DocumentRepositoryError.notFound
+        }
+        return updated
+    }
+
     func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument {
         guard let record = try documentRecord(id: document.id.rawValue, libraryID: document.libraryID) else {
             throw DocumentRepositoryError.notFound
@@ -158,8 +185,18 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         guard let record = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
             throw DocumentRepositoryError.notFound
         }
-        let normalized = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !normalized.isEmpty else { throw DocumentRepositoryError.duplicateName }
+        let normalized = try DocumentNameValidator.normalized(name)
+        let siblings = try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        guard !siblings.contains(where: {
+            $0.id != id.rawValue
+                && !$0.isTrashed
+                && $0.parentID == record.parentID
+                && $0.name.localizedCaseInsensitiveCompare(normalized) == .orderedSame
+        }) else {
+            throw DocumentRepositoryError.duplicateName
+        }
         record.name = normalized
         record.updatedAt = .now
         try saveContext()
