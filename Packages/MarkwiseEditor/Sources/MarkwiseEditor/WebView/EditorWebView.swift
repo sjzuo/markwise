@@ -46,7 +46,7 @@ private enum EditorWebViewFactory {
 
         let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
         configuration.userContentController.addScriptMessageHandler(
-            bridge,
+            WeakEditorScriptMessageHandler(bridge),
             contentWorld: .page,
             name: EditorBridge.channelName
         )
