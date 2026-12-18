@@ -44,7 +44,9 @@ const extensions: Extension[] = [
     codeBlocks,
     headingGutterExtension,
     EditorView.updateListener.of(update => {
-      contentSync.onUpdate(update);
+      // Never persist the transient connection placeholder, even if a future
+      // history regression accidentally makes it reachable after document load.
+      if (update.state.doc.toString() !== initialDocument) contentSync.onUpdate(update);
       if ((update.docChanged || update.selectionSet) && activeDocumentId) scheduleMetrics();
       if (activeDocumentId && (update.docChanged ||
         JSON.stringify(getPersistedFoldState(update.startState)) !==
@@ -152,7 +154,11 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
   },
 });
 
-const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()).catch(() => undefined);
+const commitCurrentDocument = () => {
+  const text = view.state.doc.toString();
+  if (text === initialDocument) return Promise.resolve();
+  return contentSync.commit(text).catch(() => undefined);
+};
 
 window.addEventListener("blur", commitCurrentDocument);
 view.dom.addEventListener("blur", commitCurrentDocument, true);
