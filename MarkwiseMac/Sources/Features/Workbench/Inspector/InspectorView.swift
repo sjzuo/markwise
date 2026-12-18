@@ -57,7 +57,7 @@ struct InspectorView: View {
                     .foregroundStyle(palette.mutedInk)
                     .padding(.horizontal, 16)
             } else {
-                ForEach(Array(headings.enumerated()), id: \.offset) { _, item in
+                ForEach(headings.indices, id: \.self) { index in\n                    let item = headings[index]
                     HStack(spacing: 8) {
                         Text("H\(item.level)")
                             .font(.system(size: 9, weight: .medium, design: .monospaced))
