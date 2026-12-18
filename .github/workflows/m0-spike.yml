@@ -77,3 +77,27 @@ jobs:
           test -f "$MAC_APP_PATH/Contents/Resources/editor-dist/index.html"
           test -d "$IOS_APP_PATH"
           test -f "$IOS_APP_PATH/Info.plist"
+
+
+      # The replacement app project lives separately from the reusable Swift package.
+      # Build it explicitly so the CI result covers the project that will become primary.
+      - name: Validate replacement Xcode project
+        run: xcodebuild -list -project MarkwiseApp/Markwise/Markwise.xcodeproj
+
+      - name: Resolve replacement project package dependencies
+        run: xcodebuild -resolvePackageDependencies -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise
+
+      - name: Build replacement macOS application
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/ReplacementMac ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build replacement iOS/iPadOS application
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/ReplacementiOS CODE_SIGNING_ALLOWED=NO build
+
+      - name: Verify replacement app products
+        run: |
+          MAC_APP_PATH=".build/ReplacementMac/Build/Products/Debug/Markwise.app"
+          IOS_APP_PATH=".build/ReplacementiOS/Build/Products/Debug-iphonesimulator/Markwise.app"
+          test -d "$MAC_APP_PATH"
+          test -x "$MAC_APP_PATH/Contents/MacOS/Markwise"
+          test -d "$IOS_APP_PATH"
+          test -f "$IOS_APP_PATH/Info.plist"
