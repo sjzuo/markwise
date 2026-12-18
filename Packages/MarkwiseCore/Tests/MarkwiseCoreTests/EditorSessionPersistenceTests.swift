@@ -138,8 +138,8 @@ final class EditorSessionPersistenceTests: XCTestCase {
         let initial = MarkwiseDocument(
             libraryID: UUID(),
             body: "你好",
-            contentRevision: 8,
             updatedAt: originalDate,
+            contentRevision: 8,
             wordCount: 2,
             lineCount: 1
         )
