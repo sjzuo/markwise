@@ -127,6 +127,7 @@ private final class LibraryRepositoryStub: LibraryRepository, @unchecked Sendabl
 
     func fetchLibraries() async throws -> [Library] { libraries }
     func insert(_ library: Library) async throws {}
+    func update(_ library: Library) async throws {}
 }
 
 private final class DocumentRepositoryStub: DocumentRepository, @unchecked Sendable {
