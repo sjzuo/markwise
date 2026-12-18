@@ -171,8 +171,21 @@ final class SwiftDataDocumentRepository: DocumentRepository {
             throw DocumentRepositoryError.duplicateName
         }
         try validateParent(folder.parentID, libraryID: folder.libraryID)
+        let normalizedName = try DocumentNameValidator.normalized(folder.name)
+        let siblings = try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.libraryID == folder.libraryID }
+        ))
+        guard !siblings.contains(where: {
+            !$0.isTrashed
+                && $0.parentID == folder.parentID?.rawValue
+                && $0.name.localizedCaseInsensitiveCompare(normalizedName) == .orderedSame
+        }) else {
+            throw DocumentRepositoryError.duplicateName
+        }
+        var normalizedFolder = folder
+        normalizedFolder.name = normalizedName
         do {
-            context.insert(FolderRecord(folder: folder))
+            context.insert(FolderRecord(folder: normalizedFolder))
             try context.save()
             return folder
         } catch {
