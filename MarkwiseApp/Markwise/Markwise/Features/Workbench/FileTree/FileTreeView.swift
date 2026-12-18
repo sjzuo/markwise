@@ -11,7 +11,7 @@ struct FileTreeView: View {
     let onRenameDocument: (MarkwiseDocument, String) async throws -> Void
     let onRenameFolder: (DocumentFolder, String) async throws -> Void
 
-    @Environment(\\.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var isNameFieldFocused: Bool
     @State private var editingTarget: EditingTarget?
     @State private var draftName = ""
@@ -45,9 +45,10 @@ struct FileTreeView: View {
                         Task { await createFolder(in: nil) }
                     }
                 } label: {
-                    Label("新建", systemImage: "plus")
+                    Image(systemName: "plus")
                 }
                 .menuStyle(.borderlessButton)
+                .help("新建文稿或文件夹")
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(palette.secondaryInk)
                 Spacer(minLength: 0)
@@ -58,11 +59,11 @@ struct FileTreeView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 3) {
-                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \\.id) { folder in
+                    ForEach(snapshot.folders.sorted { $0.sortIndex < $1.sortIndex }, id: \.id) { folder in
                         folderRow(folder)
                     }
 
-                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \\.id) { document in
+                    ForEach(snapshot.documents.sorted { $0.updatedAt > $1.updatedAt }, id: \.id) { document in
                         documentRow(document)
                     }
 
@@ -244,7 +245,7 @@ struct FileTreeView: View {
         if let error = error as? DocumentNameValidationError {
             switch error {
             case .emptyName: return "名称不能为空。"
-            case .invalidName: return "名称不能包含斜杠或控制字符。"
+            case .invalidName: return "名称不能包含斜杠、冒号或控制字符。"
             }
         }
         if let error = error as? DocumentRepositoryError {
