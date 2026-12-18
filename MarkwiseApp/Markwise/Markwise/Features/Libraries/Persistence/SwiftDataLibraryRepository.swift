@@ -26,6 +26,29 @@ final class SwiftDataLibraryRepository: LibraryRepository {
         }
 
         context.insert(LibraryRecord(library: library))
+        try saveContext()
+    }
+
+    func update(_ library: Library) async throws {
+        let records = try context.fetch(FetchDescriptor<LibraryRecord>())
+        guard let record = records.first(where: { $0.id == library.id.rawValue }) else {
+            throw LibraryManagementError.notFound
+        }
+        guard !records.contains(where: {
+            $0.id != library.id.rawValue
+                && $0.name.localizedCaseInsensitiveCompare(library.name) == .orderedSame
+        }) else {
+            throw LibraryCreationError.duplicateName
+        }
+
+        record.name = library.name
+        record.updatedAt = library.updatedAt
+        record.rootBookmark = library.rootBookmark
+        record.displayPath = library.displayPath
+        try saveContext()
+    }
+
+    private func saveContext() throws {
         do {
             try context.save()
         } catch {
