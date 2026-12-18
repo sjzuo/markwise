@@ -80,6 +80,25 @@ final class EditorSessionCoordinator {
         return ["ok": true, "contentRevision": appliedRevision(update)]
     }
 
+    func applyMetrics(_ payload: [String: Any]) async throws -> [String: Any] {
+        let metrics = try decode(EditorMetrics.self, from: payload)
+        if let persistence {
+            do {
+                try await persistence.apply(metrics: metrics)
+            } catch {
+                throw mapPersistenceError(error)
+            }
+        } else if var session = inMemorySession {
+            guard session.apply(metrics: metrics) else {
+                throw BridgePayloadError.invalidPayload
+            }
+            inMemorySession = session
+        } else {
+            throw BridgePayloadError.persistence
+        }
+        return ["ok": true]
+    }
+
     private func appliedRevision(_ update: EditorSessionUpdate) -> Int {
         guard case let .applied(contentRevision) = update else { return 0 }
         return contentRevision
