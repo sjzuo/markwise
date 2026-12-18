@@ -19,6 +19,7 @@ final class WorkbenchViewModel {
     private(set) var state: State = .loading
     private(set) var snapshot: WorkbenchSnapshot?
     private(set) var selectedDocument: MarkwiseDocument?
+    private(set) var newlyCreatedDocumentID: DocumentID?
 
     let libraryRepository: SwiftDataLibraryRepository
     private let databaseDocumentRepository: SwiftDataDocumentRepository
@@ -83,6 +84,7 @@ final class WorkbenchViewModel {
         )
         try await refreshSnapshot(for: library)
         selectedDocument = snapshot?.documents.first { $0.id == document.id } ?? document
+        newlyCreatedDocumentID = document.id
         return document
     }
 
