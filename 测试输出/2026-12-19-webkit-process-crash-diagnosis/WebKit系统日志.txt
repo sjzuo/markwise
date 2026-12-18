@@ -1,0 +1,77 @@
+# WebKit 系统日志（按时间窗采集）
+
+采集环境：macOS 27.2.1 (26B131)，2026-12-19 07:41–07:53（UTC+8）
+
+## 一、正式 App（pid 7961 / 8753）崩溃记录
+```
+2026-12-19 07:41:34.452084+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x1230d4200 - GPUProcessProxy::didClose:
+2026-12-19 07:41:34.452177+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x123088680 - [PID=8103] WebProcessProxy::didClose: (web process 8103 crash)
+2026-12-19 07:41:34.452200+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x123088680 - [PID=8103] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-19 07:41:34.452310+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x764aab8018 - [pageProxyID=8, webPageID=9, PID=8103] WebPageProxy::processDidTerminate: (pid 8103), reason=Crash
+2026-12-19 07:41:34.454134+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x123134180 - NetworkProcessProxy::didClose (Network Process 8105 crash)
+2026-12-19 07:41:34.464034+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x123088c40 - [PID=8106] WebProcessProxy::didClose: (web process 0 crash)
+2026-12-19 07:41:34.464038+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x123088c40 - [PID=8106] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-19 07:41:34.464139+0800 0x2505e51  Error       0x0                  7961   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x764aab8018 - [pageProxyID=8, webPageID=9, PID=8106] WebPageProxy::processDidTerminate: (pid 8106), reason=Crash
+---
+2026-12-19 07:44:16.310945+0800 0x2507035  Error       0x0                  8753   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x135088c40 - [PID=8808] WebProcessProxy::didClose: (web process 8808 crash)
+2026-12-19 07:44:16.311414+0800 0x2507035  Error       0x0                  8753   0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x7b06efc018 - [pageProxyID=8, webPageID=9, PID=8808] WebPageProxy::tryReloadAfterProcessTermination: process crashed and the client did not handle it, not reloading the page because we reached the maximum number of attempts
+```
+
+## 二、最小程序 DiagSB（沙盒，无 network.client）
+```
+2026-12-19 07:49:34.674724+0800 0x2508653  Default     0x0                  9747   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11c0dc200 - GPUProcessProxy::didFinishLaunching:
+2026-12-19 07:49:34.674786+0800 0x2508653  Default     0x0                  9747   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11c07c680 - [PID=0] WebProcessProxy::didFinishLaunching:
+2026-12-19 07:49:34.674786+0800 0x2508653  Error       0x0                  9747   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11c07c680 - [PID=0] WebProcessProxy::didFinishLaunching: Invalid connection identifier (web process failed to launch)
+2026-12-19 07:49:34.674787+0800 0x2508653  Error       0x0                  9747   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11c07c680 - [PID=0] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-19 07:49:34.674799+0800 0x2508653  Error       0x0                  9747   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x1032c1388 - [pageProxyID=5, webPageID=6, PID=0] WebPageProxy::processDidTerminate: (pid 0), reason=Crash
+2026-12-19 07:49:44.231541+0800 0x2508810  Default     0x0                  9826   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a0d8200 - GPUProcessProxy::didFinishLaunching:
+2026-12-19 07:49:44.231613+0800 0x2508810  Default     0x0                  9826   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a07c680 - [PID=0] WebProcessProxy::didFinishLaunching:
+2026-12-19 07:49:44.231614+0800 0x2508810  Error       0x0                  9826   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a07c680 - [PID=0] WebProcessProxy::didFinishLaunching: Invalid connection identifier (web process failed to launch)
+2026-12-19 07:49:44.231614+0800 0x2508810  Error       0x0                  9826   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a07c680 - [PID=0] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-19 07:49:44.231626+0800 0x2508810  Error       0x0                  9826   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x10108d388 - [pageProxyID=5, webPageID=6, PID=0] WebPageProxy::processDidTerminate: (pid 0), reason=Crash
+2026-12-19 07:49:44.731055+0800 0x25088a0  Default     0x0                  9834   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a0c4200 - GPUProcessProxy::didFinishLaunching:
+2026-12-19 07:49:44.732055+0800 0x25088a0  Default     0x0                  9834   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a080680 - [PID=9837] WebProcessProxy::didFinishLaunching:
+2026-12-19 07:49:44.753376+0800 0x25088a0  Default     0x0                  9834   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a0fc400 - NetworkProcessProxy::didFinishLaunching
+2026-12-19 07:49:47.481098+0800 0x2508963  Default     0x0                  9849   0    Diag: (WebKit) [com.apple.WebKit:Process] 0x11a0dc200 - GPUProcessProxy::didFinishLaunching:
+```
+
+## 三、DiagSB 进程侧回调（程序自身日志）
+```
+[1797637862.085209] START mode=html pid=10445
+[1797637862.126538] WEBPROCESS TERMINATED (webContentProcessDidTerminate)
+[1797637862.126565] RESULT mode=html WEBCONTENT_CRASH
+```
+
+## 四、DiagSBnet（沙盒 + network.client）成功记录
+```
+[1797637888.851791] NAV didStartProvisional
+[1797637888.851999] SCHEME 200 index.html 509B text/html
+[1797637888.852541] NAV didCommit
+[1797637888.853323] SCHEME 200 assets/index-Dh2XSDct.js 532016B text/javascript
+[1797637888.8534532] SCHEME 200 assets/index-BiRwFvq1.css 6489B text/css
+[1797637888.854214] NAV didFinish
+[1797637888.8584762] JS eval result: Optional(JS_OK title=Markwise Editor text=) error: nil
+[1797637890.989653] RESULT mode=scheme-dist NAV_FINISHED
+```
+
+## 五、正式 App 诊断副本（pid 10844，仅补 network.client）成功记录
+```
+2026-12-19 07:52:08.339181+0800 0x250a058  Default     0x0                  10844  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x79c4bf4018 - [pageProxyID=8, webPageID=9, PID=0] WebPageProxy::loadRequest:
+2026-12-19 07:52:08.482810+0800 0x250a058  Default     0x0                  10844  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[10911] 0x104a68ee8 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 11 for the '<private>' scheme
+2026-12-19 07:52:08.482820+0800 0x250a058  Default     0x0                  10844  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[10911] 0x104a68ee8 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 4 for the '<private>' scheme
+2026-12-19 07:52:08.483972+0800 0x250a058  Default     0x0                  10844  0    Markwise: (WebKit) [com.apple.WebKit:Loading] WebContent[10911] [webPageID=9] WebPage::loadRequest: navigationID=15, shouldTreatAsContinuingLoad=0, lastNavigationWasAppInitiated=1, existingNetworkResourceLoadIdentifierToResume=0
+2026-12-19 07:52:08.559249+0800 0x250a058  Default     0x0                  10844  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x79c4bf4018 - [pageProxyID=8, webPageID=9, PID=10911] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+```
+
+## 六、崩溃报告（DiagnosticReports）
+- 本轮时间窗内 ~/Library/Logs/DiagnosticReports 未新增 Markwise / com.apple.WebKit.WebContent 的 .ips
+- /Library/Logs/DiagnosticReports 最近一份相关文件为 07:16 的 com.apple.WebKit.WebContent_2026-12-19-071625_sjzuodeMac-mini.cpu_resource.diag（旧构建时期）
+- 因此拿不到 WebContent 崩溃异常签名，只能确认 WebProcessProxy 判定 reason=Crash
+
+## 七、RunningBoard / 断言失败（崩溃后的伴随信息）
+```
+2026-12-19 07:49:34.496822+0800 0x2508653  Default     0x0                  9747   0    Diag: (RunningBoardServices) [com.apple.runningboard:connection] Initializing connection
+2026-12-19 07:49:34.496836+0800 0x2508653  Default     0x0                  9747   0    Diag: (RunningBoardServices) [com.apple.runningboard:process] Removing all cached process handles
+2026-12-19 07:49:34.496843+0800 0x2508666  Default     0x0                  9747   0    Diag: (RunningBoardServices) [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-19 07:49:34.496844+0800 0x2508666  Default     0x0                  9747   0    Diag: (RunningBoardServices) [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+```

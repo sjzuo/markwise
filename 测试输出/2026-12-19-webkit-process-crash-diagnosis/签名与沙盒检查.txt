@@ -1,0 +1,65 @@
+# 签名与沙盒检查
+
+## 一、正式 App（构建产物，未改动）
+```
+=== official app entitlements
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.files.user-selected.read-write
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.get-task-allow
+	[Value]
+		[Bool] true
+```
+Executable=/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise
+Identifier=com.markwise.Markwise
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=449 flags=0x10000(runtime) hashes=3+7 location=embedded
+Signature size=4785
+Signed Time=Dec 19, 2026 at 07:40:36
+Info.plist entries=23
+TeamIdentifier=6U95EEA546
+
+## 二、Info.plist 关键键（正式 App）
+  "CFBundleExecutable" => "Markwise"
+  "CFBundleIdentifier" => "com.markwise.Markwise"
+  "DTPlatformVersion" => "27.2"
+  "DTXcode" => "2720"
+  "DTXcodeBuild" => "27B52"
+  "LSMinimumSystemVersion" => "27.0"
+
+## 三、最小诊断程序签名变体
+
+| 变体 | Entitlements | 沙盒 | Runtime |
+|---|---|---|---|
+| DiagSB | app-sandbox, files.user-selected.read-write, get-task-allow | 开 | 开 |
+| DiagSBnet | 同上 + com.apple.security.network.client | 开 | 开 |
+| DiagNoSB | 无 | 关 | 开 |
+| DiagAdhoc | 无 | 关 | 关 |
+
+## 四、诊断副本（正式 App 的 /tmp 拷贝，仅补一个 entitlement，已删除）
+```
+=== copy entitlements
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.files.user-selected.read-write
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.get-task-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+```
+
+## 五、结论
+1. 正式 App 的 entitlements 只有三项：app-sandbox、files.user-selected.read-write、get-task-allow；**没有 com.apple.security.network.client**。
+2. 签名启用 Hardened Runtime（flags=0x10000(runtime)），TeamIdentifier 6U95EEA546，与诊断程序同一证书体系。
+3. 最小程序对照实验显示：沙盒 + 无 network.client → WebContent 崩溃；补上 network.client → 全部通过；关闭沙盒 → 也通过。
+4. 因此该 entitlement 缺失是当前唯一被实验证实的必要条件（不是相关性推测）。

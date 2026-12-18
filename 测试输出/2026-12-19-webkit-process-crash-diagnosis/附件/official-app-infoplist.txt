@@ -1,0 +1,37 @@
+=== info plist keys
+{
+  "BuildMachineOSBuild" => "26B131"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleExecutable" => "Markwise"
+  "CFBundleIdentifier" => "com.markwise.Markwise"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Markwise"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "26B118"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "27.2"
+  "DTSDKBuild" => "26B118"
+  "DTSDKName" => "macosx27.2"
+  "DTXcode" => "2720"
+  "DTXcodeBuild" => "27B52"
+  "LSMinimumSystemVersion" => "27.0"
+  "UIApplicationSupportsIndirectInputEvents" => false
+  "UIStatusBarStyle" => ""
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationPortraitUpsideDown"
+    2 => "UIInterfaceOrientationLandscapeLeft"
+    3 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UISupportedInterfaceOrientations~iphone" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationLandscapeRight"
+  ]
+}
