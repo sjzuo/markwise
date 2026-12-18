@@ -40,7 +40,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
 
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
         guard libraryID == access.libraryID.rawValue else { throw DocumentRepositoryError.libraryMismatch }
-        return try fetchDocuments(libraryID: libraryID, includingTrashed: true)
+        return try await fetchDocuments(libraryID: libraryID, includingTrashed: true)
             .first { $0.id == id }
     }
 
