@@ -73,36 +73,97 @@ final class WorkbenchViewModel {
         selectedDocument = document
     }
 
-    func createDocument() async {
-        guard let library = snapshot?.activeLibrary else { return }
-        do {
-            let document: MarkwiseDocument
-            if library.storageKind == .database {
-                document = try await documentCreationService.createDocument(in: library.id.rawValue)
-            } else {
-                document = try await activeDocumentRepository.createDocument(
-                    MarkwiseDocument(libraryID: library.id.rawValue)
-                )
-            }
-            let documents = try await activeDocumentRepository.fetchDocuments(
-                libraryID: library.id.rawValue,
-                includingTrashed: false
-            )
-            let folders = try await activeDocumentRepository.fetchFolders(
-                libraryID: library.id.rawValue,
-                includingTrashed: false
-            )
-            let refreshed = try WorkbenchSnapshot(
-                libraries: snapshot?.libraries ?? [library],
-                activeLibrary: library,
-                folders: folders,
-                documents: documents
-            )
-            snapshot = refreshed
-            selectDocument(document)
-        } catch {
-            state = .failed(error.localizedDescription)
+    func createDocument(in folderID: FolderID? = nil) async throws -> MarkwiseDocument {
+        guard let library = snapshot?.activeLibrary else {
+            throw DocumentRepositoryError.notFound
         }
+        let document = try await CreateDocument(repository: activeDocumentRepository).execute(
+            libraryID: library.id.rawValue,
+            folderID: folderID
+        )
+        try await refreshSnapshot(for: library)
+        selectedDocument = snapshot?.documents.first { $0.id == document.id } ?? document
+        return document
+    }
+
+    func createFolder(in parentID: FolderID? = nil) async throws -> DocumentFolder {
+        guard let library = snapshot?.activeLibrary else {
+            throw DocumentRepositoryError.notFound
+        }
+        let existing = try await activeDocumentRepository.fetchFolders(
+            libraryID: library.id.rawValue,
+            includingTrashed: false
+        )
+        let baseName = parentID == nil ? "新建文件夹" : "新建子文件夹"
+        var candidate = baseName
+        var suffix = 2
+        let siblingNames = existing.filter { $0.parentID == parentID }.map(\\.name)
+        while DocumentNameValidator.conflicts(candidate, with: siblingNames) {
+            candidate = "\\(baseName) \\(suffix)"
+            suffix += 1
+        }
+        let folder = try await activeDocumentRepository.createFolder(
+            DocumentFolder(libraryID: library.id.rawValue, parentID: parentID, name: candidate)
+        )
+        try await refreshSnapshot(for: library)
+        return folder
+    }
+
+    func renameLibrary(_ library: Library, to name: String) async throws {
+        let updated = try await RenameLibrary(repository: libraryRepository).execute(
+            id: library.id,
+            name: name
+        )
+        guard let current = snapshot else { return }
+        let libraries = try await libraryRepository.fetchLibraries()
+        let active = current.activeLibrary.id == updated.id ? updated : current.activeLibrary
+        snapshot = try WorkbenchSnapshot(
+            libraries: libraries,
+            activeLibrary: active,
+            folders: current.folders,
+            documents: current.documents
+        )
+    }
+
+    func renameDocument(_ document: MarkwiseDocument, to title: String) async throws {
+        let updated = try await activeDocumentRepository.renameDocument(
+            id: document.id,
+            libraryID: document.libraryID,
+            to: title
+        )
+        guard let library = snapshot?.activeLibrary else { return }
+        try await refreshSnapshot(for: library)
+        if selectedDocument?.id == updated.id {
+            selectedDocument = snapshot?.documents.first { $0.id == updated.id } ?? updated
+        }
+    }
+
+    func renameFolder(_ folder: DocumentFolder, to name: String) async throws {
+        _ = try await activeDocumentRepository.renameFolder(
+            id: folder.id,
+            libraryID: folder.libraryID,
+            to: name
+        )
+        guard let library = snapshot?.activeLibrary else { return }
+        try await refreshSnapshot(for: library)
+    }
+
+    private func refreshSnapshot(for library: Library) async throws {
+        let libraries = try await libraryRepository.fetchLibraries()
+        let folders = try await activeDocumentRepository.fetchFolders(
+            libraryID: library.id.rawValue,
+            includingTrashed: false
+        )
+        let documents = try await activeDocumentRepository.fetchDocuments(
+            libraryID: library.id.rawValue,
+            includingTrashed: false
+        )
+        snapshot = try WorkbenchSnapshot(
+            libraries: libraries,
+            activeLibrary: library,
+            folders: folders,
+            documents: documents
+        )
     }
 
     private func loadLibrary(preferredID: LibraryID?) async {
