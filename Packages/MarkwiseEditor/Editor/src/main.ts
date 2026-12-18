@@ -28,6 +28,7 @@ const initialDocument = "# 正在连接文档…";
 
 const readOnlyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
+let isDocumentLoaded = false;
 let baseVersion = 0;
 const contentSync = createContentChangeHandler(
   () => ({ documentId: activeDocumentId, baseVersion }),
@@ -136,6 +137,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
         : {}),
     });
     activeDocumentId = loaded.documentId;
+    isDocumentLoaded = true;
     lastFoldPayload = "";
     baseVersion = loaded.version;
     contentSync.setBaseText(loaded.text);
@@ -171,12 +173,29 @@ window.addEventListener("keydown", event => {
 
 const bootDocumentID = window.__MARKWISE_BOOT__?.docId;
 if (bootDocumentID) {
-  void sendNativeEvent("editor.ready", {
-    protocolVersion: 1,
-    engineVersion: "codemirror-6",
-    capabilities: ["livePreview", "fold", "codeHighlight", "taskList"],
-    docId: bootDocumentID,
-  }).catch(() => undefined);
+  const announceReady = () => {
+    void sendNativeEvent("editor.ready", {
+      protocolVersion: 1,
+      engineVersion: "codemirror-6",
+      capabilities: ["livePreview", "fold", "codeHighlight", "taskList"],
+      docId: bootDocumentID,
+    }).catch(() => undefined);
+  };
+
+  // Native doc.load can fail transiently. Retry the ready handshake until the
+  // real document has been applied; never unlock the placeholder in the meantime.
+  announceReady();
+  const readyRetryTimer = window.setInterval(() => {
+    if (isDocumentLoaded) {
+      window.clearInterval(readyRetryTimer);
+      return;
+    }
+    announceReady();
+  }, 1000);
+
+  window.addEventListener("beforeunload", () => {
+    window.clearInterval(readyRetryTimer);
+  }, { once: true });
 }
 
 window.addEventListener("beforeunload", () => {

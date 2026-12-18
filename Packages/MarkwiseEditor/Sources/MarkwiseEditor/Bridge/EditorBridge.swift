@@ -245,8 +245,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
             }
 
             if channel == "editor.ready" {
-                guard !isReady,
-                      let protocolVersion = payload["protocolVersion"] as? Int,
+                guard let protocolVersion = payload["protocolVersion"] as? Int,
                       protocolVersion == 1,
                       let engineVersion = payload["engineVersion"] as? String,
                       !engineVersion.isEmpty,
@@ -255,6 +254,13 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                       let docId = payload["docId"] as? String,
                       docId == sessionCoordinator.documentID else {
                     replyHandler(nil, "BAD_REQUEST")
+                    return
+                }
+
+                // A retry may arrive while initialization is already running.
+                // Acknowledge it without starting a second concurrent doc.load.
+                guard !isReady && !isInitializing else {
+                    replyHandler(["ok": true], nil)
                     return
                 }
 
@@ -274,7 +280,12 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                         self.isInitializing = false
                         self.flushQueue()
                     } catch {
-                        // Keep queued commands blocked; a subsequent editor.ready can retry doc.load.
+                        NSLog(
+                            "[MarkwiseEditor] doc.load failed for %@: %@",
+                            self.sessionCoordinator.documentID,
+                            String(describing: error)
+                        )
+                        // Keep queued commands blocked; the web editor retries editor.ready.
                         self.isReady = false
                         self.isInitializing = false
                     }
