@@ -41,7 +41,9 @@
         {
           "package": "MarkwiseCore",
           "product-name": "MarkwiseCore",
-          "build-phase": "frameworks",
+          "build-phase": {
+            "build-phase": "frameworks",
+          },
         },
       ],
       "build-settings": {
