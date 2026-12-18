@@ -50,6 +50,22 @@ public struct EditorContentCommit: Codable, Hashable, Sendable {
     }
 }
 
+public struct EditorMetrics: Codable, Hashable, Sendable {
+    public let words: Int
+    public let chars: Int
+    public let lines: Int
+    public let readingMinutes: Int
+    public let cursorLine: Int
+
+    public init(words: Int, chars: Int, lines: Int, readingMinutes: Int, cursorLine: Int) {
+        self.words = words
+        self.chars = chars
+        self.lines = lines
+        self.readingMinutes = readingMinutes
+        self.cursorLine = cursorLine
+    }
+}
+
 public enum EditorSessionUpdate: Equatable, Sendable {
     case applied(contentRevision: Int)
     case documentMismatch
@@ -63,8 +79,21 @@ public enum EditorSessionUpdate: Equatable, Sendable {
 public struct EditorSession: Sendable {
     public private(set) var snapshot: EditorDocumentSnapshot
 
-    public init(snapshot: EditorDocumentSnapshot) {
+    public init(snapshot: EditorDocumentSnapshot, metrics: EditorMetrics = EditorMetrics(
+        words: 0, chars: 0, lines: 1, readingMinutes: 0, cursorLine: 1
+    )) {
         self.snapshot = snapshot
+        self.metrics = metrics
+    }
+
+    /// Metrics are editor-authored derived data; native code validates and stores
+    /// them but never recalculates the product's language-specific word count.
+    @discardableResult
+    public mutating func apply(metrics: EditorMetrics) -> Bool {
+        guard metrics.words >= 0, metrics.chars >= 0, metrics.lines >= 1,
+              metrics.readingMinutes >= 0, metrics.cursorLine >= 1 else { return false }
+        self.metrics = metrics
+        return true
     }
 
     /// Applies CodeMirror UTF-16 offsets against the exact document revision
