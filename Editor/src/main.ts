@@ -7,7 +7,7 @@ import "./style.css";
 import { livePreview } from "./livePreview";
 import { taskList } from "./taskList";
 import { codeBlocks } from "./codeBlocks";
-import { headingGutterExtension, restoreFoldState } from "./headingGutter";
+import { getPersistedFoldState, headingGutterExtension, restoreFoldState } from "./headingGutter";
 import { installNativeBridge } from "./bridge/router";
 import { registerEditorBridgeHandlers } from "./bridge/editorHandlers";
 import { applyDocumentLoad, createContentChangeHandler, resolveDocumentCursorOffset } from "./bridge/contentSync";
@@ -57,6 +57,11 @@ const state = EditorState.create({
     EditorView.updateListener.of(update => {
       contentSync.onUpdate(update);
       if ((update.docChanged || update.selectionSet) && activeDocumentId) scheduleMetrics();
+      if (activeDocumentId && (update.docChanged ||
+        JSON.stringify(getPersistedFoldState(update.startState)) !==
+        JSON.stringify(getPersistedFoldState(update.state)))) {
+        scheduleFoldPersistence();
+      }
     }),
     keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
@@ -80,6 +85,20 @@ const state = EditorState.create({
 });
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
+let foldsTimer: ReturnType<typeof setTimeout> | undefined;
+function scheduleFoldPersistence() {
+  if (foldsTimer) clearTimeout(foldsTimer);
+  foldsTimer = setTimeout(() => {
+    foldsTimer = undefined;
+    const docId = activeDocumentId;
+    if (!docId) return;
+    void sendNativeEvent("fold.change", {
+      docId,
+      folds: getPersistedFoldState(view.state),
+    }).catch(() => undefined);
+  }, 300);
+}
+
 function scheduleMetrics() {
   if (metricsTimer) clearTimeout(metricsTimer);
   metricsTimer = setTimeout(() => {
@@ -158,6 +177,7 @@ if (bootDocumentID) {
 
 window.addEventListener("beforeunload", () => {
   if (metricsTimer) clearTimeout(metricsTimer);
+  if (foldsTimer) clearTimeout(foldsTimer);
   unregisterNativeHandlers();
   view.dom.removeEventListener("blur", commitCurrentDocument, true);
   view.destroy();
