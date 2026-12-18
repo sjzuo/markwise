@@ -51,6 +51,56 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(saved.lastSyncedRevision, 3)
     }
 
+    func testCancelledQueuedCommitDoesNotMutateDocument() async throws {
+        let initial = MarkwiseDocument(libraryID: UUID(), body: "初始", contentRevision: 4)
+        let repository = InMemoryDocumentRepository(document: initial, blocksFirstSave: true)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+        let documentID = initial.id.rawValue.uuidString
+
+        let first = Task {
+            try await persistence.apply(EditorContentCommit(
+                docId: documentID,
+                baseVersion: 4,
+                text: "第一版"
+            ))
+        }
+        await repository.waitUntilFirstSaveStarts()
+
+        let cancelled = Task {
+            try await persistence.apply(EditorContentCommit(
+                docId: documentID,
+                baseVersion: 5,
+                text: "不应写入"
+            ))
+        }
+
+        var queued = 0
+        for _ in 0..<10_000 {
+            queued = await persistence.queuedMutationCountForTesting()
+            if queued == 1 { break }
+            await Task.yield()
+        }
+        XCTAssertEqual(queued, 1)
+
+        cancelled.cancel()
+        do {
+            _ = try await cancelled.value
+            XCTFail("Expected the queued mutation to be cancelled.")
+        } catch is CancellationError {
+            // Expected: cancelled waiters are removed before they acquire the writer.
+        }
+
+        await repository.releaseFirstSave()
+        _ = try await first.value
+
+        let snapshot = await persistence.snapshot()
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(snapshot.text, "第一版")
+        XCTAssertEqual(snapshot.contentRevision, 5)
+        XCTAssertEqual(saved.body, "第一版")
+        XCTAssertEqual(saved.contentRevision, 5)
+    }
+
     func testIncrementalChangePersistsValidatedUTF16Patch() async throws {
         let fold = DocumentFoldState(stableID: "heading-1", headingLevel: 2, isFolded: true)
         let initial = MarkwiseDocument(
