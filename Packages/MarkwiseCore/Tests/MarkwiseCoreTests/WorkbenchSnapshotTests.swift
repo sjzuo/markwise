@@ -83,7 +83,10 @@ final class WorkbenchSnapshotTests: XCTestCase {
         )
         let loader = LoadWorkbench(
             libraryRepository: LibraryRepositoryStub(libraries: [selected]),
-            documentRepository: DocumentRepositoryStub(\n                documents: [otherLibraryDocument],\n                ignoresLibraryScope: true\n            )
+            documentRepository: DocumentRepositoryStub(
+                documents: [otherLibraryDocument],
+                ignoresLibraryScope: true
+            )
         )
 
         do {
@@ -130,13 +133,16 @@ private final class DocumentRepositoryStub: DocumentRepository, @unchecked Senda
     let folders: [DocumentFolder]
     let documents: [MarkwiseDocument]
     private(set) var lastFetchedLibraryID: UUID?
+    private let ignoresLibraryScope: Bool
 
     init(
         folders: [DocumentFolder] = [],
-        documents: [MarkwiseDocument] = []
+        documents: [MarkwiseDocument] = [],
+        ignoresLibraryScope: Bool = false
     ) {
         self.folders = folders
         self.documents = documents
+        self.ignoresLibraryScope = ignoresLibraryScope
     }
 
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
@@ -145,7 +151,10 @@ private final class DocumentRepositoryStub: DocumentRepository, @unchecked Senda
 
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
         lastFetchedLibraryID = libraryID
-        return documents.filter {\n            (ignoresLibraryScope || $0.libraryID == libraryID) &&\n            (includingTrashed || !$0.isTrashed)\n        }
+        return documents.filter {
+            (ignoresLibraryScope || $0.libraryID == libraryID) &&
+            (includingTrashed || !$0.isTrashed)
+        }
     }
 
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument { document }
