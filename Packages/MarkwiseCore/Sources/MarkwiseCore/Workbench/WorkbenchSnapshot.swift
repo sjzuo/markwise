@@ -41,7 +41,7 @@ public struct LoadWorkbench: Sendable {
     public func execute(
         lastUsedLibraryID: LibraryID?,
         inaccessibleLocalFolderIDs: Set<LibraryID> = []
-    ) async throws -> LibraryLaunchResolution {
+    ) async throws -> WorkbenchLoadResolution {
         let libraries = try await libraryRepository.fetchLibraries()
         let resolution = LibraryLaunchResolver.resolve(
             libraries: libraries,
@@ -66,8 +66,10 @@ public struct LoadWorkbench: Sendable {
             )
             return .ready(snapshot)
 
-        case .requiresFolderAccess, .empty:
-            return resolution
+        case .requiresFolderAccess(let library):
+            return .requiresFolderAccess(library)
+        case .empty:
+            return .empty
         }
     }
 }
