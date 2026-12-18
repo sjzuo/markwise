@@ -1,4 +1,4 @@
-name: M0 macOS editor spike
+name: M0 Apple platform editor spike
 
 on:
   push:
@@ -11,12 +11,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: m0-macos-${{ github.ref }}
+  group: m0-apple-platforms-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build H5 editor and macOS app (Xcode 27.0)
+    name: Build H5 editor and macOS/iOS apps (Xcode 27.0)
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -55,7 +55,9 @@ jobs:
         run: plutil -lint Markwise.xcodeproj/project.pbxproj
 
       - name: Resolve local Swift packages
-        run: xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseMac
+        run: |
+          xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseMac
+          xcodebuild -resolvePackageDependencies -project Markwise.xcodeproj -scheme MarkwiseiOS
 
       - name: Test shared Swift Package
         run: swift test --package-path Packages/MarkwiseCore
@@ -63,9 +65,15 @@ jobs:
       - name: Build Xcode macOS application
         run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseMac -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 
-      - name: Verify editor is packaged in the macOS app
+      - name: Build Xcode iOS application (iPhone and iPad)
+        run: xcodebuild -project Markwise.xcodeproj -scheme MarkwiseiOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/DerivedData-iOS CODE_SIGNING_ALLOWED=NO build
+
+      - name: Verify macOS and iOS app products
         run: |
-          APP_PATH=".build/DerivedData/Build/Products/Debug/MarkwiseMac.app"
-          test -d "$APP_PATH"
-          test -x "$APP_PATH/Contents/MacOS/MarkwiseMac"
-          test -f "$APP_PATH/Contents/Resources/editor-dist/index.html"
+          MAC_APP_PATH=".build/DerivedData/Build/Products/Debug/MarkwiseMac.app"
+          IOS_APP_PATH=".build/DerivedData-iOS/Build/Products/Debug-iphonesimulator/MarkwiseiOS.app"
+          test -d "$MAC_APP_PATH"
+          test -x "$MAC_APP_PATH/Contents/MacOS/MarkwiseMac"
+          test -f "$MAC_APP_PATH/Contents/Resources/editor-dist/index.html"
+          test -d "$IOS_APP_PATH"
+          test -f "$IOS_APP_PATH/Info.plist"
