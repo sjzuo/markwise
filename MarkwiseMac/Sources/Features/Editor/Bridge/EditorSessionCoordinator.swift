@@ -80,6 +80,33 @@ final class EditorSessionCoordinator {
         return ["ok": true, "contentRevision": appliedRevision(update)]
     }
 
+    func applyFoldChange(_ payload: [String: Any]) async throws -> [String: Any] {
+        let change = try decode(EditorFoldChange.self, from: payload)
+        guard change.docId.caseInsensitiveCompare(documentID) == .orderedSame,
+              EditorFoldRange.isValidCollection(change.folds) else {
+            throw BridgePayloadError.invalidPayload
+        }
+
+        if let persistence {
+            do {
+                try await persistence.apply(folds: change.folds)
+            } catch let error as EditorSessionPersistenceError {
+                if error == .invalidFoldState { throw BridgePayloadError.invalidPayload }
+                throw BridgePayloadError.persistence
+            } catch {
+                throw BridgePayloadError.persistence
+            }
+        } else if var session = inMemorySession {
+            guard session.apply(folds: change.folds) else {
+                throw BridgePayloadError.invalidPayload
+            }
+            inMemorySession = session
+        } else {
+            throw BridgePayloadError.persistence
+        }
+        return ["ok": true]
+    }
+
     func applyMetrics(_ payload: [String: Any]) async throws -> [String: Any] {
         let metrics = try decode(EditorMetrics.self, from: payload)
         if let persistence {
@@ -139,7 +166,7 @@ final class EditorSessionCoordinator {
     }
 }
 
-enum BridgePayloadError: Error {
+private struct EditorFoldChange: Decodable {\n    let docId: String\n    let folds: [EditorFoldRange]\n}\n\nenum BridgePayloadError: Error {
     case invalidPayload
     case documentMismatch
     case conflict
