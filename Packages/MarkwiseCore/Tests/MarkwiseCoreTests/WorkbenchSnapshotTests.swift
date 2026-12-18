@@ -83,7 +83,7 @@ final class WorkbenchSnapshotTests: XCTestCase {
         )
         let loader = LoadWorkbench(
             libraryRepository: LibraryRepositoryStub(libraries: [selected]),
-            documentRepository: DocumentRepositoryStub(documents: [otherLibraryDocument])
+            documentRepository: DocumentRepositoryStub(\n                documents: [otherLibraryDocument],\n                ignoresLibraryScope: true\n            )
         )
 
         do {
@@ -145,7 +145,7 @@ private final class DocumentRepositoryStub: DocumentRepository, @unchecked Senda
 
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
         lastFetchedLibraryID = libraryID
-        return documents.filter { $0.libraryID == libraryID && (includingTrashed || !$0.isTrashed) }
+        return documents.filter {\n            (ignoresLibraryScope || $0.libraryID == libraryID) &&\n            (includingTrashed || !$0.isTrashed)\n        }
     }
 
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument { document }
