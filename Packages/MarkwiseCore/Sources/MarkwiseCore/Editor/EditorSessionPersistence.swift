@@ -79,6 +79,36 @@ public actor EditorSessionPersistence {
         return update
     }
 
+    public func apply(folds: [EditorFoldRange]) async throws {
+        guard await acquire() else { throw CancellationError() }
+        defer { release() }
+        try Task.checkCancellation()
+
+        guard EditorFoldRange.isValidCollection(folds) else {
+            throw EditorSessionPersistenceError.invalidFoldState
+        }
+
+        var candidate = session
+        guard candidate.apply(folds: folds) else {
+            throw EditorSessionPersistenceError.invalidFoldState
+        }
+        let persistedFolds = folds.map {
+            DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
+        }
+
+        do {
+            try await repository.updateDocumentFolds(
+                id: document.id,
+                libraryID: document.libraryID,
+                folds: persistedFolds
+            )
+            document.folds = persistedFolds
+            session = candidate
+        } catch {
+            throw EditorSessionPersistenceError.persistenceFailure
+        }
+    }
+
     public func apply(metrics: EditorMetrics) async throws {
         guard await acquire() else { throw CancellationError() }
         defer { release() }
