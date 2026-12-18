@@ -129,6 +129,7 @@ struct FileTreeView: View {
                 }
             }
         }
+        .padding(.leading, folder.parentID == nil ? 0 : 14)
     }
 
     private func childFolders(of folder: DocumentFolder) -> [DocumentFolder] {
@@ -284,6 +285,9 @@ struct FileTreeView: View {
     private func createDocument(in folderID: FolderID?) async {
         do {
             let document = try await onCreateDocument(folderID)
+            if let folderID, let folder = snapshot.folders.first(where: { $0.id == folderID }) {
+                setExpanded(true, for: folder)
+            }
             beginEditing(document)
         } catch {
             errorMessage = Self.message(for: error)
@@ -293,6 +297,9 @@ struct FileTreeView: View {
     private func createFolder(in parentID: FolderID?) async {
         do {
             let folder = try await onCreateFolder(parentID)
+            if let parentID, let parent = snapshot.folders.first(where: { $0.id == parentID }) {
+                setExpanded(true, for: parent)
+            }
             beginEditing(folder)
         } catch {
             errorMessage = Self.message(for: error)
