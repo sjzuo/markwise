@@ -12,8 +12,13 @@ public actor EditorSessionPersistence {
     private var document: MarkwiseDocument
     private let repository: any DocumentRepository
     private var session: EditorSession
+    private struct Waiter {
+        let id: UUID
+        let continuation: CheckedContinuation<Bool, Never>
+    }
+
     private var isProcessing = false
-    private var waiters: [CheckedContinuation<Void, Never>] = []
+    private var waiters: [Waiter] = []
 
     public init(document: MarkwiseDocument, repository: any DocumentRepository) {
         self.document = document
@@ -41,8 +46,9 @@ public actor EditorSessionPersistence {
 
     @discardableResult
     public func apply(_ change: EditorContentChange) async throws -> EditorSessionUpdate {
-        await acquire()
+        guard await acquire() else { throw CancellationError() }
         defer { release() }
+        try Task.checkCancellation()
 
         var candidate = session
         let update = candidate.apply(change)
@@ -87,21 +93,37 @@ public actor EditorSessionPersistence {
         }
     }
 
-    private func acquire() async {
+    private func acquire() async -> Bool {
         if !isProcessing {
             isProcessing = true
-            return
+            return true
         }
-        await withCheckedContinuation { continuation in
-            waiters.append(continuation)
+
+        let waiterID = UUID()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                if Task.isCancelled {
+                    continuation.resume(returning: false)
+                } else {
+                    waiters.append(Waiter(id: waiterID, continuation: continuation))
+                }
+            }
+        } onCancel: {
+            Task { await self.cancelWaiter(id: waiterID) }
         }
+    }
+
+    private func cancelWaiter(id: UUID) {
+        guard let index = waiters.firstIndex(where: { $0.id == id }) else { return }
+        let waiter = waiters.remove(at: index)
+        waiter.continuation.resume(returning: false)
     }
 
     private func release() {
         if waiters.isEmpty {
             isProcessing = false
         } else {
-            waiters.removeFirst().resume()
+            waiters.removeFirst().continuation.resume(returning: true)
         }
     }
 }
