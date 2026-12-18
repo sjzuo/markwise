@@ -27,13 +27,13 @@ Markwise 面向 macOS、iPadOS 与 iOS。产品需要共享文稿模型、业务
 
 ## 当前落地状态
 
-当前仓库已有 Markwise.xcodeproj、MarkwiseMac Target 和支持 macOS/iOS 的 MarkwiseCore Package；MarkwiseiOS Target 尚未创建。此 ADR 确认目标架构，不将未完成的 iOS 工程配置标记为已实现。
+当前仓库已有 Markwise.xcodeproj、MarkwiseMac 与 MarkwiseiOS 两个 App Target，以及支持 macOS/iOS 的 MarkwiseCore Package。MarkwiseiOS 已配置 iOS 27.0 部署目标、iPhone+iPad 设备族、独立 Bundle Identifier，并依赖共享 MarkwiseCore；当前入口仅为无界面的空场景占位，尚未接入移动端 UI、WKWebView 宿主、原生导航或平台服务。iOS Simulator 通用构建已加入 Xcode 27 CI，须以最新 CI 结果确认构建通过。
 
 ## 后续步骤
 
-1. 审计 macOS Target 的平台专属依赖。
+1. 持续审计 macOS Target 的平台专属依赖，禁止将 AppKit / NSViewRepresentable 源码直接加入 iOS Target。
 2. 将平台无关业务逐步收敛至 MarkwiseCore。
-3. 确认 iPhone/iPad UI 设计覆盖。
-4. 在现有 Xcode 工程中新增 iOS Target。
-5. 建立 macOS、iOS 与共享 Core 的独立 CI 验证。
+3. 补齐并确认 iPhone/iPad UI 设计覆盖。
+4. iOS Target 空壳已建立；下一步按已确认设计实现 iOS 原生应用壳与 UIKit / WKWebView 宿主。
+5. 验证 iOS 27 Simulator CI，并为 iOS Target 增加独立测试。
 6. 在真实 iPhone/iPad 设备或模拟器完成交互验收。
