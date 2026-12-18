@@ -168,7 +168,6 @@
       sourceTree = "<group>";
       children = (
         A5000000000000000000000B /* Persistence */,
-        A2000000000000000000001D /* LocalFolderAccessSession.swift */,
         A5000000000000000000000C /* Creation */,
       );
     };
@@ -191,6 +190,7 @@
         
         A2000000000000000000000C /* LibraryPersistenceController.swift */,
         A2000000000000000000000D /* LocalFolderAuthorization.swift */,
+        A2000000000000000000001D /* LocalFolderAccessSession.swift */,
         A20000000000000000000012 /* LibrarySelectionStore.swift */,
       );
     };
