@@ -24,7 +24,7 @@ body {
 
 .cm-editor {
   height: 100%;
-  color: var(--editor-text, #242424);
+  color: var(--editor-text, #111111);
   background: transparent;
 }
 
@@ -85,9 +85,9 @@ body {
 .cm-strikethrough { text-decoration: line-through; }
 
 /* Keep the insertion point quiet and legible; selection follows theme tokens. */
-.cm-content { caret-color: var(--md-color-accent, var(--editor-accent, #6657a8)); }
+.cm-content { caret-color: var(--md-color-accent, var(--editor-accent, #111111)); }
 .cm-cursor, .cm-dropCursor {
-  border-left-color: var(--md-color-accent, var(--editor-accent, #6657a8));
+  border-left-color: var(--md-color-accent, var(--editor-accent, #111111));
 }
 .cm-selectionBackground, .cm-content ::selection {
   background: var(--md-color-selection, rgba(17, 17, 17, 0.14));
@@ -134,7 +134,7 @@ body {
   border-bottom: 0;
   border-radius: 7px 7px 0 0;
   background: var(--md-color-code-header, rgba(0, 0, 0, 0.035));
-  color: var(--md-color-text-secondary, #77736d);
+  color: var(--md-color-text-secondary, #555555);
   font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .cm-code-block-language { text-transform: lowercase; }

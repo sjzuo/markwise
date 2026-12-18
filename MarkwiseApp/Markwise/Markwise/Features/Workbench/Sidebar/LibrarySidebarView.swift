@@ -64,21 +64,16 @@ struct LibrarySidebarView: View {
             .padding(.horizontal, 8)
             .padding(.bottom, 6)
 
-            Button {} label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "gearshape")
-                        .font(.system(size: 12))
-                    Text("设置")
-                        .font(.system(size: 12))
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(palette.secondaryInk)
-                .padding(.horizontal, 10)
-                .frame(height: 32)
-                .contentShape(Rectangle())
+            HStack(spacing: 8) {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 12))
+                Text("设置")
+                    .font(.system(size: 12))
+                Spacer(minLength: 0)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 8)
+            .foregroundStyle(palette.secondaryInk)
+            .padding(.horizontal, 18)
+            .frame(height: 32)
             .padding(.bottom, 14)
         }
         .frame(maxHeight: .infinity)

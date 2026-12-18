@@ -72,7 +72,7 @@ struct WorkbenchEditorPane: View {
     private func documentHeading(_ document: MarkwiseDocument) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(document.title)
-                .font(.system(size: 30, weight: .semibold, design: .rounded))
+                .font(.system(size: 36, weight: .semibold))
                 .tracking(-0.5)
                 .foregroundStyle(palette.primaryInk)
                 .lineLimit(2)
