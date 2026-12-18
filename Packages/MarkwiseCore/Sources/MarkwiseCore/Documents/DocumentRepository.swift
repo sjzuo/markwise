@@ -22,6 +22,7 @@ public protocol DocumentRepository: Sendable {
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument?
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument]
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument
+    func renameDocument(id: DocumentID, libraryID: UUID, to title: String) async throws -> MarkwiseDocument
     func saveDocument(_ document: MarkwiseDocument, expectedRevision: Int) async throws -> MarkwiseDocument
     /// Updates editor-derived counters without changing contentRevision or updatedAt.
     func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws
@@ -39,6 +40,10 @@ public protocol DocumentRepository: Sendable {
 }
 
 public extension DocumentRepository {
+    func renameDocument(id: DocumentID, libraryID: UUID, to title: String) async throws -> MarkwiseDocument {
+        throw DocumentRepositoryError.unsupportedOperation
+    }
+
     func updateDocumentFolds(id: DocumentID, libraryID: UUID, folds: [DocumentFoldState]) async throws {
         throw DocumentRepositoryError.unsupportedOperation
     }
