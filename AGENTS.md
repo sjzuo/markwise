@@ -95,7 +95,7 @@
 - Features 内按 Library、Editor、Document、Settings 等业务领域组织，不建立扁平的大杂烩目录，也不过度嵌套空目录。
 - 新建文件或重构前，必须先说明目标目录、文件职责、模块边界及拆分方案，再开始写代码。
 - 目录必须由实际功能文件支撑；不得提前创建一批没有内容的占位目录。
-- Swift Package（如 `Packages/MarkwiseCore`）与 macOS App 工程保持清晰边界：可跨平台共享的领域模型/协议/纯逻辑放入 Package；依赖 AppKit、SwiftUI 应用场景、WKWebView 生命周期或平台 UI 的实现放入对应平台 App 模块。不得把 App 专属代码错误塞入共享 Package。
+- Swift Package 与 App 工程保持清晰边界：可跨平台共享的领域模型/协议/纯逻辑放入对应 Package。若某项产品能力被明确设计为自包含、可复用的 Package（例如 `Packages/MarkwiseEditor`），则该 Package 必须封装其公开入口、内部 SwiftUI 视图、WKWebView 生命周期、JSBridge、会话协调、H5 源码、构建配置及编译资源；AppKit/UIKit 差异必须在 Package 内部适配。App 只依赖 Package 的公开 API，不得复制或管理其内部实现。应用外壳和应用级业务仍留在 App。不得形成循环依赖。
 
 ### 5.4 单一职责与清晰接口
 
