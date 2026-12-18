@@ -261,6 +261,19 @@ private actor InMemoryDocumentRepository: DocumentRepository {
         return accepted
     }
 
+    func updateDocumentMetrics(
+        id: DocumentID,
+        libraryID: UUID,
+        wordCount: Int,
+        lineCount: Int
+    ) async throws {
+        guard id == document.id, libraryID == document.libraryID else {
+            throw DocumentRepositoryError.notFound
+        }
+        document.wordCount = wordCount
+        document.lineCount = lineCount
+    }
+
     func moveDocument(id: DocumentID, libraryID: UUID, to folderID: FolderID?) async throws {}
     func setDocumentTrashed(_ isTrashed: Bool, id: DocumentID, libraryID: UUID, at date: Date?) async throws {}
     func fetchFolder(id: FolderID, libraryID: UUID) async throws -> DocumentFolder? { nil }
