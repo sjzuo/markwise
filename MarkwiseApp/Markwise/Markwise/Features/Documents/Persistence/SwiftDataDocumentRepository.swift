@@ -187,7 +187,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         do {
             context.insert(FolderRecord(folder: normalizedFolder))
             try context.save()
-            return folder
+            return normalizedFolder
         } catch {
             context.rollback()
             throw error
