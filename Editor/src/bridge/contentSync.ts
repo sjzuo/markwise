@@ -191,3 +191,16 @@ export function createContentChangeHandler(
     },
   };
 }
+
+export function resolveDocumentCursorOffset(
+  text: string,
+  cursor: DocumentCursorPosition,
+): number {
+  const lines = text.split("\\n");
+  const lineIndex = Math.min(Math.max(cursor.line - 1, 0), lines.length - 1);
+  let offset = 0;
+  for (let index = 0; index < lineIndex; index += 1) {
+    offset += lines[index].length + 1;
+  }
+  return offset + Math.min(cursor.ch, lines[lineIndex].length);
+}
