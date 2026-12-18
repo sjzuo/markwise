@@ -114,6 +114,9 @@ struct WorkbenchView: View {
                 } },
                 onCreateDocument: {
                     Task { _ = try? await model.createDocument() }
+                },
+                onDocumentUpdated: {
+                    Task { await model.refreshSelectedDocument() }
                 }
             )
             .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -7,12 +7,14 @@ import MarkwiseCore
 struct EditorWebView: View {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     var body: some View {
         #if os(macOS)
-        EditorPlatformWebView(document: document, repository: repository)
+        EditorPlatformWebView(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
         #elseif os(iOS)
-        EditorPlatformWebView(document: document, repository: repository)
+        EditorPlatformWebView(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
         #else
         EmptyView()
         #endif
@@ -23,9 +25,13 @@ struct EditorWebView: View {
 private final class EditorWebViewCoordinator {
     let sessionCoordinator: EditorSessionCoordinator
     var bridge: EditorBridge?
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
-    init(document: MarkwiseDocument, repository: any DocumentRepository) {
+    init(document: MarkwiseDocument, repository: any DocumentRepository, onDocumentUpdated: @escaping () -> Void, onLoadFailure: @escaping (String) -> Void) {
         sessionCoordinator = EditorSessionCoordinator(document: document, repository: repository)
+        self.onDocumentUpdated = onDocumentUpdated
+        self.onLoadFailure = onLoadFailure
     }
 }
 
@@ -44,7 +50,7 @@ private enum EditorWebViewFactory {
         )
         configuration.userContentController.addUserScript(bootstrapScript)
 
-        let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
+        let bridge = EditorBridge(sessionCoordinator: sessionCoordinator, onDocumentUpdated: coordinator.onDocumentUpdated, onLoadFailure: coordinator.onLoadFailure)
         configuration.userContentController.addScriptMessageHandler(
             WeakEditorScriptMessageHandler(bridge),
             contentWorld: .page,
@@ -88,9 +94,11 @@ private enum EditorWebViewFactory {
 private struct EditorPlatformWebView: NSViewRepresentable {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     func makeCoordinator() -> EditorWebViewCoordinator {
-        EditorWebViewCoordinator(document: document, repository: repository)
+        EditorWebViewCoordinator(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
     }
 
     func makeNSView(context: Context) -> WKWebView {
@@ -104,9 +112,11 @@ private struct EditorPlatformWebView: NSViewRepresentable {
 private struct EditorPlatformWebView: UIViewRepresentable {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     func makeCoordinator() -> EditorWebViewCoordinator {
-        EditorWebViewCoordinator(document: document, repository: repository)
+        EditorWebViewCoordinator(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
     }
 
     func makeUIView(context: Context) -> WKWebView {

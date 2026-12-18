@@ -12,6 +12,7 @@ struct WorkbenchEditorPane: View {
     let onToggleNavigation: () -> Void
     let onToggleInspector: () -> Void
     let onCreateDocument: () -> Void
+    let onDocumentUpdated: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -25,7 +26,7 @@ struct WorkbenchEditorPane: View {
 
             if let document {
                 documentHeading(document)
-                MarkwiseEditorView(document: document, repository: repository)
+                MarkwiseEditorView(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 WorkbenchEmptyDocumentView(onCreateDocument: onCreateDocument)

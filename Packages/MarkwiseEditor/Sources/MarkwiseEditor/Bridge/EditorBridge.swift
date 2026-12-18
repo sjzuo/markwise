@@ -9,9 +9,13 @@ import WebKit
 final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     static let channelName = "bridge"
     private let maximumPayloadBytes = 2 * 1024 * 1024
+    private let maximumDocumentPayloadBytes = 16 * 1024 * 1024
     private let maximumClockSkewMilliseconds: Double = 5 * 60 * 1000
 
     private let sessionCoordinator: EditorSessionCoordinator
+    private let onDocumentUpdated: () -> Void
+    private let onLoadFailure: (String) -> Void
+    private var hasTerminalLoadFailure = false
     private weak var webView: WKWebView?
     private var isReady = false
     private var isInitializing = false
@@ -33,8 +37,10 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
     private static let defaultRequestTimeoutNanoseconds: UInt64 = 3_000_000_000
     private static let documentLoadTimeoutNanoseconds: UInt64 = 8_000_000_000
 
-    init(sessionCoordinator: EditorSessionCoordinator) {
+    init(sessionCoordinator: EditorSessionCoordinator, onDocumentUpdated: @escaping () -> Void, onLoadFailure: @escaping (String) -> Void) {
         self.sessionCoordinator = sessionCoordinator
+        self.onDocumentUpdated = onDocumentUpdated
+        self.onLoadFailure = onLoadFailure
         super.init()
     }
 
@@ -59,7 +65,8 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
 
         let payloadData = try JSONSerialization.data(withJSONObject: payload)
-        guard payloadData.count <= maximumPayloadBytes else {
+        let payloadLimit = channel == "doc.load" ? maximumDocumentPayloadBytes : maximumPayloadBytes
+        guard payloadData.count <= payloadLimit else {
             throw NSError(domain: "MarkwiseBridge", code: 2)
         }
 
@@ -245,6 +252,10 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
             }
 
             if channel == "editor.ready" {
+                if hasTerminalLoadFailure {
+                    replyHandler(["ok": true], nil)
+                    return
+                }
                 guard let protocolVersion = payload["protocolVersion"] as? Int,
                       protocolVersion == 1,
                       let engineVersion = payload["engineVersion"] as? String,
@@ -285,9 +296,14 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                             self.sessionCoordinator.documentID,
                             String(describing: error)
                         )
-                        // Keep queued commands blocked; the web editor retries editor.ready.
                         self.isReady = false
                         self.isInitializing = false
+                        let nsError = error as NSError
+                        if nsError.domain == "MarkwiseBridge" && nsError.code == 2 {
+                            self.hasTerminalLoadFailure = true
+                            self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+                            self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")
+                        }
                     }
                 }
                 return
@@ -298,7 +314,7 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                 return
             }
 
-            Task { @MainActor [sessionCoordinator] in
+            Task { @MainActor [sessionCoordinator, onDocumentUpdated = self.onDocumentUpdated] in
                 do {
                     let result: [String: Any]
                     switch channel {
@@ -313,6 +329,9 @@ final class EditorBridge: NSObject, WKScriptMessageHandlerWithReply {
                     default:
                         replyHandler(nil, "UNKNOWN_CHANNEL")
                         return
+                    }
+                    if channel == "content.change" || channel == "content.commit" || channel == "metrics.change" {
+                        onDocumentUpdated()
                     }
                     replyHandler(result, nil)
                 } catch let error as BridgePayloadError {

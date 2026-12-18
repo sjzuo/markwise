@@ -201,6 +201,12 @@ if (bootDocumentID) {
     announceReady();
   }, 1000);
 
+  // Stop polling after a deterministic native load failure. The native host
+  // presents the actionable error and prevents repeated oversized payloads.
+  window.addEventListener("markwise-editor-load-failed", () => {
+    window.clearInterval(readyRetryTimer);
+  }, { once: true });
+
   window.addEventListener("beforeunload", () => {
     window.clearInterval(readyRetryTimer);
   }, { once: true });
