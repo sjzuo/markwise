@@ -76,6 +76,7 @@ struct WorkbenchView: View {
             FileTreeView(
                 snapshot: snapshot,
                 selectedDocumentID: model.selectedDocument?.id,
+                newlyCreatedDocumentID: model.newlyCreatedDocumentID,
                 onSelectDocument: model.selectDocument,
                 onCreateDocument: { folderID in
                     try await model.createDocument(in: folderID)
