@@ -1,19 +1,37 @@
 # ADR-006: Anchor folding state to heading-content hashes, not line numbers
 
-**Status:** Proposed · Not yet accepted or implemented  
-**Source decision:** v1.1.2 ADR-6  
-**Date:** Not recorded in source baseline
+**Status:** Accepted · H5 implementation in progress  
+**Source decision:** v1.1.2 ADR-6 and §2.4  
+**Date:** 2026-12-18
 
 ## Context
-Proposed; source decision ADR-06. Define collision handling and duplicate-heading disambiguation.
+
+Line-number anchors drift when content is inserted or removed before a heading. Repeated headings also require deterministic disambiguation so a persisted fold does not attach to an arbitrary matching title.
 
 ## Decision
-Use stable heading-derived anchors so edits that shift line positions do not misplace collapsed sections.
+
+Use the v1.1.2 §2.4 heading identity algorithm:
+
+```
+stableID = SHA1(normalize(text) + "#" + occurrenceIndex)[0..12]
+normalize: remove inline Markdown markers (**、`、[]()), collapse whitespace, trim, lowercase
+occurrenceIndex: zero-based occurrence of the normalized heading text across the entire document
+```
+
+- The heading level is deliberately excluded, so changing H2 to H3 preserves the identity.
+- Occurrence indexes are document-wide, not grouped by heading level.
+- Persist only `stableID`, heading level, and folded intent; never persist a line number or document offset.
+- On document load or content change, rebuild the current heading index and resolve each stable ID to its current range.
+- Unknown IDs are silently discarded. No nearest-line or text-position fallback is permitted.
 
 ## Consequences
-- This record normalizes the source decision for review; it does not claim implementation.
-- Related detailed specifications remain authoritative for operational contracts and testable behavior.
-- Any change should update this record and the affected product/architecture documents together.
+
+- H5 now computes stable heading IDs using a shared normalization and SHA-1 implementation, and uses those IDs for in-memory fold state.
+- `doc.load.folds` is now applied by resolving persisted IDs against the current document headings.
+- Unit tests cover normalization, SHA-1 output, duplicate-heading disambiguation across levels, and level-independent identity.
+- Native `fold.change` persistence and end-to-end close/reopen verification remain incomplete; this ADR does not claim those paths are finished.
+- Changes to the algorithm must update the product specification, this ADR, and the shared tests together.
 
 ## Revisit when
-Fuzz and migration tests show hashes are unstable or insufficient.
+
+Fuzz and migration tests show hashes are unstable or insufficient, or a backward-compatible migration is required.
