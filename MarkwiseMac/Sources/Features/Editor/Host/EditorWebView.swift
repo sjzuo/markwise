@@ -4,29 +4,37 @@ import WebKit
 import MarkwiseCore
 
 struct EditorWebView: NSViewRepresentable {
-    func makeCoordinator() -> Coordinator { Coordinator() }
+    private let document: MarkwiseDocument?
+    private let repository: (any DocumentRepository)?
+
+    /// Retained for previews and the isolated bridge fixture only.
+    init() {
+        document = nil
+        repository = nil
+    }
+
+    /// Creates a repository-backed editor for an explicitly selected document.
+    /// Selection and restoration remain the workbench's responsibility.
+    init(document: MarkwiseDocument, repository: any DocumentRepository) {
+        self.document = document
+        self.repository = repository
+    }
+
+    func makeCoordinator() -> Coordinator {
+        if let document, let repository {
+            return Coordinator(
+                sessionCoordinator: EditorSessionCoordinator(
+                    document: document,
+                    repository: repository
+                )
+            )
+        }
+        return Coordinator(sessionCoordinator: Self.makePreviewSession())
+    }
 
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
-        let initialText = [
-            "# 欢迎使用 Markwise",
-            "",
-            "这是一个单画布 Markdown 编辑器技术验证版本。",
-            "",
-            "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
-            "",
-            "## 开始写作",
-            "",
-            "- 输入 Markdown 内容",
-            "- 使用标准编辑快捷键",
-            "- 验证中文输入法与光标行为"
-        ].joined(separator: "\n")
-        let snapshot = EditorDocumentSnapshot(
-            id: EditorDocumentID(),
-            title: "欢迎使用 Markwise",
-            text: initialText
-        )
-        let sessionCoordinator = EditorSessionCoordinator(snapshot: snapshot)
+        let sessionCoordinator = context.coordinator.sessionCoordinator
         let bootstrapPayload = ["docId": sessionCoordinator.documentID]
         let bootstrapJSON = (try? JSONSerialization.data(withJSONObject: bootstrapPayload))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
@@ -36,6 +44,7 @@ struct EditorWebView: NSViewRepresentable {
             forMainFrameOnly: true
         )
         configuration.userContentController.addUserScript(bootstrapScript)
+
         let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
         configuration.userContentController.addScriptMessageHandler(
             bridge,
@@ -68,8 +77,36 @@ struct EditorWebView: NSViewRepresentable {
 
     func updateNSView(_ nsView: WKWebView, context: Context) {}
 
+    private static func makePreviewSession() -> EditorSessionCoordinator {
+        let initialText = [
+            "# 欢迎使用 Markwise",
+            "",
+            "这是一个单画布 Markdown 编辑器技术验证版本。",
+            "",
+            "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
+            "",
+            "## 开始写作",
+            "",
+            "- 输入 Markdown 内容",
+            "- 使用标准编辑快捷键",
+            "- 验证中文输入法与光标行为"
+        ].joined(separator: "\n")
+        return EditorSessionCoordinator(
+            snapshot: EditorDocumentSnapshot(
+                id: EditorDocumentID(),
+                title: "欢迎使用 Markwise",
+                text: initialText
+            )
+        )
+    }
+
     final class Coordinator {
+        let sessionCoordinator: EditorSessionCoordinator
         // Keep an explicit owner for the message handler's lifetime.
         var bridge: EditorBridge?
+
+        init(sessionCoordinator: EditorSessionCoordinator) {
+            self.sessionCoordinator = sessionCoordinator
+        }
     }
 }
