@@ -1,0 +1,51 @@
+# 大文稿加载验证（第三轮）
+采集时间：2026-12-19 06:29:33 CST
+基线：574cc45d96498790b7c2050948c4b70996556466
+
+## 结论：BLOCKED（运行时未执行）
+macOS 构建失败（BUG-04），无 574cc45 可运行产物；C-01…C-07 全部未执行。
+
+## 测试文稿
+文稿           大小(B)  MD5                      路径
+DS-05 2.38MB     2387015    b53a65a32701797566a90e7d94dbfe60 /Users/sjzuo/Desktop/Markwise-DataSafety-Regression/DS-05-超限文稿.md
+BIG-A 15MiB      15728883   f85b224d91061a6f16cbf3a83f36eb3f /tmp/inspector-regression/BIG-A-15MiB.md
+BIG-B 17MiB      17826095   a2d996e7b1a102b0f07487edb4c67dbd /tmp/inspector-regression/BIG-B-17MiB.md
+说明：三份文稿均在测试前建立，未放入产品目录；BIG-A/BIG-B 仅存于 /tmp。
+
+## 阈值实现（只读核对）
+  11:    private let maximumPayloadBytes = 2 * 1024 * 1024
+  12:    private let maximumDocumentPayloadBytes = 16 * 1024 * 1024
+  68:        let payloadLimit = channel == "doc.load" ? maximumDocumentPayloadBytes : maximumPayloadBytes
+  69:        guard payloadData.count <= payloadLimit else {
+  211:              data.count <= maximumPayloadBytes else {
+
+## 载荷体积实测（JSONSerialization 口径近似）
+文稿           原始(B)    JSON(B)      原始/16MiB JSON/16MiB
+DS-05 2.38MB     2387015      2394031      14.2%      14.3%     
+BIG-A 15MiB      15728883     16080413     93.8%      95.8%     
+BIG-B 17MiB      17826095     18224461     106.3%     108.6%    
+上限 = 16 × 1024 × 1024 = 16777216 B（仅 doc.load 通道）
+推断：DS-05 与 BIG-A 低于上限应放行；BIG-B 超过上限应抛 MarkwiseBridge Code=2。
+风险：BIG-A 余量仅 696,803 B（约 3.1% 余量，相对文件 4.2%），若文稿含大量引号/反斜杠/控制字符，转义后可能越界。
+
+## 逐项结果
+| 检查点 | 预期 | 实际 | 状态 |
+|---|---|---|---|
+| 2.38 MB 正常加载与编辑 | 正常显示 | 未执行 | BLOCKED |
+| 15 MiB 正常加载 | 正常显示 | 未执行 | BLOCKED |
+| 17 MiB 明确错误 | 显示"无法打开这篇文稿"浮层 | 未执行 | BLOCKED |
+| 错误界面无连接占位 | 不出现"正在连接文档…" | 未执行 | BLOCKED |
+| 停止每秒重试 | 仅 1 次 Code=2，轮询停止 | 未执行 | BLOCKED |
+| 原文件 size/mtime/MD5 不变 | 三者一致 | 未加载，测试前后均未变（静态） | BLOCKED |
+| 切换其他文稿恢复 | 正常打开 | 未执行 | BLOCKED |
+
+## 静态实现路径（修复后需逐项验证）
+1. EditorBridge.swift:11-12 定义 2 MiB / 16 MiB 双阈值。
+2. 超限 throw NSError(domain: "MarkwiseBridge", code: 2)。
+3. catch 分支置 hasTerminalLoadFailure = true，调用 onLoadFailure 文案并派发 markwise-editor-load-failed。
+4. main.ts:206-208 监听该事件并 clearInterval(readyRetryTimer)。
+5. editor.ready 在 hasTerminalLoadFailure 后直接返回 ok，避免再次触发 doc.load。
+6. MarkwiseEditorView 用 ZStack + regularMaterial 展示错误浮层。
+
+## 上一轮对照（cecb876）
+DS-05（2,387,015 B）加载失败，每秒重复 [MarkwiseEditor] doc.load failed ... Code=2 "(null)"，界面停在正在连接文档…，Inspector 却显示 280,002 字。

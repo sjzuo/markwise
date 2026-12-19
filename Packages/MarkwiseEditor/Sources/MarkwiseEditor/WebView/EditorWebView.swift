@@ -7,12 +7,14 @@ import MarkwiseCore
 struct EditorWebView: View {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     var body: some View {
         #if os(macOS)
-        EditorPlatformWebView(document: document, repository: repository)
+        EditorPlatformWebView(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
         #elseif os(iOS)
-        EditorPlatformWebView(document: document, repository: repository)
+        EditorPlatformWebView(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
         #else
         EmptyView()
         #endif
@@ -23,9 +25,13 @@ struct EditorWebView: View {
 private final class EditorWebViewCoordinator {
     let sessionCoordinator: EditorSessionCoordinator
     var bridge: EditorBridge?
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
-    init(document: MarkwiseDocument, repository: any DocumentRepository) {
+    init(document: MarkwiseDocument, repository: any DocumentRepository, onDocumentUpdated: @escaping () -> Void, onLoadFailure: @escaping (String) -> Void) {
         sessionCoordinator = EditorSessionCoordinator(document: document, repository: repository)
+        self.onDocumentUpdated = onDocumentUpdated
+        self.onLoadFailure = onLoadFailure
     }
 }
 
@@ -38,13 +44,13 @@ private enum EditorWebViewFactory {
         let bootstrapJSON = (try? JSONSerialization.data(withJSONObject: bootstrapPayload))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         let bootstrapScript = WKUserScript(
-            source: "window.__MARKWISE_BOOT__ = \\(bootstrapJSON);",
+            source: "window.__MARKWISE_BOOT__ = \(bootstrapJSON);",
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
         )
         configuration.userContentController.addUserScript(bootstrapScript)
 
-        let bridge = EditorBridge(sessionCoordinator: sessionCoordinator)
+        let bridge = EditorBridge(sessionCoordinator: sessionCoordinator, onDocumentUpdated: coordinator.onDocumentUpdated, onLoadFailure: coordinator.onLoadFailure)
         configuration.userContentController.addScriptMessageHandler(
             WeakEditorScriptMessageHandler(bridge),
             contentWorld: .page,
@@ -52,19 +58,27 @@ private enum EditorWebViewFactory {
         )
         coordinator.bridge = bridge
 
+        // The scheme handler has to be registered before the web view is created,
+        // otherwise `load` falls back to about:blank and macOS asks LaunchServices
+        // to open the URL. `file://` pages are not allowed to load ES module
+        // scripts, which is why the packaged editor is served from this scheme.
+        let editorRoot = Bundle.module.url(
+            forResource: "editor-dist",
+            withExtension: nil
+        )
+        if let editorRoot {
+            configuration.setURLSchemeHandler(
+                EditorResourceSchemeHandler(rootDirectory: editorRoot),
+                forURLScheme: EditorResourceSchemeHandler.scheme
+            )
+        }
+
         let webView = WKWebView(frame: .zero, configuration: configuration)
         bridge.attach(webView)
         webView.allowsBackForwardNavigationGestures = false
 
-        if let editorURL = Bundle.module.url(
-            forResource: "index",
-            withExtension: "html",
-            subdirectory: "editor-dist"
-        ) {
-            webView.loadFileURL(
-                editorURL,
-                allowingReadAccessTo: editorURL.deletingLastPathComponent()
-            )
+        if editorRoot != nil {
+            webView.load(URLRequest(url: EditorResourceSchemeHandler.entryURL))
         } else {
             webView.loadHTMLString(
                 #"<main style="font: 15px -apple-system; padding: 32px">Editor resources are missing. Run npm run build in Packages/MarkwiseEditor.</main>"#,
@@ -80,9 +94,11 @@ private enum EditorWebViewFactory {
 private struct EditorPlatformWebView: NSViewRepresentable {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     func makeCoordinator() -> EditorWebViewCoordinator {
-        EditorWebViewCoordinator(document: document, repository: repository)
+        EditorWebViewCoordinator(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
     }
 
     func makeNSView(context: Context) -> WKWebView {
@@ -96,9 +112,11 @@ private struct EditorPlatformWebView: NSViewRepresentable {
 private struct EditorPlatformWebView: UIViewRepresentable {
     let document: MarkwiseDocument
     let repository: any DocumentRepository
+    let onDocumentUpdated: () -> Void
+    let onLoadFailure: (String) -> Void
 
     func makeCoordinator() -> EditorWebViewCoordinator {
-        EditorWebViewCoordinator(document: document, repository: repository)
+        EditorWebViewCoordinator(document: document, repository: repository, onDocumentUpdated: onDocumentUpdated, onLoadFailure: onLoadFailure)
     }
 
     func makeUIView(context: Context) -> WKWebView {

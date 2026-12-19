@@ -23,7 +23,7 @@ struct LibrarySidebarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("文库")
-                .font(.system(size: 11, weight: .semibold))
+                .font(WorkbenchTypography.ui(12, weight: .semibold))
                 .foregroundStyle(palette.secondaryInk)
                 .padding(.horizontal, 16)
                 .padding(.top, 28)
@@ -38,7 +38,7 @@ struct LibrarySidebarView: View {
 
             if let errorMessage {
                 Text(errorMessage)
-                    .font(.system(size: 10))
+                    .font(WorkbenchTypography.mono(11))
                     .foregroundStyle(.red)
                     .lineLimit(2)
                     .padding(.horizontal, 12)
@@ -50,9 +50,9 @@ struct LibrarySidebarView: View {
             Button(action: onCreateLibrary) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(WorkbenchTypography.ui(12, weight: .medium))
                     Text("新建库")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(WorkbenchTypography.ui(12, weight: .medium))
                     Spacer(minLength: 0)
                 }
                 .foregroundStyle(palette.secondaryInk)
@@ -66,9 +66,9 @@ struct LibrarySidebarView: View {
 
             HStack(spacing: 8) {
                 Image(systemName: "gearshape")
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                 Text("设置")
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                 Spacer(minLength: 0)
             }
             .foregroundStyle(palette.secondaryInk)
@@ -88,13 +88,13 @@ struct LibrarySidebarView: View {
     private func libraryRow(_ library: Library) -> some View {
         HStack(spacing: 6) {
             Image(systemName: library.storageKind == .database ? "books.vertical" : "folder")
-                .font(.system(size: 13, weight: .regular))
+                .font(WorkbenchTypography.ui(13))
                 .frame(width: 16)
 
             if editingLibraryID == library.id {
                 TextField("文库名称", text: $draftName)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 12))
+                    .font(WorkbenchTypography.ui(12))
                     .focused($isNameFieldFocused)
                     .onSubmit(commitEditing)
                     .onAppear { isNameFieldFocused = true }
@@ -103,7 +103,7 @@ struct LibrarySidebarView: View {
                     onSelect(library)
                 } label: {
                     Text(library.name)
-                        .font(.system(size: 12, weight: library.id == activeLibraryID ? .semibold : .regular))
+                        .font(WorkbenchTypography.ui(12, weight: library.id == activeLibraryID ? .semibold : .regular))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -113,7 +113,7 @@ struct LibrarySidebarView: View {
             }
 
             Image(systemName: library.storageKind == .database ? "internaldrive" : "folder")
-                .font(.system(size: 10))
+                .font(WorkbenchTypography.mono(11))
                 .foregroundStyle(palette.mutedInk)
                 .help(library.storageKind == .database ? "数据库存储" : "本地文件夹存储")
 
@@ -123,7 +123,7 @@ struct LibrarySidebarView: View {
                 }
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(WorkbenchTypography.ui(12, weight: .medium))
                     .foregroundStyle(palette.mutedInk)
                     .frame(width: 18, height: 22)
                     .contentShape(Rectangle())

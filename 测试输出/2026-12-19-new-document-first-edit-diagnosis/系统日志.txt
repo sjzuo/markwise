@@ -1,0 +1,50 @@
+== Markwise 第十轮 系统日志采集 ==
+采集命令: log stream --level debug --style compact --predicate 'process == "Markwise" OR (process CONTAINS "WebContent" AND senderImagePath CONTAINS "WebKit")'
+采集区间: 2026-12-19 08:35:56 - 08:38:00 (UTC+8)，共     9376 行；此处为按需裁剪节选
+覆盖动作: 重启应用(pid 40596) -> 打开 R10-A-01(C3 成功) -> 新建文稿并重命名 R10-A-02 -> 首次输入(A2 复现缺陷)
+
+---- [1] 应用与 WebKit WebProcess 启动 ----
+3:2026-12-19 08:36:04.082 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+9:2026-12-19 08:36:04.093 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+10:2026-12-19 08:36:04.093 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+11:2026-12-19 08:36:04.093 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+12:2026-12-19 08:36:04.093 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+15:2026-12-19 08:36:04.096 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+
+---- [2] WebProcessProxy 创建页（编辑器 webview 挂载） ----
+2026-12-19 08:36:21.864 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] 0x1350b40c0 - [PID=0] WebProcessProxy::constructor:
+2026-12-19 08:36:21.864 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] 0x1350b40c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x794f586818, pageProxyID=262, webPageID=263
+2026-12-19 08:36:21.865 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] 0x1350b40c0 - [PID=0] WebProcessProxy::removeWebPage: webPage=0x794f586818, pageProxyID=262, webPageID=263
+2026-12-19 08:36:21.866 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] 0x1350b40c0 - [PID=0] WebProcessProxy::destructor:
+
+---- [3] 编辑器资源加载 ----
+2941:	Result        : file:///Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/
+
+---- [4] WebContent 进程性能埋点（说明进程存活，无崩溃） ----
+2026-12-19 08:36:36.974 Df Markwise[40596:251fd12] [com.apple.WebKit:PerformanceLogging] WebContent[41812]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.0% CPU after the page load.
+
+---- [5] 关键否定证据 ----
+在输入窗口 08:36:30 - 08:37:00 内，以下关键字均无命中：
+  notFound : 0 条
+  IO_ERROR : 0 条
+  doc.load failed : 0 条
+  MarkwiseEditor : 0 条
+  persistenceFailure : 0 条
+  Crash : 0 条
+
+结论：保存失败路径没有任何日志输出（既无 NSLog，也无 WebKit 崩溃记录），
+      与源码一致 —— 失败只经 replyHandler(nil, "IO_ERROR") 返回给 H5，再由 .catch(() => undefined) 吞掉。
+
+---- [6] 原始行样例（08:36:36 - 08:37:01） ----
+2026-12-19 08:36:36.974 Df Markwise[40596:251fd12] [com.apple.WebKit:PerformanceLogging] WebContent[41812]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.0% CPU after the page load.
+2026-12-19 08:36:42.744 A  Markwise[40596:251f87c] (TCC) TCCAccessRequest() IPC
+2026-12-19 08:36:42.744 I  Markwise[40596:251f87c] [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=40596.6, function=TCCAccessRequest, service=kTCCServiceAccessibility, target_token=
+2026-12-19 08:36:42.766 I  Markwise[40596:251f87c] [com.apple.TCC:access] RECV: synchronous reply <dictionary: 0x795023c700> { count = 5, transaction: 0, voucher = 0x0, contents =
+2026-12-19 08:36:42.766 Df Markwise[40596:251fd12] [com.apple.AppKit:AutomaticTermination] WebContent[41812] void _NSDisableAutomaticTerminationAndLog(NSString *) NSAccessibility Request Received
+2026-12-19 08:36:43.044 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.044 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.044 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.114 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.114 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.114 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility
+2026-12-19 08:36:43.114 Df Markwise[40596:251f87c] [com.apple.WebKit:Process] WebProcessPool::initializeAccessibility

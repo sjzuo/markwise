@@ -1,0 +1,49 @@
+Building for debugging...
+[1 / 8]
+[2 / 7] MarkwiseEditor
+[4 / 9] MarkwiseEditor
+[13 / 13] MarkwiseEditor-product
+Build complete! (1.39秒)
+exit=0
+
+=== swift test ===
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' passed (0.000 seconds).
+Test Suite 'EditorDocumentSnapshotTests' passed at 2026-12-19 08:51:35.930.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'EditorSessionPersistenceTests' started at 2026-12-19 08:51:35.930.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' passed (0.001 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' passed (0.000 seconds).
+Test Suite 'EditorSessionPersistenceTests' passed at 2026-12-19 08:51:35.932.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'MarkwiseEditorTests.xctest' passed at 2026-12-19 08:51:35.932.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'All tests' passed at 2026-12-19 08:51:35.932.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+exit=0

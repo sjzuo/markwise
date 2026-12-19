@@ -1,0 +1,29 @@
+=== 2026-12-19 06:09:21 npm install --no-audit --no-fund ===
+
+up to date in 274ms
+
+=== 2026-12-19 06:09:22 npm run build ===
+
+> @markwise/editor@0.1.0 build
+> tsc --noEmit && vite build --config vite.config.ts
+
+vite v6.4.6 building for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+../Sources/MarkwiseEditor/Resources/editor-dist/index.html                   0.51 kB │ gzip:   0.34 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-BiRwFvq1.css    6.49 kB │ gzip:   1.79 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-DCr-vKNs.js   531.92 kB │ gzip: 184.83 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 494ms
+=== exit=0 ===
+
+=== editor-dist 产物 ===
+-rw-r--r--@ 1 sjzuo  staff  509 Dec 19 06:09 Sources/MarkwiseEditor/Resources/editor-dist/index.html
+-rw-r--r--@ 1 sjzuo  staff  6489 Dec 19 06:09 Sources/MarkwiseEditor/Resources/editor-dist/assets/index-BiRwFvq1.css
+-rw-r--r--@ 1 sjzuo  staff  531921 Dec 19 06:09 Sources/MarkwiseEditor/Resources/editor-dist/assets/index-DCr-vKNs.js

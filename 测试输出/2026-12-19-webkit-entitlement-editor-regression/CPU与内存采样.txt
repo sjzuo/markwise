@@ -1,0 +1,37 @@
+# CPU 与内存采样
+采样方式: ps -o rss=,%cpu= -p <Markwise pid>，0.5 s 间隔（采样脚本随父进程终止中断；覆盖 08:04–08:08 的 10 篇文稿逐篇打开）
+
+## 汇总（RSS>0 的有效样本）
+有效样本=399  平均RSS=834 MB  峰值RSS=1013 MB  峰值CPU=105.1%
+
+## 时间序列（每 20 个有效样本抽样，序号=样本编号，约等于 10 s 间隔）
+#1    RSS=688 MB  CPU=0.0%
+#21   RSS=698 MB  CPU=23.4%
+#41   RSS=708 MB  CPU=7.0%
+#61   RSS=708 MB  CPU=2.7%
+#81   RSS=708 MB  CPU=11.2%
+#101  RSS=655 MB  CPU=44.7%
+#121  RSS=837 MB  CPU=100.0%
+#141  RSS=891 MB  CPU=3.6%
+#161  RSS=908 MB  CPU=0.0%
+#181  RSS=866 MB  CPU=87.1%
+#201  RSS=908 MB  CPU=100.0%
+#221  RSS=908 MB  CPU=0.0%
+#241  RSS=791 MB  CPU=0.0%
+#261  RSS=814 MB  CPU=98.1%
+#281  RSS=912 MB  CPU=0.0%
+#301  RSS=912 MB  CPU=0.0%
+#321  RSS=791 MB  CPU=98.8%
+#341  RSS=948 MB  CPU=0.0%
+#361  RSS=933 MB  CPU=87.0%
+#381  RSS=1013 MB  CPU=0.1%
+
+## 加载结束后的稳态（15 MiB 标题密集文稿 + DB 文稿打开后）
+  PID    RSS  %CPU ELAPSED
+17174 820256   0.0   01:43
+
+## 说明
+- 10 篇文稿：plain 2.38/5/8/12/15 MiB、headings 2.38/5/8/12/15 MiB；
+- 采样期间应用被主动重启一次（pid 14002 → 17174），旧 pid 结束后 RSS 记为 0 的无效样本已剔除；
+- 峰值 CPU 105.1% 出现在大文稿加载阶段，加载完成后回落到 0%；
+- 15 MiB 标题密集文稿（98,923 个标题）加载完成，未出现 AttributeGraph precondition failure / SIGABRT。

@@ -150,6 +150,21 @@ final class WorkbenchViewModel {
         try await refreshSnapshot(for: library)
     }
 
+    func refreshSelectedDocument() async {
+        guard let selected = selectedDocument,
+              let library = snapshot?.activeLibrary else { return }
+        let documentID = selected.id
+        do {
+            try await refreshSnapshot(for: library)
+            guard snapshot?.activeLibrary.id == library.id,
+                  selectedDocument?.id == documentID else { return }
+            selectedDocument = snapshot?.documents.first { $0.id == documentID } ?? selected
+        } catch {
+            // A transient refresh failure must not interrupt the editor session.
+            NSLog("[MarkwiseWorkbench] document snapshot refresh failed: %@", String(describing: error))
+        }
+    }
+
     private func refreshSnapshot(for library: Library) async throws {
         let libraries = try await libraryRepository.fetchLibraries()
         let folders = try await activeDocumentRepository.fetchFolders(

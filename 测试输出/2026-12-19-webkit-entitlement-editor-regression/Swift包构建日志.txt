@@ -1,0 +1,44 @@
+=== 2026-12-19 07:56:35 MarkwiseCore ===
+命令: swift build --package-path Packages/MarkwiseCore
+[54 / 74]
+[65 / 74] MarkwiseCore
+[66 / 74] MarkwiseCore
+[71 / 74] MarkwiseCore
+Build complete! (5.10秒)
+BUILD_EXIT=0
+命令: swift test --package-path Packages/MarkwiseCore
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testReturnsEmptyWithoutRequestingDocumentDataWhenNoLibrariesExist]' started.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testReturnsEmptyWithoutRequestingDocumentDataWhenNoLibrariesExist]' passed (0.000 seconds).
+Test Suite 'WorkbenchSnapshotTests' passed at 2026-12-19 07:56:46.695.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MarkwiseCoreTests.xctest' passed at 2026-12-19 07:56:46.695.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'All tests' passed at 2026-12-19 07:56:46.695.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+TEST_EXIT=0
+=== 2026-12-19 07:56:49 MarkwiseEditor ===
+命令: swift build --package-path Packages/MarkwiseEditor
+Building for debugging...
+[2 / 5] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.21秒)
+BUILD_EXIT=0
+命令: swift test --package-path Packages/MarkwiseEditor
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' passed (0.000 seconds).
+Test Suite 'EditorSessionPersistenceTests' passed at 2026-12-19 07:56:53.745.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'MarkwiseEditorTests.xctest' passed at 2026-12-19 07:56:53.745.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'All tests' passed at 2026-12-19 07:56:53.745.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+TEST_EXIT=0

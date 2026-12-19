@@ -1,4 +1,4 @@
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown } from "@codemirror/lang-markdown";
@@ -22,40 +22,32 @@ declare global {
 
 installNativeBridge();
 
-const initialDocument = [
-  "# 欢迎使用 Markwise",
-  "",
-  "这是一个单画布 Markdown 编辑器技术验证版本。",
-  "",
-  "直接在排版画布中编辑文档。当前阶段先验证原生宿主、WebView 与 CodeMirror 之间的基础运行链路。",
-  "",
-  "## 开始写作",
-  "",
-  "- 输入 Markdown 内容",
-  "- 使用标准编辑快捷键",
-  "- 验证中文输入法与光标行为"
-].join("\n");
+// Never expose editable placeholder content as if it were a real document.
+// The native host must complete doc.load before the editor becomes writable.
+const initialDocument = "# 正在连接文档…";
 
 const readOnlyCompartment = new Compartment();
 let activeDocumentId: string | null = null;
+let isDocumentLoaded = false;
 let baseVersion = 0;
 const contentSync = createContentChangeHandler(
   () => ({ documentId: activeDocumentId, baseVersion }),
   version => { baseVersion = version; },
+  error => showSaveFailure(error),
 );
 
-const state = EditorState.create({
-  doc: initialDocument,
-  extensions: [
+const extensions: Extension[] = [
     history(),
-    readOnlyCompartment.of(EditorState.readOnly.of(false)),
+    readOnlyCompartment.of(EditorState.readOnly.of(true)),
     markdown({ extensions: GFM }),
     livePreview,
     taskList,
     codeBlocks,
     headingGutterExtension,
     EditorView.updateListener.of(update => {
-      contentSync.onUpdate(update);
+      // Never persist the transient connection placeholder, even if a future
+      // history regression accidentally makes it reachable after document load.
+      if (update.state.doc.toString() !== initialDocument) contentSync.onUpdate(update);
       if ((update.docChanged || update.selectionSet) && activeDocumentId) scheduleMetrics();
       if (activeDocumentId && (update.docChanged ||
         JSON.stringify(getPersistedFoldState(update.startState)) !==
@@ -69,9 +61,9 @@ const state = EditorState.create({
       "&": { height: "100%", backgroundColor: "transparent" },
       ".cm-scroller": {
         overflow: "auto",
-        fontFamily: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
+        fontFamily: "var(--font-ui)",
         fontSize: "16px",
-        lineHeight: "1.75"
+        lineHeight: "28px"
       },
       ".cm-content": {
         maxWidth: "760px",
@@ -81,8 +73,41 @@ const state = EditorState.create({
       ".cm-gutters": { backgroundColor: "transparent", border: "none" },
       ".cm-focused": { outline: "none" }
     })
-  ]
-});
+  ];
+
+const createEditorState = (doc: string) => EditorState.create({ doc, extensions });
+const state = createEditorState(initialDocument);
+
+// Persistence failures must never be silently swallowed. Keep the unsaved
+// document in the editor and show a persistent, actionable warning.
+let saveFailureBanner: HTMLElement | undefined;
+function showSaveFailure(error: unknown) {
+  if (!saveFailureBanner) {
+    saveFailureBanner = document.createElement("div");
+    saveFailureBanner.setAttribute("role", "alert");
+    Object.assign(saveFailureBanner.style, {
+      position: "fixed",
+      zIndex: "10000",
+      left: "50%",
+      bottom: "20px",
+      transform: "translateX(-50%)",
+      maxWidth: "min(680px, calc(100vw - 32px))",
+      padding: "12px 16px",
+      borderRadius: "10px",
+      background: "#8B2C22",
+      color: "#FFFFFF",
+      boxShadow: "0 4px 18px rgba(0,0,0,.2)",
+      font: "13px -apple-system, BlinkMacSystemFont, sans-serif",
+    });
+    document.body.appendChild(saveFailureBanner);
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  saveFailureBanner.textContent = `保存失败，当前编辑内容仍保留在画布中。请勿关闭文稿；可继续编辑并稍后重试。错误：${message}`;
+}
+function clearSaveFailure() {
+  saveFailureBanner?.remove();
+  saveFailureBanner = undefined;
+}
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
 let foldsTimer: ReturnType<typeof setTimeout> | undefined;
@@ -132,10 +157,12 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
     });
   },
   loadDocument: payload => {
-    const loaded = applyDocumentLoad(
-      text => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } }),
-      payload,
-    );
+    const loaded = applyDocumentLoad(() => {}, payload);
+    // Recreate the complete EditorState for each document. CodeMirror's history()
+    // extension reuses a module-level StateField, so reconfiguring a compartment
+    // with history() does not clear its previous value. setState creates a fresh
+    // history field and makes the loading placeholder unreachable by undo.
+    view.setState(createEditorState(loaded.text));
     view.dispatch({
       effects: [
         readOnlyCompartment.reconfigure(EditorState.readOnly.of(payload.readOnly as boolean)),
@@ -146,6 +173,7 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
         : {}),
     });
     activeDocumentId = loaded.documentId;
+    isDocumentLoaded = true;
     lastFoldPayload = "";
     baseVersion = loaded.version;
     contentSync.setBaseText(loaded.text);
@@ -158,7 +186,15 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
   },
 });
 
-const commitCurrentDocument = () => contentSync.commit(view.state.doc.toString()).catch(() => undefined);
+const commitCurrentDocument = () => {
+  const text = view.state.doc.toString();
+  if (text === initialDocument) return Promise.resolve();
+  return contentSync.commit(text).then(() => {
+    clearSaveFailure();
+  }).catch(error => {
+    showSaveFailure(error);
+  });
+};
 
 window.addEventListener("blur", commitCurrentDocument);
 view.dom.addEventListener("blur", commitCurrentDocument, true);
@@ -181,12 +217,35 @@ window.addEventListener("keydown", event => {
 
 const bootDocumentID = window.__MARKWISE_BOOT__?.docId;
 if (bootDocumentID) {
-  void sendNativeEvent("editor.ready", {
-    protocolVersion: 1,
-    engineVersion: "codemirror-6",
-    capabilities: ["livePreview", "fold", "codeHighlight", "taskList"],
-    docId: bootDocumentID,
-  }).catch(() => undefined);
+  const announceReady = () => {
+    void sendNativeEvent("editor.ready", {
+      protocolVersion: 1,
+      engineVersion: "codemirror-6",
+      capabilities: ["livePreview", "fold", "codeHighlight", "taskList"],
+      docId: bootDocumentID,
+    }).catch(() => undefined);
+  };
+
+  // Native doc.load can fail transiently. Retry the ready handshake until the
+  // real document has been applied; never unlock the placeholder in the meantime.
+  announceReady();
+  const readyRetryTimer = window.setInterval(() => {
+    if (isDocumentLoaded) {
+      window.clearInterval(readyRetryTimer);
+      return;
+    }
+    announceReady();
+  }, 1000);
+
+  // Stop polling after a deterministic native load failure. The native host
+  // presents the actionable error and prevents repeated oversized payloads.
+  window.addEventListener("markwise-editor-load-failed", () => {
+    window.clearInterval(readyRetryTimer);
+  }, { once: true });
+
+  window.addEventListener("beforeunload", () => {
+    window.clearInterval(readyRetryTimer);
+  }, { once: true });
 }
 
 window.addEventListener("beforeunload", () => {

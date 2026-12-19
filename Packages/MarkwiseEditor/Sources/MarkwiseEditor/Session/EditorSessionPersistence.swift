@@ -50,6 +50,39 @@ public actor EditorSessionPersistence {
         session.snapshot
     }
 
+    /// Refreshes a newly-created editor session from the repository rather than
+    /// trusting a potentially stale workbench list snapshot. This is especially
+    /// important when a document is closed and reopened in the same app session.
+    public func refreshFromRepository() async throws {
+        guard let latest = try await repository.fetchDocument(
+            id: document.id,
+            libraryID: document.libraryID
+        ) else {
+            throw DocumentRepositoryError.notFound
+        }
+
+        document = latest
+        session = EditorSession(
+            snapshot: EditorDocumentSnapshot(
+                id: EditorDocumentID(rawValue: latest.id.rawValue),
+                title: latest.title,
+                text: latest.body,
+                contentRevision: latest.contentRevision,
+                lastSyncedRevision: latest.lastSyncedRevision,
+                folds: latest.folds.map {
+                    EditorFoldRange(stableID: $0.stableID, level: $0.headingLevel, folded: $0.isFolded)
+                }
+            ),
+            metrics: EditorMetrics(
+                words: latest.wordCount,
+                chars: latest.body.count,
+                lines: max(1, latest.lineCount),
+                readingMinutes: max(1, (latest.wordCount + 219) / 220),
+                cursorLine: 1
+            )
+        )
+    }
+
     // Internal observation point for deterministic serialization tests.
     func queuedMutationCountForTesting() -> Int {
         waiters.count
@@ -136,19 +169,38 @@ public actor EditorSessionPersistence {
     }
 
     private func persist(_ candidate: EditorSession) async throws {
-        var updated = document
-        updated.body = candidate.snapshot.text
-        updated.folds = candidate.snapshot.folds.map {
-            DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
-        }
-
         do {
+            // Resolve the latest repository record immediately before writing.
+            // Rename/move operations may update title or relativePath while this
+            // editor session remains alive. Never save through a stale file path.
+            guard let latest = try await repository.fetchDocument(
+                id: document.id,
+                libraryID: document.libraryID
+            ) else {
+                throw DocumentRepositoryError.notFound
+            }
+            guard latest.contentRevision == document.contentRevision else {
+                throw EditorSessionPersistenceError.revisionConflict
+            }
+
+            var updated = latest
+            // Keep the last successfully persisted fingerprint from this editor
+            // session. The freshly fetched record may already contain external
+            // file changes; adopting its hash here would bless and overwrite them.
+            updated.fileContentHash = document.fileContentHash
+            updated.body = candidate.snapshot.text
+            updated.folds = candidate.snapshot.folds.map {
+                DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
+            }
+
             let saved = try await repository.saveDocument(
                 updated,
-                expectedRevision: document.contentRevision
+                expectedRevision: latest.contentRevision
             )
             document = saved
             session = candidate
+        } catch let error as EditorSessionPersistenceError {
+            throw error
         } catch let error as DocumentRepositoryError {
             if case .revisionConflict = error {
                 throw EditorSessionPersistenceError.revisionConflict

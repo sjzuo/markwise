@@ -1,0 +1,26 @@
+# 应用运行日志（第三轮）
+采集时间：2026-12-19 06:29:17 CST
+
+## 结论
+本轮未启动 Markwise：macOS Debug 构建失败（BUG-04），不存在 574cc45 对应的可执行产物。
+现存 .app 为上一轮基线（2a15b39/cecb876 时期）的旧二进制，用它跑用例无法验证本轮改动，故不启动，避免产生误导性证据。
+
+## 现存产物核查
+路径：/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app
+可执行文件大小：40136 B
+可执行文件修改时间：2026-12-19 06:09:32
+bundle id：com.markwise.Markwise
+
+## 进程核查（pgrep -x Markwise）
+无 Markwise 进程在运行
+
+## 构建日志关键行
+86:/Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: error: call can throw, but it is not marked with 'try' and the error is not handled
+90:    |                             `- error: call can throw, but it is not marked with 'try' and the error is not handled
+94:/Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: error: expression is 'async' but is not marked with 'await'
+98:    |                             |- error: expression is 'async' but is not marked with 'await'
+115:** BUILD FAILED **
+123:=== exit=65 ===
+
+## 启动命令（本轮未执行，仅供修复后复测）
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise

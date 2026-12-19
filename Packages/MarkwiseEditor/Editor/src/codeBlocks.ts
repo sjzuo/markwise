@@ -1,6 +1,6 @@
 import { syntaxTree } from "@codemirror/language";
-import { EditorState, type Range } from "@codemirror/state";
-import { Decoration, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from "@codemirror/view";
+import { EditorState, StateField, type Range } from "@codemirror/state";
+import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import { requestNative } from "./bridge/native";
 
 class CodeBlockHeaderWidget extends WidgetType {
@@ -145,21 +145,14 @@ class InvisibleFenceWidget extends WidgetType {
   }
 }
 
-export const codeBlocks = ViewPlugin.fromClass(
-  class {
-    decorations: ReturnType<typeof Decoration.set> = Decoration.none;
-
-    constructor(readonly view: EditorView) {
-      this.rebuild(view.state);
-    }
-
-    update(update: ViewUpdate): void {
-      if (update.docChanged || update.viewportChanged) this.rebuild(update.state);
-    }
-
-    private rebuild(state: EditorState): void {
-      this.decorations = Decoration.set(buildCodeBlockDecorations(state), true);
-    }
+// Block-level decorations must be provided by a StateField in CodeMirror 6.
+// A ViewPlugin may provide inline decorations, but providing a block widget
+// from it throws during document rendering and aborts the native doc.load call.
+export const codeBlocks = StateField.define<ReturnType<typeof Decoration.set>>({
+  create: state => Decoration.set(buildCodeBlockDecorations(state), true),
+  update: (decorations, transaction) => {
+    if (!transaction.docChanged && transaction.selection === undefined) return decorations;
+    return Decoration.set(buildCodeBlockDecorations(transaction.state), true);
   },
-  { decorations: (plugin) => plugin.decorations },
-);
+  provide: field => EditorView.decorations.from(field),
+});
