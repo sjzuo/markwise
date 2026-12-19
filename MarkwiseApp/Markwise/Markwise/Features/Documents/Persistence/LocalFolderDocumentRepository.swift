@@ -23,6 +23,39 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         var folders: [String: UUID] = [:]
         var trashedDocuments: Set<String> = []
         var trashedFolders: Set<String> = []
+        var documentTrashDates: [String: Date] = [:]
+        var folderTrashDates: [String: Date] = [:]
+
+        private enum CodingKeys: String, CodingKey {
+            case documents, folders, trashedDocuments, trashedFolders
+            case documentTrashDates, folderTrashDates
+        }
+
+        init(
+            documents: [String: UUID] = [:],
+            folders: [String: UUID] = [:],
+            trashedDocuments: Set<String> = [],
+            trashedFolders: Set<String> = [],
+            documentTrashDates: [String: Date] = [:],
+            folderTrashDates: [String: Date] = [:]
+        ) {
+            self.documents = documents
+            self.folders = folders
+            self.trashedDocuments = trashedDocuments
+            self.trashedFolders = trashedFolders
+            self.documentTrashDates = documentTrashDates
+            self.folderTrashDates = folderTrashDates
+        }
+
+        init(from decoder: Decoder) throws {
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            documents = try values.decodeIfPresent([String: UUID].self, forKey: .documents) ?? [:]
+            folders = try values.decodeIfPresent([String: UUID].self, forKey: .folders) ?? [:]
+            trashedDocuments = try values.decodeIfPresent(Set<String>.self, forKey: .trashedDocuments) ?? []
+            trashedFolders = try values.decodeIfPresent(Set<String>.self, forKey: .trashedFolders) ?? []
+            documentTrashDates = try values.decodeIfPresent([String: Date].self, forKey: .documentTrashDates) ?? [:]
+            folderTrashDates = try values.decodeIfPresent([String: Date].self, forKey: .folderTrashDates) ?? [:]
+        }
     }
 
     private let access: LocalFolderAccessSession
@@ -99,7 +132,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             wordCount: body.split { $0.isWhitespace || $0.isNewline }.count,
             searchText: [title, body].joined(separator: "\n"),
             isTrashed: isTrashed,
-            trashedAt: isTrashed ? modified : nil,
+            trashedAt: isTrashed ? index.documentTrashDates[relative] : nil,
             relativePath: relative,
             fileContentHash: fileFingerprint(data: bodyData),
             fileModifiedAt: modified
@@ -115,6 +148,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         let relative = relativePath(for: target)
         index.documents[relative] = document.id.rawValue
         index.trashedDocuments.remove(relative)
+        index.documentTrashDates.removeValue(forKey: relative)
         try ensureIndexIsSaved()
         return try await fetchDocument(id: document.id, libraryID: document.libraryID) ?? document
     }
@@ -141,6 +175,9 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             index.documents[newRelative] = oldID ?? document.id.rawValue
             if index.trashedDocuments.remove(oldRelative) != nil {
                 index.trashedDocuments.insert(newRelative)
+            }
+            if let trashDate = index.documentTrashDates.removeValue(forKey: oldRelative) {
+                index.documentTrashDates[newRelative] = trashDate
             }
         }
         try ensureIndexIsSaved()
@@ -174,6 +211,9 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             index.documents[newRelative] = identity
             if index.trashedDocuments.remove(oldRelative) != nil {
                 index.trashedDocuments.insert(newRelative)
+            }
+            if let trashDate = index.documentTrashDates.removeValue(forKey: oldRelative) {
+                index.documentTrashDates[newRelative] = trashDate
             }
             try ensureIndexIsSaved()
         }
@@ -228,6 +268,9 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         index.documents.removeValue(forKey: relative)
         index.documents[newRelative] = id.rawValue
         if index.trashedDocuments.remove(relative) != nil { index.trashedDocuments.insert(newRelative) }
+        if let trashDate = index.documentTrashDates.removeValue(forKey: relative) {
+            index.documentTrashDates[newRelative] = trashDate
+        }
         try ensureIndexIsSaved()
     }
 
@@ -235,8 +278,14 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         try validateLibrary(libraryID)
         guard let document = try await fetchDocument(id: id, libraryID: libraryID),
               let relative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
-        if isTrashed { index.trashedDocuments.insert(relative) }
-        else { index.trashedDocuments.remove(relative) }
+        if isTrashed {
+            if index.trashedDocuments.insert(relative).inserted {
+                index.documentTrashDates[relative] = date ?? .now
+            }
+        } else {
+            index.trashedDocuments.remove(relative)
+            index.documentTrashDates.removeValue(forKey: relative)
+        }
         try ensureIndexIsSaved()
     }
 
@@ -331,13 +380,27 @@ final class LocalFolderDocumentRepository: DocumentRepository {
 
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
         try validateLibrary(libraryID)
-        let rootURL = try folderURL(for: id)
-        let rootRelative = relativePath(for: rootURL)
-        let subtreePrefix = rootRelative + "/"
+        var rootURL = try folderURL(for: id)
+        var rootRelative = relativePath(for: rootURL)
 
+        if !isTrashed {
+            let parentPath = (rootRelative as NSString).deletingLastPathComponent
+            if !parentPath.isEmpty, parentPath != ".", index.trashedFolders.contains(parentPath) {
+                let destination = access.rootURL.appendingPathComponent(rootURL.lastPathComponent, isDirectory: true)
+                guard !fileManager.fileExists(atPath: destination.path) else {
+                    throw DocumentRepositoryError.duplicateName
+                }
+                try fileManager.moveItem(at: rootURL, to: destination)
+                let newRelative = relativePath(for: destination)
+                remapIndexPaths(from: rootRelative, to: newRelative)
+                rootURL = destination
+                rootRelative = newRelative
+            }
+        }
+
+        let subtreePrefix = rootRelative + "/"
         var folderPaths: Set<String> = [rootRelative]
         var documentPaths: Set<String> = []
-
         let enumerator = fileManager.enumerator(
             at: rootURL,
             includingPropertiesForKeys: [.isDirectoryKey, .isRegularFileKey],
@@ -354,19 +417,33 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 index.documents[relative] = index.documents[relative] ?? UUID()
             }
         }
-
-        // Include indexed descendants even if an external filesystem change has
-        // temporarily removed one of their paths; stale identities must retain
-        // consistent trash state until the index is reconciled.
         folderPaths.formUnion(index.folders.keys.filter { $0.hasPrefix(subtreePrefix) })
         documentPaths.formUnion(index.documents.keys.filter { $0.hasPrefix(subtreePrefix) })
 
         if isTrashed {
-            index.trashedFolders.formUnion(folderPaths)
-            index.trashedDocuments.formUnion(documentPaths)
+            let cascadeDate = index.folderTrashDates[rootRelative] ?? date ?? .now
+            for path in folderPaths where !index.trashedFolders.contains(path) {
+                index.trashedFolders.insert(path)
+                index.folderTrashDates[path] = cascadeDate
+            }
+            for path in documentPaths where !index.trashedDocuments.contains(path) {
+                index.trashedDocuments.insert(path)
+                index.documentTrashDates[path] = cascadeDate
+            }
         } else {
-            index.trashedFolders.subtract(folderPaths)
-            index.trashedDocuments.subtract(documentPaths)
+            let cascadeDate = index.folderTrashDates[rootRelative]
+            for path in folderPaths where index.trashedFolders.contains(path) {
+                if path == rootRelative || (cascadeDate != nil && index.folderTrashDates[path] == cascadeDate) {
+                    index.trashedFolders.remove(path)
+                    index.folderTrashDates.removeValue(forKey: path)
+                }
+            }
+            for path in documentPaths where index.trashedDocuments.contains(path) {
+                if cascadeDate != nil && index.documentTrashDates[path] == cascadeDate {
+                    index.trashedDocuments.remove(path)
+                    index.documentTrashDates.removeValue(forKey: path)
+                }
+            }
         }
         try ensureIndexIsSaved()
     }
@@ -499,6 +576,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 index.documents.removeValue(forKey: path)
                 index.documents[mapped] = id
                 if index.trashedDocuments.remove(path) != nil { index.trashedDocuments.insert(mapped) }
+                if let date = index.documentTrashDates.removeValue(forKey: path) { index.documentTrashDates[mapped] = date }
             }
         }
         for (path, id) in index.folders {
@@ -506,6 +584,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 index.folders.removeValue(forKey: path)
                 index.folders[mapped] = id
                 if index.trashedFolders.remove(path) != nil { index.trashedFolders.insert(mapped) }
+                if let date = index.folderTrashDates.removeValue(forKey: path) { index.folderTrashDates[mapped] = date }
             }
         }
     }
