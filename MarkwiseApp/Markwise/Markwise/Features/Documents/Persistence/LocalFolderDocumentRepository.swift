@@ -323,7 +323,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             throw DocumentRepositoryError.invalidParent
         }
         let target = destinationFolder.appendingPathComponent(source.lastPathComponent, isDirectory: true)
-        guard !fileManager.fileExists(atPath: target.path) else { throw LocalFolderRepositoryError.duplicateName }
+        guard !fileManager.fileExists(atPath: target.path) else { throw DocumentRepositoryError.duplicateName }
         try fileManager.moveItem(at: source, to: target)
         remapIndexPaths(from: relativePath(for: source), to: relativePath(for: target))
         try ensureIndexIsSaved()
