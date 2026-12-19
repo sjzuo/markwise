@@ -15,7 +15,7 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
         fi
 
         mkdir -p "$2"
-        printf 'validated\\n' > "$2/editor-resources-valid"
+        : > "$2/editor-resources-valid"
         """#
 
         // A prebuild command runs before build planning on every invocation.
