@@ -70,7 +70,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         }
 
         record.title = normalized
-        record.searchText = [normalized, record.body].joined(separator: "\\n")
+        record.searchText = [normalized, record.body].joined(separator: "\n")
         record.updatedAt = .now
         try saveContext()
         guard let updated = record.value() else {
@@ -158,7 +158,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
 
         record.folderID = folderID?.rawValue
         record.title = destinationTitle
-        record.searchText = [destinationTitle, record.body].joined(separator: "\\n")
+        record.searchText = [destinationTitle, record.body].joined(separator: "\n")
         record.updatedAt = .now
         try saveContext()
     }
