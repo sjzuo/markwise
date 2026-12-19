@@ -58,7 +58,7 @@ Examples:
 
 ```sh
 bash scripts/build-and-verify-app.sh macos
-./scripts/build-and-verify-app.sh ios-simulator
+bash scripts/build-and-verify-app.sh ios-simulator
 ```
 
 This wrapper is a local build-and-artifact gate, not a substitute for device testing, UI review, signing, notarization, or release acceptance. Its behavior must be verified on a Mac with Xcode 27 before treating P2-03 as closed.
