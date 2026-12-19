@@ -1,0 +1,28 @@
+=== 2026-12-19 07:57:10 iOS Simulator 构建 ===
+命令: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath .build/MarkwiseiOS CODE_SIGNING_ALLOWED=NO build
+2026-12-19 07:57:18.627 appintentsnltrainingprocessor[12777:38847536] Parsing options for appintentsnltrainingprocessor
+2026-12-19 07:57:18.627 appintentsnltrainingprocessor[12777:38847536] Starting AppIntents SSU YAML Generation
+2026-12-19 07:57:18.629 appintentsnltrainingprocessor[12777:38847536] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app
+
+Validate /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-validationUtility /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /usr/bin/touch -c /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseiOS/SDKExplicitPrecompiledModules
+
+note: Disabling hardened runtime with ad-hoc codesigning. (in target 'Markwise' from project 'Markwise')
+** BUILD SUCCEEDED **
+
+EXIT=0

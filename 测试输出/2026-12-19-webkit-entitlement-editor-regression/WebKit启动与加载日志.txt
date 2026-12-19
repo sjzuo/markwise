@@ -1,0 +1,65 @@
+# WebKit 启动与加载日志（正式构建）
+采集时间: 2026-12-19 07:57:45  PID=12823
+
+## 1. 应用与 WebKit 子进程树
+12823     1 759968 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise
+12844     1  25792 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+12845     1  73200 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+12847     1  10144 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+21739     1    672 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+21740     1   7984 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+21741     1    640 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+22040     1    736 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+22041     1   8048 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+22042     1    720 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+22357     1    672 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+22358     1   7984 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+
+## 2. WebKit 关键事件
+2026-12-19 07:57:38.799005+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x78ef68a818 - [pageProxyID=8, webPageID=9, PID=0] WebPageProxy::loadRequest:
+2026-12-19 07:57:38.847772+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x13611c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-19 07:57:38.847869+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x1360ac680 - [PID=12845] WebProcessProxy::didFinishLaunching:
+2026-12-19 07:57:38.848357+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Process] 0x136190180 - NetworkProcessProxy::didFinishLaunching
+2026-12-19 07:57:38.872631+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Layout] WebContent[12845] [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-12-19 07:57:38.872867+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[12845] 0x102580738 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 11 for the '<private>' scheme
+2026-12-19 07:57:38.872885+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[12845] 0x102580738 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 4 for the '<private>' scheme
+2026-12-19 07:57:38.873940+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Loading] WebContent[12845] [webPageID=9] WebPage::loadRequest: navigationID=15, shouldTreatAsContinuingLoad=0, lastNavigationWasAppInitiated=1, existingNetworkResourceLoadIdentifierToResume=0
+2026-12-19 07:57:38.958023+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] 0x1140600e0 - [resourceLoader=0x115032c00, frameLoader=0x1140f0e00, frame=0x1141f00c0, webPageID=9, frameID=4294967297, resourceID=20] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-19 07:57:38.967134+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=20] WebURLSchemeTaskProxy::didReceiveData: Received data during response processing, queuing it.
+2026-12-19 07:57:38.967144+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=20] WebURLSchemeTaskProxy::didComplete
+2026-12-19 07:57:38.968275+0800 0x250c5f5  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x78ef68a818 - [pageProxyID=8, webPageID=9, PID=12845] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-19 07:57:38.968938+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] 0x1140600e0 - [resourceLoader=0x115020000, frameLoader=0x1140f0e00, frame=0x1141f00c0, webPageID=9, frameID=4294967297, resourceID=26] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-19 07:57:38.968979+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] 0x1140600e0 - [resourceLoader=0x115020600, frameLoader=0x1140f0e00, frame=0x1141f00c0, webPageID=9, frameID=4294967297, resourceID=27] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-19 07:57:38.968994+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=20] WebURLSchemeTaskProxy::didComplete
+2026-12-19 07:57:38.969308+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=26] WebURLSchemeTaskProxy::didComplete
+2026-12-19 07:57:38.969690+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Network] WebContent[12845] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=27] WebURLSchemeTaskProxy::didComplete
+2026-12-19 07:57:38.969857+0800 0x250c73f  Default     0x0                  12823  0    Markwise: (WebKit) [com.apple.WebKit:Layout] WebContent[12845]: [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+
+## 3. 崩溃/重试相关（应为空）
+
+## 4. MarkwiseEditor 日志
+
+## 5. 第二轮会话（pid=��重启后 08:04 起）进程与事件
+17331  26416 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+17340  10288 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+17996  72496 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+21739    672 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+21740   7984 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+21741    640 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+
+### 5.1 WebKit 事件（scheme 加载）
+2026-12-19 08:08:27.216093+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17332] 0x1009f0818 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 11 for the '<private>' scheme
+2026-12-19 08:08:27.216111+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17332] 0x1009f0818 - [webPageID=9] WebPage::registerURLSchemeHandler: Registered handler 4 for the '<private>' scheme
+2026-12-19 08:08:27.324504+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x77575e9818 - [pageProxyID=8, webPageID=9, PID=17332] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-19 08:08:43.199052+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17561] 0x104cd0848 - [webPageID=68] WebPage::registerURLSchemeHandler: Registered handler 70 for the '<private>' scheme
+2026-12-19 08:08:43.199071+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17561] 0x104cd0848 - [webPageID=68] WebPage::registerURLSchemeHandler: Registered handler 63 for the '<private>' scheme
+2026-12-19 08:08:43.234013+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x77575ea018 - [pageProxyID=67, webPageID=68, PID=17561] WebPageProxy::didCommitLoadForFrame: frameID=4294967298, isMainFrame=1
+2026-12-19 08:09:12.010033+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17996] 0x102f80788 - [webPageID=128] WebPage::registerURLSchemeHandler: Registered handler 130 for the '<private>' scheme
+2026-12-19 08:09:12.010051+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Process] WebContent[17996] 0x102f80788 - [webPageID=128] WebPage::registerURLSchemeHandler: Registered handler 123 for the '<private>' scheme
+2026-12-19 08:09:12.049525+0800 0x2510779  Default     0x0                  17174  0    Markwise: (WebKit) [com.apple.WebKit:Loading] 0x77575e8818 - [pageProxyID=127, webPageID=128, PID=17996] WebPageProxy::didCommitLoadForFrame: frameID=4294967299, isMainFrame=1
+
+### 5.2 崩溃/AttributeGraph/重试（应为空）
+(以上为空表示未发现)
+
+### 5.3 DiagnosticReports
+-rw-------@ 1 sjzuo  _analyticsusers  30073 Dec 19 07:11 Markwise-2026-12-19-071130.ips

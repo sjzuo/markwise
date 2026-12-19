@@ -1,0 +1,33 @@
+=== 2026-12-19 07:56:57 macOS Debug clean build ===
+命令: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/MarkwiseMac clean build
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+    Signing Identity:     "Apple Development: shaojiazuo@163.com (63QCZZZ693)"
+    
+    /usr/bin/codesign --force --sign 9260160B92E8E76A77146771F5729FEDBC5C425F -o runtime --entitlements /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app
+
+RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app
+
+Validate /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-validationUtility /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /usr/bin/touch -c /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app
+
+RegisterWithLaunchServices /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-lsregisterurl --record-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Products/Debug/Markwise.app
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MarkwiseMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+EXIT=0
