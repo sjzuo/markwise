@@ -1,0 +1,48 @@
+=== macOS 回归构建日志（第二十八轮）===
+命令：MARKWISE_ARTIFACTS_DIR=/tmp/r28/artifacts bash scripts/build-and-verify-app.sh macos
+开始 2026-12-19 19:30:19 CST；结束 2026-12-19 19:30:33 CST（耗时约 14 s）
+脚本退出码：0
+
+--- 运行时头部输出 ---
+[Markwise] Platform: macos
+[Markwise] Isolated DerivedData: /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T//markwise-derived-data.mVCfCB
+[Markwise] Build log: /tmp/r28/artifacts/logs/macos-20261219T113019Z-98454.log
+Command line invocation:
+--- xcodebuild 结果 ---
+BUILD SUCCEEDED=1  BUILD FAILED=0
+--- 实际产物目录 ---
+/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.mVCfCB/Build/Products/Debug/Markwise.app
+--- 尾部输出 ---
+
+[Markwise] Build and artifact verification passed.
+App: /tmp/r28/artifacts/macos/20261219T113019Z-98454/Markwise.app
+Verification: /tmp/r28/artifacts/macos/20261219T113019Z-98454/verification.txt
+Log: /tmp/r28/artifacts/logs/macos-20261219T113019Z-98454.log
+
+--- verification.txt ---
+Platform: macos
+Scheme: Markwise
+Configuration: Debug
+Products configuration directory: Debug
+Build exit status: 0
+Editor source index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Editor packaged index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Full editor-dist comparison: passed
+DerivedData: isolated temporary directory (removed after verification)
+
+--- 与源目录全量对比 ---
+diff exit=0
+--- SHA-256 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r28/artifacts/macos/20261219T113019Z-98454/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+--- 平台标识 ---
+Array {
+    MacOSX
+}
+
+--- 两平台产物共存与隔离 ---
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/verification.txt
+/tmp/r28/artifacts/macos/20261219T113019Z-98454/Markwise.app
+/tmp/r28/artifacts/macos/20261219T113019Z-98454/verification.txt
+--- 临时目录残留 ---
+(无残留)

@@ -1,0 +1,75 @@
+=== 工程状态检查日志（第二十八轮）===
+检查时间：2026-12-19 19:32:03 CST
+
+--- git remote ---
+origin	https://github.com/sjzuo/markwise.git (fetch)
+origin	https://github.com/sjzuo/markwise.git (push)
+--- 当前分支 ---
+feat/editor-reliability-recovery
+--- HEAD ---
+107ac12c78ff4117de1fa45a0d6f5cc8d3dfae00
+--- 本轮基准 ---
+107ac12c78ff4117de1fa45a0d6f5cc8d3dfae00
+--- 是否一致 ---
+一致
+
+--- 基准相对上一轮测试提交的变更 ---
+107ac12 docs: record simulator product path correction
+b8d0227 docs: explain platform-specific app product directories
+7579f59 fix: locate iOS simulator app product directory
+
+ docs/09-delivery/build-and-release.md | 2 +-
+ docs/CHANGELOG.md                     | 1 +
+ scripts/build-and-verify-app.sh       | 7 ++++++-
+ 3 files changed, 8 insertions(+), 2 deletions(-)
+
+--- 工程结构 ---
+Markwise.xcodeproj: 存在
+MarkwiseCore
+MarkwiseEditor
+MarkwiseMac: 缺失  MarkwiseiOS: 缺失
+仓库内 build/: 不存在
+
+--- 脚本信息 ---
+100644 66b62c50238069de7f10da0887fb8c4858fbefad 0	scripts/build-and-verify-app.sh
+     142 scripts/build-and-verify-app.sh
+7a9f02c061a99b0801040dd914245a2d7a923709039e36c8eeade6350cfd4f22  scripts/build-and-verify-app.sh
+--- 关键行 ---
+24:    PRODUCTS_CONFIGURATION="$CONFIGURATION"
+28:    PRODUCTS_CONFIGURATION="$CONFIGURATION-iphonesimulator"
+92:BUILT_APP="$DERIVED_DATA/Build/Products/$PRODUCTS_CONFIGURATION/Markwise.app"
+131:Products configuration directory: $PRODUCTS_CONFIGURATION
+
+--- 文档变更核对 ---
+51:Use `scripts/build-and-verify-app.sh` from the repository root after building the Editor H5 resources. It accepts `macos` or `ios-simulator` and builds the `Markwise` scheme with code signing disabled. The macOS product is read from `Build/Products/Debug/`, while the iOS Simulator product is read from `Build/Products/Debug-iphonesimulator/`; these platform-specific Xcode product directories must not be conflated.
+15:- Resolve the platform-specific Xcode product directory for iOS Simulator (`Debug-iphonesimulator`) instead of assuming the macOS `Debug` directory; retain explicit product-path diagnostics.
+
+--- 未提交变更（含本机状态文件）---
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/project.xcworkspace/xcuserdata/sjzuo.xcuserdatad/UserInterfaceState.xcuserstate
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+ M Packages/MarkwiseCore/.swiftpm/xcode/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-ios-simulator-product-path-regression/"
+--- 排除本机 xcuserdata/xcscheme 与测试输出后的产品代码变更 ---
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-ios-simulator-product-path-regression/"
+
+--- 产品源码/脚本/文档是否有改动 ---
+ .../xcschemes/xcschememanagement.plist              |   2 +-
+ .../xcschemes/xcschememanagement.plist              |   2 +-
+ 3 files changed, 2 insertions(+), 2 deletions(-)
+工作区产品文件 diff 行数：29
+
+--- H5 源文件 SHA256 复核 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+
+--- 本轮证据目录 ---
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/:
+Markwise.app
+verification.txt
+
+/tmp/r28/artifacts/macos/20261219T113019Z-98454/:
+Markwise.app
+verification.txt
+d1-buildfail.log d2-noapp-ios.log d2-noapp-macos.log d3-valid.log d4-noentry.log d5-mismatch.log d6-fail-after-success.log d7-misplaced.log e1-missing.log e2-empty.log ios-run.log macos-run.log s-badarg.log s-noarg.log 
+
+--- 报告结束时间（提交前）---
+2026-12-19 19:32:03 CST

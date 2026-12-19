@@ -1,0 +1,73 @@
+=== iOS Simulator 真实构建日志（第二十八轮）===
+基准 SHA：107ac12c78ff4117de1fa45a0d6f5cc8d3dfae00
+脚本：scripts/build-and-verify-app.sh SHA256 7a9f02c061a99b0801040dd914245a2d7a923709039e36c8eeade6350cfd4f22
+命令：MARKWISE_ARTIFACTS_DIR=/tmp/r28/artifacts bash scripts/build-and-verify-app.sh ios-simulator
+开始 2026-12-19 19:29:58 CST；结束 2026-12-19 19:30:12 CST（耗时约 14 s）
+脚本退出码：0
+
+--- 运行时头部输出 ---
+[Markwise] Platform: ios-simulator
+[Markwise] Isolated DerivedData: /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T//markwise-derived-data.WyLbVr
+[Markwise] Build log: /tmp/r28/artifacts/logs/ios-simulator-20261219T112958Z-97925.log
+Command line invocation:
+
+--- xcodebuild 结果 ---
+BUILD SUCCEEDED=1  BUILD FAILED=0
+
+--- 实际产物目录（xcodebuild 输出）---
+/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.WyLbVr/Build/Products/Debug-iphonesimulator/Markwise.app
+
+--- 脚本尾部输出 ---
+
+[Markwise] Build and artifact verification passed.
+App: /tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app
+Verification: /tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/verification.txt
+Log: /tmp/r28/artifacts/logs/ios-simulator-20261219T112958Z-97925.log
+
+--- 发布目录树 ---
+/tmp/r28/artifacts/ios-simulator
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/verification.txt
+
+--- verification.txt ---
+Platform: ios-simulator
+Scheme: Markwise
+Configuration: Debug
+Products configuration directory: Debug-iphonesimulator
+Build exit status: 0
+Editor source index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Editor packaged index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Full editor-dist comparison: passed
+DerivedData: isolated temporary directory (removed after verification)
+
+--- Bundle 内 editor-dist 路径 ---
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist
+--- 文件清单 ---
+./.gitkeep
+./assets/index-NKTO4hMB.js
+./index.html
+
+--- 与源目录全量对比 ---
+diff exit=0
+
+--- SHA-256 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/index.html
+index.html 字节数：414
+
+--- 平台标识 ---
+Array {
+    iPhoneSimulator
+}
+--- 可执行文件 ---
+Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app/Markwise (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/tmp/r28/artifacts/ios-simulator/20261219T112958Z-97925/Markwise.app/Markwise (for architecture arm64):	Mach-O 64-bit executable arm64
+
+--- 是否为唯一 run 目录 ---
+ios-simulator 下 run 目录数：1
+整个 artifacts 下 Markwise.app 数量：2
+
+--- 临时目录残留 ---
+(无残留)

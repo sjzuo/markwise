@@ -1,0 +1,96 @@
+=== 脚本静态检查日志（第二十八轮）===
+脚本：scripts/build-and-verify-app.sh  142 行  100644  blob 66b62c5
+SHA256：7a9f02c061a99b0801040dd914245a2d7a923709039e36c8eeade6350cfd4f22
+
+--- bash -n ---
+exit=0
+
+--- 参数校验 ---
+无参数 exit=2
+非法平台 exit=2
+
+--- 平台目录分支（第 21-30 行）---
+case "$PLATFORM" in
+  macos)
+    DESTINATION="platform=macOS"
+    PRODUCTS_CONFIGURATION="$CONFIGURATION"
+    ;;
+  ios-simulator)
+    DESTINATION="generic/platform=iOS Simulator"
+    PRODUCTS_CONFIGURATION="$CONFIGURATION-iphonesimulator"
+    ;;
+  *)
+
+--- 产物路径构造（第 92 行）---
+BUILT_APP="$DERIVED_DATA/Build/Products/$PRODUCTS_CONFIGURATION/Markwise.app"
+
+--- 定位失败诊断（第 93-97 行）---
+if [[ ! -d "$BUILT_APP" ]]; then
+  printf 'Build succeeded but expected App product is missing: %s\n' "$BUILT_APP" >&2
+  printf 'Available App products:\n' >&2
+  find "$DERIVED_DATA/Build/Products" -maxdepth 3 -name '*.app' -print >&2 || true
+  exit 1
+
+--- 失败退出与 PIPESTATUS（第 75-90 行）---
+set +e
+xcodebuild \
+  -project "$PROJECT_PATH" \
+  -scheme "$SCHEME" \
+  -configuration "$CONFIGURATION" \
+  -destination "$DESTINATION" \
+  -derivedDataPath "$DERIVED_DATA" \
+  CODE_SIGNING_ALLOWED=NO \
+  build 2>&1 | tee "$LOG_FILE"
+BUILD_STATUS=${PIPESTATUS[0]}
+set -e
+
+if [[ "$BUILD_STATUS" -ne 0 ]]; then
+  printf '\n[Markwise] xcodebuild failed (exit %s); no App artifact was published.\n' "$BUILD_STATUS" >&2
+  exit "$BUILD_STATUS"
+fi
+
+--- 临时目录与清理（第 61-67 行）---
+DERIVED_DATA="$(mktemp -d "${TMPDIR:-/tmp}/markwise-derived-data.XXXXXX")"
+STAGING_DIR="$(mktemp -d "${TMPDIR:-/tmp}/markwise-app-staging.XXXXXX")"
+
+cleanup() {
+  rm -rf "$DERIVED_DATA" "$STAGING_DIR"
+}
+trap cleanup EXIT
+
+--- verification.txt 模板（第 126-137 行）---
+
+cat > "$RUN_DIR/verification.txt" <<EOF
+Platform: $PLATFORM
+Scheme: $SCHEME
+Configuration: $CONFIGURATION
+Products configuration directory: $PRODUCTS_CONFIGURATION
+Build exit status: $BUILD_STATUS
+Editor source index.html SHA-256: $SOURCE_SHA
+Editor packaged index.html SHA-256: $PACKAGED_SHA
+Full editor-dist comparison: passed
+DerivedData: isolated temporary directory (removed after verification)
+EOF
+
+--- 全脚本仍含 Build/Products 的行 ---
+92:BUILT_APP="$DERIVED_DATA/Build/Products/$PRODUCTS_CONFIGURATION/Markwise.app"
+96:  find "$DERIVED_DATA/Build/Products" -maxdepth 3 -name '*.app' -print >&2 || true
+--- 是否残留硬编码 Debug 路径 ---
+无硬编码 Debug 路径
+--- 是否可能搜索历史产物 ---
+无
+--- shellcheck ---
+shellcheck 未安装（NOT TESTED）
+
+--- 文档核对 ---
+51:Use `scripts/build-and-verify-app.sh` from the repository root after building the Editor H5 resources. It accepts `macos` or `ios-simulator` and builds the `Markwise` scheme with code signing disabled. The macOS product is read from `Build/Products/Debug/`, while the iOS Simulator product is read from `Build/Products/Debug-iphonesimulator/`; these platform-specific Xcode product directories must not be conflated.
+15:- Resolve the platform-specific Xcode product directory for iOS Simulator (`Debug-iphonesimulator`) instead of assuming the macOS `Debug` directory; retain explicit product-path diagnostics.
+
+--- 静态审查结论 ---
+1) 两个平台的 products 目录显式分支：macos→Debug，ios-simulator→Debug-iphonesimulator（第 24、28 行）
+2) BUILT_APP 不再硬编码 Debug，统一使用 PRODUCTS_CONFIGURATION（第 92 行）
+3) 定位失败时输出期望路径 + find 实际发现的 *.app 列表（第 94-96 行），诊断信息足以区分误判与真缺失
+4) BUILD_STATUS 取 PIPESTATUS[0]，失败先 exit，早于任何复制（第 84-90 行）
+5) mktemp 独立 DerivedData/staging + trap cleanup EXIT，无历史目录回退（第 61-67 行）
+6) verification.txt 新增 Products configuration directory 字段（第 131 行）
+7) 不依赖 Python/jq/plutil，仅 xcodebuild/ditto/diff/shasum 等系统命令
