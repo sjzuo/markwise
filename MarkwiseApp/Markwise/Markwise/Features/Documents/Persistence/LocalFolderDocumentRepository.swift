@@ -49,9 +49,13 @@ final class LocalFolderDocumentRepository: DocumentRepository {
     }
 
     func fetchDocument(id: DocumentID, libraryID: UUID) async throws -> MarkwiseDocument? {
-        guard libraryID == access.libraryID.rawValue else { throw DocumentRepositoryError.libraryMismatch }
-        return try await fetchDocuments(libraryID: libraryID, includingTrashed: true)
-            .first { $0.id == id }
+        try validateLibrary(libraryID)
+        guard let relative = index.documents.first(where: { $0.value == id.rawValue })?.key else {
+            return nil
+        }
+        let fileURL = try safeURL(for: relative)
+        guard fileManager.fileExists(atPath: fileURL.path) else { return nil }
+        return try makeDocument(from: fileURL, relativePath: relative)
     }
 
     func fetchDocuments(libraryID: UUID, includingTrashed: Bool) async throws -> [MarkwiseDocument] {
@@ -61,40 +65,45 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             let relative = relativePath(for: fileURL)
             let isTrashed = index.trashedDocuments.contains(relative)
             guard includingTrashed || !isTrashed else { continue }
-            let bodyData = try coordinatedRead(from: fileURL)
-            guard let body = String(data: bodyData, encoding: .utf8) else {
-                throw LocalFolderRepositoryError.invalidUTF8
-            }
-            let values = try fileURL.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey, .fileSizeKey])
-            let folderPath = (relative as NSString).deletingLastPathComponent
-            let folderID = folderPath.isEmpty || folderPath == "." ? nil : FolderID(rawValue: folderIdentity(for: folderPath))
-            let id = documentIdentity(for: relative)
-            let title = fileURL.deletingPathExtension().lastPathComponent
-            let modified = values.contentModificationDate ?? .now
-            let byteCount = (values.fileSize ?? body.lengthOfBytes(using: .utf8))
-            results.append(MarkwiseDocument(
-                id: DocumentID(rawValue: id),
-                libraryID: libraryID,
-                folderID: folderID,
-                title: title,
-                body: body,
-                bodyStorage: .file,
-                createdAt: values.creationDate ?? modified,
-                updatedAt: modified,
-                contentRevision: 0,
-                lastSyncedRevision: 0,
-                byteCount: byteCount,
-                lineCount: body.isEmpty ? 1 : body.components(separatedBy: .newlines).count,
-                wordCount: body.split { $0.isWhitespace || $0.isNewline }.count,
-                searchText: [title, body].joined(separator: "\n"),
-                isTrashed: isTrashed,
-                trashedAt: isTrashed ? modified : nil,
-                relativePath: relative,
-                fileContentHash: fileFingerprint(data: bodyData),
-                fileModifiedAt: modified
-            ))
+            results.append(try makeDocument(from: fileURL, relativePath: relative))
         }
         return results.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    private func makeDocument(from fileURL: URL, relativePath relative: String) throws -> MarkwiseDocument {
+        let bodyData = try coordinatedRead(from: fileURL)
+        guard let body = String(data: bodyData, encoding: .utf8) else {
+            throw LocalFolderRepositoryError.invalidUTF8
+        }
+        let values = try fileURL.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey, .fileSizeKey])
+        let folderPath = (relative as NSString).deletingLastPathComponent
+        let folderID = folderPath.isEmpty || folderPath == "." ? nil : FolderID(rawValue: folderIdentity(for: folderPath))
+        let id = documentIdentity(for: relative)
+        let title = fileURL.deletingPathExtension().lastPathComponent
+        let modified = values.contentModificationDate ?? .now
+        let byteCount = values.fileSize ?? body.lengthOfBytes(using: .utf8)
+        let isTrashed = index.trashedDocuments.contains(relative)
+        return MarkwiseDocument(
+            id: DocumentID(rawValue: id),
+            libraryID: access.libraryID.rawValue,
+            folderID: folderID,
+            title: title,
+            body: body,
+            bodyStorage: .file,
+            createdAt: values.creationDate ?? modified,
+            updatedAt: modified,
+            contentRevision: 0,
+            lastSyncedRevision: 0,
+            byteCount: byteCount,
+            lineCount: body.isEmpty ? 1 : body.components(separatedBy: .newlines).count,
+            wordCount: body.split { $0.isWhitespace || $0.isNewline }.count,
+            searchText: [title, body].joined(separator: "\n"),
+            isTrashed: isTrashed,
+            trashedAt: isTrashed ? modified : nil,
+            relativePath: relative,
+            fileContentHash: fileFingerprint(data: bodyData),
+            fileModifiedAt: modified
+        )
     }
 
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument {
@@ -185,14 +194,22 @@ final class LocalFolderDocumentRepository: DocumentRepository {
     func updateDocumentMetrics(id: DocumentID, libraryID: UUID, wordCount: Int, lineCount: Int) async throws {
         try validateLibrary(libraryID)
         guard wordCount >= 0, lineCount >= 1,
-              try await fetchDocument(id: id, libraryID: libraryID) != nil else {
+              let relative = index.documents.first(where: { $0.value == id.rawValue })?.key else {
+            throw LocalFolderRepositoryError.notFound
+        }
+        let url = try safeURL(for: relative)
+        guard fileManager.fileExists(atPath: url.path) else {
             throw LocalFolderRepositoryError.notFound
         }
     }
 
     func updateDocumentFolds(id: DocumentID, libraryID: UUID, folds: [DocumentFoldState]) async throws {
         try validateLibrary(libraryID)
-        guard try await fetchDocument(id: id, libraryID: libraryID) != nil else {
+        guard let relative = index.documents.first(where: { $0.value == id.rawValue })?.key else {
+            throw LocalFolderRepositoryError.notFound
+        }
+        let url = try safeURL(for: relative)
+        guard fileManager.fileExists(atPath: url.path) else {
             throw LocalFolderRepositoryError.notFound
         }
         // Fold state is editor metadata and is intentionally not written into Markdown.
