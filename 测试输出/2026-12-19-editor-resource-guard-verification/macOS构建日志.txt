@@ -1,0 +1,51 @@
+== 命令:
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS' -derivedDataPath /tmp/r17/dd-mac CODE_SIGNING_ALLOWED=NO build
+== 环境: Xcode 27.2 Build version 27B52 
+----------------------------------------
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination platform=macOS -derivedDataPath /tmp/r17/dd-mac CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  MarkwiseEditor: /tmp/r17/markwise/Packages/MarkwiseEditor @ local
+  MarkwiseCore: /tmp/r17/markwise/Packages/MarkwiseCore @ local
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+Compile plug-in “ValidateEditorResourcesPlugin” in package “markwiseeditor”
+[debug]: Compiling plugin to executable at /tmp/r17/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+[debug]: Using compiler /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+[debug]: Plugin compilation output directory '/tmp/r17/dd-mac/Build/Products/PluginExecutables'
+[debug]: Computed hash of plugin compilation inputs: f4f195abaf5c559085171f75001cd7fc89ba6e3f6ada6283df6f63c5b86696ec
+
+/tmp/r17/markwise/Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift:7:42: error: 'directoryURL' is unavailable
+ 5 | struct ValidateEditorResourcesPlugin: BuildToolPlugin {
+ 6 |     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
+ 7 |         let entryPoint = context.package.directoryURL
+   |                                          `- error: 'directoryURL' is unavailable
+ 8 |             .appending(path: "Sources/MarkwiseEditor/Resources/editor-dist/index.html")
+ 9 | 
+
+PackagePlugin.Package.directoryURL:3:14: note: 'directoryURL' was introduced in PackageDescription 6.0
+1 | struct Package {
+2 | @available(_PackageDescription 6.0)
+3 |   public let directoryURL: URL}
+  |              `- note: 'directoryURL' was introduced in PackageDescription 6.0
+4 | 
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	Compile plug-in “ValidateEditorResourcesPlugin” in package “markwiseeditor”
+	eyJibHVlcHJpbnRQcm92aWRlcl9wcm92aWRlckZpbGVQYXRoU3RyaW5nIjoiXC90bXBcL3IxN1wvbWFya3dpc2VcL01hcmt3aXNlQXBwXC9NYXJrd2lzZVwvTWFya3dpc2UueGNvZGVwcm9qIiwidHlwZSI6eyJibHVlcHJpbnRQcm92aWRlciI6e319fQ==
+	Building project Markwise with scheme Markwise and configuration Debug
+(3 failures)
+EXIT=65

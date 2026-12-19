@@ -1,0 +1,64 @@
+== 脚本: Packages/MarkwiseEditor/Build Editor.command（mode 644，非可执行）
+== 执行方式: PATH=<shim> bash "./Build Editor.command" < /dev/null（shim 仅替换 open 防止弹出 Finder）
+
+== 1) 成功路径（真实 npm）==
+----------------------------------------
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+
+added 37 packages in 649ms
+
+[2/3] 类型检查并构建 H5 生产资源……
+
+> @markwise/editor@0.1.0 build
+> tsc --noEmit && vite build --config vite.config.ts
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+../Sources/MarkwiseEditor/Resources/editor-dist/index.html                  0.41 kB │ gzip:   0.30 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js  537.80 kB │ gzip: 186.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 500ms
+
+> @markwise/editor@0.1.0 postbuild
+> touch Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
+
+
+[3/3] 验证构建产物……
+
+[MarkwiseEditor] 构建成功！
+资源目录：/tmp/r17/markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist
+
+EXIT=0
+
+== 2) 失败路径（npm run build 被 shim 置为失败）==
+----------------------------------------
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+
+added 37 packages in 817ms
+
+[2/3] 类型检查并构建 H5 生产资源……
+sha-npm-shim: simulated npm run build failure
+./Build Editor.command: line 33: status�: unbound variable
+EXIT=1
+
+== 3) Node 版本检查（shim 让 node -p 返回 18）==
+----------------------------------------
+
+[MarkwiseEditor] 构建失败：当前 Node.js 版本过低（需要 22 或更高版本）。
+按回车键关闭窗口……./Build Editor.command: line 26: status�: unbound variable
+EXIT=1
+
+== 4) trap 报错复现（macOS 自带 bash 3.2 + set -u）==
+----------------------------------------
+exit=127
+（退出码：1）
+exit=0

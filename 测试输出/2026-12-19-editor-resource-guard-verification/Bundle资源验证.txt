@@ -1,0 +1,70 @@
+# Bundle 资源验证（第十七轮 @ ec3ceb3）
+
+## 1. 期望验证的内容
+
+1. SwiftPM 资源 Bundle 内含非空 `editor-dist/index.html`；
+2. macOS `.app` 与 iOS Simulator `.app` 内均含 `editor-dist/index.html`；
+3. 各处资源与 H5 构建产物字节一致。
+
+## 2. 实际结果：无法验证（BLOCKED）
+
+本轮两端 App 构建失败，`Build/Products` 下没有任何 `.app` 产物：
+
+```
+find dd-mac/Build/Products dd-ios/Build/Products -maxdepth 2 -name "*.app"
+（无输出）
+```
+
+SwiftPM 包构建同样失败，`.build/out/Products/Debug` 下未生成 `MarkwiseEditor_MarkwiseEditor.bundle`：
+
+```
+swift build --package-path Packages/MarkwiseEditor
+→ EXIT=1
+→ Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift:7:42:
+   error: 'directoryURL' is unavailable
+```
+
+因此：
+
+| 判定项 | 结果 |
+| --- | --- |
+| SwiftPM Bundle 含 `editor-dist/index.html` | BLOCKED（包未构建成功，无 Bundle） |
+| macOS App 含 `editor-dist/index.html` | BLOCKED（无 `.app` 产物） |
+| iOS App 含 `editor-dist/index.html` | BLOCKED（无 `.app` 产物） |
+| 三处资源字节一致 | BLOCKED（同上） |
+| H5 源产物本身是否正确 | PASS（`index.html` 414 B + `assets/index-NKTO4hMB.js` 537,802 B，见 `H5构建与测试日志.txt`） |
+
+## 3. 构建失败证据（两端一致）
+
+macOS：
+
+```
+xcodebuild … -destination 'platform=macOS' -derivedDataPath /tmp/r17/dd-mac …
+/tmp/r17/markwise/Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift:7:42: error: 'directoryURL' is unavailable
+** BUILD FAILED **
+EXIT=65
+```
+
+iOS Simulator：
+
+```
+xcodebuild … -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/r17/dd-ios …
+/tmp/r17/markwise/Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift:7:42: error: 'directoryURL' is unavailable
+** BUILD FAILED **
+EXIT=65
+```
+
+## 4. 与上一轮对比
+
+| 轮次 | SHA | macOS | iOS | 两端 App 内 `editor-dist/index.html` |
+| --- | --- | --- | --- | --- |
+| 第十六轮 | `152e884` | BUILD SUCCEEDED | BUILD SUCCEEDED | 均存在，sha256 与源一致 |
+| 第十七轮 | `ec3ceb3` | **BUILD FAILED** | **BUILD FAILED** | **无产物，无法检查** |
+
+即本轮引入的插件使构建能力回退，属于跨轮次回归，需在修复后重跑本项验证。
+
+## 5. 结论
+
+- 资源打包链路在当前 SHA 上**不可验收**（BLOCKED）。
+- 不能以“Xcode 显示构建成功”为前提做任何推断；本轮连构建成功都不成立。
+- 修复 BUG-17-01 后，必须重跑：包构建 → macOS → iOS → 三处资源存在性与 sha256 一致性，并同时补做“缺资源时两端构建都失败且有提示”的负向验证。
