@@ -240,6 +240,19 @@ final class SwiftDataDocumentRepository: DocumentRepository {
             throw DocumentRepositoryError.notFound
         }
         try validateParent(parentID, libraryID: libraryID)
+
+        let siblings = try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        guard !siblings.contains(where: {
+            $0.id != id.rawValue
+                && !$0.isTrashed
+                && $0.parentID == parentID?.rawValue
+                && $0.name.localizedCaseInsensitiveCompare(record.name) == .orderedSame
+        }) else {
+            throw DocumentRepositoryError.duplicateName
+        }
+
         if let parentID {
             var ancestorID: UUID? = parentID.rawValue
             while let currentID = ancestorID {
