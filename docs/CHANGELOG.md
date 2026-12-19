@@ -10,23 +10,25 @@ This changelog tracks repository-level changes. It does not replace product rele
 
 - Preserve independently trashed descendants when deleting or restoring a parent folder by using cascade-owned trash timestamps in both persistence backends.
 - Restore a child folder as a visible root-level folder when its parent remains trashed; document the behavior and local index metadata migration.
-- Keep the editor resource-validation marker in the SwiftPM plugin work directory rather than the app resource bundle.
+- Restore incremental Editor resource validation dependencies: track the resource directory and `index.html`, and write the validation stamp in the SwiftPM plugin work directory rather than the H5 resource directory.
 
 ### Documentation
 
 - Establish a structured documentation information architecture.
 - Define document ownership, status labels, naming, and decision-record conventions.
 - Begin migrating the v1.1.2 design baseline into focused documents.
+- Document the Editor resource guard's incremental-build contract and required macOS/iOS regression sequence.
 
 ### Notes
 
 - The current design baseline is v1.1.2; implementation status has not been independently verified.
+- The resource-guard source change is awaiting full Markwise SwiftPM and Xcode incremental regression; it is not considered verified until those tests pass.
 
 ## 2026-12-17
 
 - 收敛新建库存储模式为「本地存储（文件夹）」与「数据库存储」两种。
 - 取消独立 iCloud Drive 文件夹模式；数据库库改为每库独立配置 iCloud 同步开关与状态。
-- 补充新建库弹窗动态联动、卸载数据影响、多库同步隔离及库详情展示要求。
+- 补充新建库弹窗动态联动、卸载数据影响、 多库同步隔离及库详情展示要求。
 - 确认新建库默认预选「本地存储」；数据库存储的 iCloud 同步默认 OFF。
 - 修正强制开发规则中的 UI 设计目录，明确当前设计稿位于仓库根目录 `UI 设计/`。
 - 标注 SwiftData + CloudKit 多库隔离为实现前必须完成的技术 Spike，避免仅用 UI 状态字段伪造隔离。
@@ -40,7 +42,6 @@ This changelog tracks repository-level changes. It does not replace product rele
 - 明确同一时刻最多展开一个菜单、危险操作使用警示色文字而非实心重色块。
 - 明确移动、复制、导出、软删除及本地文件不被回收站物理删除的边界。
 - 保留黑白极简视觉与单一连续 WYSIWYG 编辑画布，不引入源码/预览分屏或模式切换。
-
 
 ## Unreleased
 
