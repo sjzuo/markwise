@@ -139,7 +139,26 @@ final class SwiftDataDocumentRepository: DocumentRepository {
             throw DocumentRepositoryError.notFound
         }
         try validateFolder(folderID, libraryID: libraryID)
+
+        let siblings = try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        let baseTitle = record.title
+        var destinationTitle = baseTitle
+        var suffix = 2
+        while siblings.contains(where: {
+            $0.id != id.rawValue
+                && !$0.isTrashed
+                && $0.folderID == folderID?.rawValue
+                && $0.title.localizedCaseInsensitiveCompare(destinationTitle) == .orderedSame
+        }) {
+            destinationTitle = "\(baseTitle) \(suffix)"
+            suffix += 1
+        }
+
         record.folderID = folderID?.rawValue
+        record.title = destinationTitle
+        record.searchText = [destinationTitle, record.body].joined(separator: "\\n")
         record.updatedAt = .now
         try saveContext()
     }
@@ -234,12 +253,40 @@ final class SwiftDataDocumentRepository: DocumentRepository {
     }
 
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
-        guard let record = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
+        guard try folderRecord(id: id.rawValue, libraryID: libraryID) != nil else {
             throw DocumentRepositoryError.notFound
         }
-        record.isTrashed = isTrashed
-        record.trashedAt = isTrashed ? (date ?? .now) : nil
-        record.updatedAt = .now
+
+        let folders = try context.fetch(FetchDescriptor<FolderRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        var subtreeIDs: Set<UUID> = [id.rawValue]
+        var pendingIDs = [id.rawValue]
+        while let parentID = pendingIDs.popLast() {
+            let childIDs = folders
+                .filter { $0.parentID == parentID }
+                .map(\\.id)
+                .filter { !subtreeIDs.contains($0) }
+            subtreeIDs.formUnion(childIDs)
+            pendingIDs.append(contentsOf: childIDs)
+        }
+
+        let documents = try context.fetch(FetchDescriptor<DocumentRecord>(
+            predicate: #Predicate { $0.libraryID == libraryID }
+        ))
+        let trashedAt = isTrashed ? (date ?? .now) : nil
+        let now = Date.now
+
+        for folder in folders where subtreeIDs.contains(folder.id) {
+            folder.isTrashed = isTrashed
+            folder.trashedAt = trashedAt
+            folder.updatedAt = now
+        }
+        for document in documents where document.folderID.map(subtreeIDs.contains) == true {
+            document.isTrashed = isTrashed
+            document.trashedAt = trashedAt
+            document.updatedAt = now
+        }
         try saveContext()
     }
 
