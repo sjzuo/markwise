@@ -1,0 +1,9 @@
+# SwiftPM 资源恢复后构建
+还原: cp /tmp/r20/index.html.bak .../editor-dist/index.html
+---- 日志 ----
+mkdir: : No such file or directory
+Building for debugging...
+[3 / 5] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.22秒)
+
+SHA256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96

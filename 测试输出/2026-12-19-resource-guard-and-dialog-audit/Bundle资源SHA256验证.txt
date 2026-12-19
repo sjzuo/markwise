@@ -1,0 +1,27 @@
+# Bundle 资源 SHA256 验证（基线 cad869a，恢复并重建后）
+生成时间: 2026-12-19 14:56:00 CST
+
+## 源码包
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js
+
+## /tmp/r20/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r20/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  /tmp/r20/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/assets/index-NKTO4hMB.js
+
+## /tmp/r20/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r20/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  /tmp/r20/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/assets/index-NKTO4hMB.js
+
+## /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/assets/index-NKTO4hMB.js
+
+## /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  /tmp/r20/dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/assets/index-NKTO4hMB.js
+
+## 文件大小
+-rw-r--r--@ 1 sjzuo  staff  414 Dec 19 14:55 Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+
+结论: 五处 index.html 与 JS 的 SHA256 完全一致。

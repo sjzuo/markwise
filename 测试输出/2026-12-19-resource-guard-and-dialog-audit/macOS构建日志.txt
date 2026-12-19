@@ -1,0 +1,17 @@
+# macOS 构建日志（xcodebuild，全新 DerivedData /tmp/r20/dd-mac）
+
+## 正向（B1）
+** BUILD SUCCEEDED **
+
+## 负向：成功构建后移走 index.html 做增量构建（B2）
+        buildCommands: [SwiftPM.SPMCustomBuildCommand(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: "/bin/sh", arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi\nmkdir -p \"$(dirname \"$2\")\"\ntouch \"$2\"", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html", "/tmp/r20/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/editor-resources-valid.stamp"], environment: [:], workingDir: nil, inputPaths: [SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist">), SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html">)], outputPaths: ["/tmp/r20/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/editor-resources-valid.stamp"], pluginOutputDir: SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/tmp/r20/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">), sandboxProfile: Optional(SwiftPM.SPMSandboxProfile(strictness: Basics.Sandbox.Strictness.writableTemporaryDirectory, writableDirectories: [<AbsolutePath:"/tmp/r20/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">], readOnlyDirectories: [<AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor">])))]
+CustomTask Validate\ MarkwiseEditor\ H5\ resources 185a0646bbdf0b00b94a565ece5b2c47 (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD FAILED **
+	CustomTask Validate\ MarkwiseEditor\ H5\ resources 185a0646bbdf0b00b94a565ece5b2c47 (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+EXIT=65
+
+## 恢复资源后重建（B5）
+** BUILD SUCCEEDED **
+
+完整日志见构建命令输出（本轮保留关键行）。

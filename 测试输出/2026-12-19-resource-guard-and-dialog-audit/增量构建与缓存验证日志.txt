@@ -1,0 +1,36 @@
+# 增量构建与缓存验证
+
+## 1 无变更重复构建（正向）
+Building for debugging...
+Build complete! (0.18秒)
+
+## 2 资源缺失 + 未清理 .build 的第二次构建
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it?
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources d22d3b89b209b30db8bb66ebe3b6758c failed with a nonzero exit code. Command line:     cd /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor
+    /usr/bin/sandbox-exec -p \(version\ 1\)'
+'\(deny\ default\)'
+'\(import\ \"system.sb\"\)'
+...
+
+## 3 资源缺失 + 全新 scratch 路径
+Building for debugging...
+[Planning deferred tasks]
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it?
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources 881d9e6121b398243cc2ac70d22422cb failed with a nonzero exit code. Command line:     cd /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor
+
+## 4 空文件 + 未清理缓存
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources d22d3b89b209b30db8bb66ebe3b6758c failed with a nonzero exit code. Command line:     cd /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor
+    /usr/bin/sandbox-exec -p \(version\ 1\)'
+'\(deny\ default\)'
+...
+
+## 5 恢复资源后的增量构建
+mkdir: : No such file or directory
+Building for debugging...
+[3 / 5] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.22秒)
+
+结论: 资源缺失或为空时，热缓存与冷构建均失败（EXIT=1），未出现缓存绕过；恢复后增量构建成功。

@@ -1,0 +1,13 @@
+# SwiftPM 正常构建（资源存在）
+基线: feat/editor-reliability-recovery @ 00b9b6d（父提交 cad869a）
+执行: swift build --package-path Packages/MarkwiseEditor
+时间: 2026-12-19
+---- A1 首次构建 ----
+Building for debugging...
+[Planning deferred tasks]
+mkdir: : No such file or directory
+[4 / 10] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.40秒)
+---- A2 无变更重复构建 ----
+Building for debugging...
+Build complete! (0.18秒)

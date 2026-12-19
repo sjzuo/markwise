@@ -1,0 +1,12 @@
+# iOS Simulator 构建日志（xcodebuild，全新 DerivedData /tmp/r20/dd-ios）
+
+## 正向（B3）
+** BUILD SUCCEEDED **
+
+## 负向：移走 index.html 后增量构建（B4）
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD FAILED **
+EXIT=65
+
+## 恢复资源后重建（B6）
+** BUILD SUCCEEDED **
