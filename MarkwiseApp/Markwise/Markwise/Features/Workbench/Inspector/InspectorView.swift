@@ -50,11 +50,24 @@ struct InspectorView: View {
                 }
                 .task(id: request) {
                     let body = document.body
-                    let result = await Task.detached(priority: .userInitiated) {
-                        InspectorDocumentSummary(request: request, body: body)
-                    }.value
-                    guard !Task.isCancelled else { return }
-                    summary = result
+                    let worker = Task.detached(priority: .userInitiated) {
+                        try InspectorDocumentSummary(request: request, body: body)
+                    }
+
+                    do {
+                        let result = try await withTaskCancellationHandler {
+                            try await worker.value
+                        } onCancel: {
+                            worker.cancel()
+                        }
+                        guard !Task.isCancelled else { return }
+                        summary = result
+                    } catch is CancellationError {
+                        // A newer document request or a disappearing Inspector
+                        // cancels the detached parser instead of leaving it running.
+                    } catch {
+                        NSLog("[MarkwiseInspector] summary generation failed: %@", String(describing: error))
+                    }
                 }
             } else {
                 Text("选择一篇文稿以查看大纲与统计信息。")
@@ -205,13 +218,23 @@ private struct InspectorDocumentSummary: Sendable {
     let tableCount: Int
     let characterCount: Int
 
-    init(request: InspectorSummaryRequest, body: String) {
+    init(request: InspectorSummaryRequest, body: String) throws {
         self.request = request
 
         var headings: [InspectorHeadingItem] = []
         var totalHeadings = 0
         var totalTables = 0
-        body.enumerateLines { line, _ in
+        var lineCount = 0
+        var wasCancelled = false
+
+        body.enumerateLines { line, stop in
+            lineCount += 1
+            if lineCount.isMultiple(of: 128), Task.isCancelled {
+                wasCancelled = true
+                stop = true
+                return
+            }
+
             let prefix = line.prefix { $0 == "#" }
             if (1...6).contains(prefix.count),
                line.dropFirst(prefix.count).first == " " {
@@ -229,6 +252,10 @@ private struct InspectorDocumentSummary: Sendable {
             if trimmedLine.hasPrefix("|"), trimmedLine.contains("---") {
                 totalTables += 1
             }
+        }
+
+        if wasCancelled || Task.isCancelled {
+            throw CancellationError()
         }
 
         visibleHeadings = headings
