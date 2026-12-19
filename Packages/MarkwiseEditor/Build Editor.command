@@ -8,7 +8,7 @@ FAILURE_MESSAGE=""
 
 print_error() {
   printf '\n[MarkwiseEditor] 构建失败：%s\n' "$1" >&2
-  printf '按回车键关闭窗口……\\n'
+  printf '按回车键关闭窗口……\n'
   read -r _ || true
 }
 
