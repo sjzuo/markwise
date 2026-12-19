@@ -32,6 +32,7 @@ struct WorkbenchEditorPane: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(palette.documentCanvas)
     }
 
@@ -70,32 +71,30 @@ struct WorkbenchEditorPane: View {
     }
 
     private func documentHeading(_ document: MarkwiseDocument) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            Color.clear.frame(width: 56)
-            VStack(alignment: .leading, spacing: 8) {
-                Text(document.title)
-                    .font(.system(size: 36, weight: .semibold))
-                    .tracking(-0.5)
-                    .foregroundStyle(palette.primaryInk)
-                    .lineLimit(2)
+        VStack(alignment: .leading, spacing: 8) {
+            Text(document.title)
+                .font(.system(size: 36, weight: .semibold))
+                .tracking(-0.5)
+                .foregroundStyle(palette.primaryInk)
+                .lineLimit(2)
 
-                HStack(spacing: 8) {
-                    Text("\(document.wordCount.formatted()) 字")
-                    Text("·").foregroundStyle(palette.mutedInk)
-                    Text("更新于 \(document.updatedAt.formatted(date: .abbreviated, time: .shortened))")
-                }
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(palette.mutedInk)
-                .monospacedDigit()
+            HStack(spacing: 8) {
+                Text("\(document.wordCount.formatted()) 字")
+                Text("·").foregroundStyle(palette.mutedInk)
+                Text("更新于 \(document.updatedAt.formatted(date: .abbreviated, time: .shortened))")
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(palette.mutedInk)
+            .monospacedDigit()
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.leading, 56)
         .frame(maxWidth: 760, alignment: .leading)
         .frame(maxWidth: .infinity, alignment: .center)
         .padding(.horizontal, 28)
         .padding(.top, 32)
         .padding(.bottom, 32)
-        .background(palette.documentCanvas)
     }
 
     private func toolbarButton(

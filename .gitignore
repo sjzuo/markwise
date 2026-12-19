@@ -14,9 +14,15 @@
 npm-debug.log*
 
 # Build output
+.swiftpm/
+**/.swiftpm/
 build/
 dist/
 .build/
 
 # Node.js dependencies
 node_modules/
+
+# Generated editor bundle (run npm run build)
+Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/*
+!Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
