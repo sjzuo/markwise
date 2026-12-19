@@ -315,7 +315,8 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 libraryID: libraryID,
                 parentID: parentID,
                 name: url.lastPathComponent,
-                isTrashed: trashed
+                isTrashed: trashed,
+                trashedAt: trashed ? index.folderTrashDates[relative] : nil
             ))
             if index.folders[relative] == nil { index.folders[relative] = id }
         }
