@@ -5,6 +5,8 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
         let entryPoint = context.package.directory
             .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
+        let validationMarker = context.pluginWorkDirectory
+            .appending("ValidateEditorResources/editor-resources-valid")
 
         let validationScript = #"""
         if [ ! -s "$1" ]; then
@@ -14,15 +16,15 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             exit 1
         fi
 
-        mkdir -p "$2"
-        : > "$2/editor-resources-valid"
+        mkdir -p "$(dirname "$2")"
+        : > "$2"
         """#
 
-        // A prebuild command runs before build planning on every invocation.
-        // Do not declare index.html as an input: SwiftPM would reject a missing
-        // input before this script could print the actionable recovery message.
+        // A build command keeps its output in the plugin work directory. Unlike
+        // prebuildCommand's outputFilesDirectory, this marker is not copied into
+        // the target's resource bundle.
         return [
-            .prebuildCommand(
+            .buildCommand(
                 displayName: "Validate MarkwiseEditor H5 resources",
                 executable: Path("/bin/sh"),
                 arguments: [
@@ -30,11 +32,10 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
                     validationScript,
                     "markwise-editor-resource-guard",
                     entryPoint.string,
-                    context.pluginWorkDirectory
-                        .appending("ValidateEditorResources").string
+                    validationMarker.string
                 ],
-                outputFilesDirectory: context.pluginWorkDirectory
-                    .appending("ValidateEditorResources")
+                inputFiles: [entryPoint],
+                outputFiles: [validationMarker]
             )
         ]
     }
