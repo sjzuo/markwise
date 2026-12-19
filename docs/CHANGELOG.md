@@ -10,7 +10,7 @@ This changelog tracks repository-level changes. It does not replace product rele
 
 - Preserve independently trashed descendants when deleting or restoring a parent folder by using cascade-owned trash timestamps in both persistence backends.
 - Restore a child folder as a visible root-level folder when its parent remains trashed; document the behavior and local index metadata migration.
-- Restore incremental Editor resource validation dependencies: track the resource directory and `index.html`, and write the validation stamp in the SwiftPM plugin work directory rather than the H5 resource directory.
+- Restore incremental Editor resource validation: preflight `index.html` during plugin planning, then use a generated comment-only Swift source as the build dependency stamp so it is not copied into resource bundles.
 
 ### Documentation
 
@@ -22,7 +22,7 @@ This changelog tracks repository-level changes. It does not replace product rele
 ### Notes
 
 - The current design baseline is v1.1.2; implementation status has not been independently verified.
-- The resource-guard source change is awaiting full Markwise SwiftPM and Xcode incremental regression; it is not considered verified until those tests pass.
+- Second-fifth regression verified that missing/empty H5 resources now block SwiftPM, macOS and iOS Simulator incremental builds (P1-01 closed). That test also exposed marker pollution in Package/App bundles and a missing custom diagnostic on deletion; the latest source/documentation correction is awaiting another full regression. Failed Xcode builds may retain stale products under DerivedData, which must never be packaged after a nonzero exit.
 
 ## 2026-12-17
 
