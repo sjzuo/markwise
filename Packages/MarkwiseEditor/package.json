@@ -10,7 +10,8 @@
     "test:bridge": "node --experimental-strip-types --test Editor/tests/bridge-*.test.mjs",
     "test:dist": "node --test Editor/tests/dist-bundle.test.mjs",
     "test": "npm run test:bridge && npm run test:dist",
-    "test:render": "swift Editor/tests/render-probe.swift Sources/MarkwiseEditor/Resources/editor-dist/index.html"
+    "test:render": "swift Editor/tests/render-probe.swift Sources/MarkwiseEditor/Resources/editor-dist/index.html",
+    "postbuild": "touch Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
