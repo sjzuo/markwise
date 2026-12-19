@@ -1,0 +1,96 @@
+# 资源 Bundle 验证（第十六轮 @ 152e884）
+
+验证目标：`editor-dist/index.html` 是否在 SwiftPM 资源 Bundle 与 macOS/iOS App 产物中真实存在，且内容与 H5 构建源一致。
+
+## 1. 四处产物的文件清单
+
+### 1.1 H5 构建源（Package 内）
+
+```
+Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/
+     414 B  index.html
+       0 B  .gitkeep
+  537802 B  assets/index-NKTO4hMB.js
+```
+
+### 1.2 SwiftPM 资源 Bundle（`swift build --package-path Packages/MarkwiseEditor`）
+
+```
+Packages/MarkwiseEditor/.build/out/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/
+  Contents/Info.plist
+  Contents/Resources/editor-dist/index.html          414 B
+  Contents/Resources/editor-dist/.gitkeep              0 B
+  Contents/Resources/editor-dist/assets/index-NKTO4hMB.js  537802 B
+```
+
+### 1.3 macOS App（`dd-mac/Build/Products/Debug/Markwise.app`）
+
+```
+Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/
+     414 B  index.html
+       0 B  .gitkeep
+  537802 B  assets/index-NKTO4hMB.js
+```
+
+### 1.4 iOS Simulator App（`dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app`）
+
+```
+MarkwiseEditor_MarkwiseEditor.bundle/editor-dist/
+     414 B  index.html
+       0 B  .gitkeep
+  537802 B  assets/index-NKTO4hMB.js
+```
+
+> 说明：macOS 侧包结构为 `X.bundle/Contents/Resources/...`，iOS 侧为 `X.bundle/...`，这是两端 bundle 容器格式差异，不影响 `Bundle.module` 解析，路径层级由系统决定。
+
+## 2. sha256 一致性
+
+| 位置 | index.html | assets/index-NKTO4hMB.js |
+| --- | --- | --- |
+| H5 构建源 | `669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96` | `c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443` |
+| SwiftPM Bundle | 同上 | 同上 |
+| macOS App | 同上 | 同上 |
+| iOS App | 同上 | 同上 |
+
+结论：四处字节级一致，无截断、无旧版本残留 → **PASS**。
+
+## 3. index.html 引用完整性
+
+源码 `index.html` 仅一条资源引用：
+
+```html
+<script type="module" crossorigin src="./assets/index-NKTO4hMB.js"></script>
+```
+
+`./assets/index-NKTO4hMB.js` 在四处产物中均存在（537,802 B）→ **PASS**。
+
+## 4. 缺失 H5 产物时的对照实验（关键证据）
+
+步骤：临时把 `Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/{index.html, assets}` 移出，仅保留 `.gitkeep`，重新执行 macOS 构建到 `dd-noh5`，随后原样还原（`git status` 已确认恢复干净）。
+
+结果：
+
+```
+** BUILD SUCCEEDED **     （退出码 0）
+```
+
+产物内 `editor-dist` 目录内容：
+
+```
+dd-noh5/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+dd-noh5/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/.gitkeep
+```
+
+即：**没有 `index.html` 也能构建成功**。运行时 `EditorWebView.swift:66` 通过 `Bundle.module.url(forResource: "editor-dist", withExtension: nil)` 定位资源并由 `EditorResourceSchemeHandler` 提供 `markwise-editor://editor/index.html`；资源缺失时该请求无法返回有效页面，编辑器只能落空/加载失败，构建链不会给出任何警告。
+
+对应缺陷：BUG-16-01（P1，构建链缺少 H5 产物守卫，误报成功）。
+
+## 5. 结论
+
+| 判定项 | 结果 |
+| --- | --- |
+| SwiftPM Bundle 含 `editor-dist/index.html` | PASS |
+| macOS App 含 `editor-dist/index.html` | PASS |
+| iOS App 含 `editor-dist/index.html` | PASS |
+| 四处内容字节一致 | PASS |
+| 缺 H5 产物时构建是否给出失败/警告 | FAIL（构建静默成功，属工程缺陷 BUG-16-01） |

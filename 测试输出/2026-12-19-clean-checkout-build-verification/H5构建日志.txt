@@ -1,0 +1,40 @@
+== 命令 1: cd Packages/MarkwiseEditor && npm ci
+== 执行时间: 2026-12-19 13:31:47 CST
+== 环境: node v22.23.2 / npm 10.9.8
+----------------------------------------
+
+added 37 packages in 796ms
+
+5 packages are looking for funding
+  run `npm fund` for details
+NPMCI_EXIT=0
+
+== 命令 2: npm run build
+----------------------------------------
+
+> @markwise/editor@0.1.0 build
+> tsc --noEmit && vite build --config vite.config.ts
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+../Sources/MarkwiseEditor/Resources/editor-dist/index.html                  0.41 kB │ gzip:   0.30 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js  537.80 kB │ gzip: 186.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 486ms
+
+> @markwise/editor@0.1.0 postbuild
+> touch Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
+
+H5BUILD_EXIT=0
+
+== 构建后 editor-dist 产物
+     414 B  ../../Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+       0 B  ../../Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
+  537802 B  ../../Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js

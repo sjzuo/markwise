@@ -1,0 +1,108 @@
+== 命令: swift test --package-path Packages/MarkwiseEditor
+== 追加: swift build --package-path Packages/MarkwiseEditor（用于生成资源 Bundle）
+----------------------------------------
+Building for debugging...
+[Planning deferred tasks]
+[48 / 81]
+[49 / 82] MarkwiseCore
+[59 / 127]
+[66 / 127]
+[68 / 127]
+[73 / 127]
+[77 / 127]
+[80 / 127]
+[82 / 127]
+[83 / 127]
+[94 / 127] MarkwiseCore
+[95 / 127] MarkwiseCore
+[101 / 128]
+[103 / 175]
+[104 / 175]
+[114 / 175]
+[123 / 175]
+[129 / 175]
+[134 / 175]
+[137 / 175]
+[139 / 175]
+[150 / 175] MarkwiseEditor
+[158 / 175] MarkwiseEditor
+/private/tmp/r16/markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m303 |[0;0m                             self.hasTerminalLoadFailure = true
+[0;36m304 |[0;0m                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+[0;36m305 |[0;0m                             [4;39mtry? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")[0;0m
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m306 |[0;0m                         }
+[0;36m307 |[0;0m                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[165 / 176] MarkwiseEditorTests-product
+[169 / 185]
+[170 / 185]
+[179 / 185] MarkwiseEditorTests-product
+[181 / 185] MarkwiseEditorTests-product
+Build complete! (7.30秒)
+Test Suite 'All tests' started at 2026-12-19 13:29:38.735.
+Test Suite 'MarkwiseEditorTests.xctest' started at 2026-12-19 13:29:38.736.
+Test Suite 'EditorDocumentSnapshotTests' started at 2026-12-19 13:29:38.736.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentIntegrityMatchesStandardCRC32Vector]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentIntegrityMatchesStandardCRC32Vector]' passed (0.001 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentLengthUsesUTF16CodeUnits]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentLengthUsesUTF16CodeUnits]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testDocLoadPayloadUsesProtocolFieldNames]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testDocLoadPayloadUsesProtocolFieldNames]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionAppliesUTF16PatchesInDescendingOrder]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionAppliesUTF16PatchesInDescendingOrder]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsContentIntegrityMismatchWithoutMutation]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsContentIntegrityMismatchWithoutMutation]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOtherDocumentAndAcceptsCurrentCommit]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOtherDocumentAndAcceptsCurrentCommit]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOverlappingOrOutOfBoundsPatches]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOverlappingOrOutOfBoundsPatches]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' passed (0.000 seconds).
+Test Suite 'EditorDocumentSnapshotTests' passed at 2026-12-19 13:29:38.739.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'EditorSessionPersistenceTests' started at 2026-12-19 13:29:38.739.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testExternalFileModificationIsRejectedWithoutOverwritingIt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testExternalFileModificationIsRejectedWithoutOverwritingIt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' passed (0.000 seconds).
+Test Suite 'EditorSessionPersistenceTests' passed at 2026-12-19 13:29:38.741.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'MarkwiseEditorTests.xctest' passed at 2026-12-19 13:29:38.742.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'All tests' passed at 2026-12-19 13:29:38.742.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.004 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+EDITORTEST_EXIT=0
+
+== swift build 输出
+Building for debugging...
+[Planning deferred tasks]
+Build complete! (0.33秒)
+BUILD_EXIT=0

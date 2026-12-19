@@ -1,0 +1,136 @@
+== 命令: swift test --package-path Packages/MarkwiseCore
+== 说明: XCTest 结果见 Executed 行；文末 '0 tests in 0 suites' 是 Swift Testing 框架的无用例提示
+----------------------------------------
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] MarkwiseCore
+[39 / 98]
+[46 / 98]
+[48 / 98]
+[52 / 98]
+[55 / 98]
+[60 / 98]
+[61 / 98]
+[62 / 98]
+[63 / 98]
+[74 / 98] MarkwiseCore
+[75 / 98] MarkwiseCore
+[82 / 98] MarkwiseCore
+[88 / 99] MarkwiseCoreTests-product
+[102 / 141]
+[110 / 141]
+[112 / 141]
+[117 / 141]
+[120 / 141]
+[121 / 141]
+[130 / 141] MarkwiseCoreTests-product
+[135 / 141] MarkwiseCoreTests-product
+[137 / 141] MarkwiseCoreTests-product
+Build complete! (6.96秒)
+Test Suite 'All tests' started at 2026-12-19 13:29:30.019.
+Test Suite 'MarkwiseCoreTests.xctest' started at 2026-12-19 13:29:30.020.
+Test Suite 'DocumentCreationTests' started at 2026-12-19 13:29:30.020.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testBlankBaseTitleFallsBackToDefault]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testBlankBaseTitleFallsBackToDefault]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testDuplicateSiblingTitleIncrementsFromTwo]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testDuplicateSiblingTitleIncrementsFromTwo]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testDuplicateTitleSkipsExistingSuffixes]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testDuplicateTitleSkipsExistingSuffixes]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testFirstDocumentUsesDefaultTitle]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testFirstDocumentUsesDefaultTitle]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testTitleAllocationOnlyConsidersTheProvidedSiblingTitles]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testTitleAllocationOnlyConsidersTheProvidedSiblingTitles]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testTitleComparisonIsCaseInsensitive]' started.
+Test Case '-[MarkwiseCoreTests.DocumentCreationTests testTitleComparisonIsCaseInsensitive]' passed (0.000 seconds).
+Test Suite 'DocumentCreationTests' passed at 2026-12-19 13:29:30.022.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'DocumentDomainTests' started at 2026-12-19 13:29:30.022.
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentCodableRoundTripPreservesIdentityAndMetadata]' started.
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentCodableRoundTripPreservesIdentityAndMetadata]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentDefaultsAndRevisionState]' started.
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentDefaultsAndRevisionState]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentIDsAreStableValueTypes]' started.
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testDocumentIDsAreStableValueTypes]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testFolderCodableRoundTripPreservesHierarchy]' started.
+Test Case '-[MarkwiseCoreTests.DocumentDomainTests testFolderCodableRoundTripPreservesHierarchy]' passed (0.000 seconds).
+Test Suite 'DocumentDomainTests' passed at 2026-12-19 13:29:30.023.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'DocumentNameValidatorTests' started at 2026-12-19 13:29:30.023.
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testRejectsEmptyName]' started.
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testRejectsEmptyName]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testRejectsPathSeparatorsAndControlCharacters]' started.
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testRejectsPathSeparatorsAndControlCharacters]' passed (0.001 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testSiblingConflictCheckIsCaseInsensitive]' started.
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testSiblingConflictCheckIsCaseInsensitive]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testTrimsWhitespaceAroundName]' started.
+Test Case '-[MarkwiseCoreTests.DocumentNameValidatorTests testTrimsWhitespaceAroundName]' passed (0.000 seconds).
+Test Suite 'DocumentNameValidatorTests' passed at 2026-12-19 13:29:30.024.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LibraryCreationTests' started at 2026-12-19 13:29:30.024.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testCreatesDatabaseLibraryWithoutPerLibrarySyncSetting]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testCreatesDatabaseLibraryWithoutPerLibrarySyncSetting]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testCreatesLocalFolderLibraryWithBookmarkAndDisplayPath]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testCreatesLocalFolderLibraryWithBookmarkAndDisplayPath]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testDatabaseRejectsFolderAuthorization]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testDatabaseRejectsFolderAuthorization]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testLocalFolderRequiresBookmark]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testLocalFolderRequiresBookmark]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testLocalFolderRequiresDisplayPath]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testLocalFolderRequiresDisplayPath]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsDuplicateNamesCaseInsensitively]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsDuplicateNamesCaseInsensitively]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsEmptyName]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsEmptyName]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsPathSeparatorsInLibraryName]' started.
+Test Case '-[MarkwiseCoreTests.LibraryCreationTests testRejectsPathSeparatorsInLibraryName]' passed (0.000 seconds).
+Test Suite 'LibraryCreationTests' passed at 2026-12-19 13:29:30.026.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'LibraryLaunchResolverTests' started at 2026-12-19 13:29:30.026.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testAllLibrariesInaccessibleRequiresAccessToFirstRegisteredLibrary]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testAllLibrariesInaccessibleRequiresAccessToFirstRegisteredLibrary]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testEmptyLibraryCollectionReturnsEmptyResolution]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testEmptyLibraryCollectionReturnsEmptyResolution]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testFirstLaunchFallsBackToOldestLibrary]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testFirstLaunchFallsBackToOldestLibrary]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testFirstLaunchSkipsInaccessibleFolderWhenAnotherLibraryIsAvailable]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testFirstLaunchSkipsInaccessibleFolderWhenAnotherLibraryIsAvailable]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testInaccessibleLastUsedFolderRequiresAccessInsteadOfSwitching]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testInaccessibleLastUsedFolderRequiresAccessInsteadOfSwitching]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testRemovedLastUsedLibraryFallsBackToFirstAvailableLibrary]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testRemovedLastUsedLibraryFallsBackToFirstAvailableLibrary]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testRestoresLastUsedLibraryInsteadOfFirstLibrary]' started.
+Test Case '-[MarkwiseCoreTests.LibraryLaunchResolverTests testRestoresLastUsedLibraryInsteadOfFirstLibrary]' passed (0.000 seconds).
+Test Suite 'LibraryLaunchResolverTests' passed at 2026-12-19 13:29:30.027.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LibraryManagementTests' started at 2026-12-19 13:29:30.027.
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsCaseInsensitiveDuplicateName]' started.
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsCaseInsensitiveDuplicateName]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsInvalidName]' started.
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsInvalidName]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsUnknownLibrary]' started.
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameRejectsUnknownLibrary]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameTrimsNameAndPreservesLibraryIdentityAndStorage]' started.
+Test Case '-[MarkwiseCoreTests.LibraryManagementTests testRenameTrimsNameAndPreservesLibraryIdentityAndStorage]' passed (0.000 seconds).
+Test Suite 'LibraryManagementTests' passed at 2026-12-19 13:29:30.028.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'WorkbenchSnapshotTests' started at 2026-12-19 13:29:30.028.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testLoadsTheLastUsedLibraryAndItsNonTrashedContent]' started.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testLoadsTheLastUsedLibraryAndItsNonTrashedContent]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testPreservesInaccessibleLastUsedFolderInsteadOfSwitchingLibraries]' started.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testPreservesInaccessibleLastUsedFolderInsteadOfSwitchingLibraries]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testRejectsCrossLibraryRowsReturnedByRepository]' started.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testRejectsCrossLibraryRowsReturnedByRepository]' passed (0.000 seconds).
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testReturnsEmptyWithoutRequestingDocumentDataWhenNoLibrariesExist]' started.
+Test Case '-[MarkwiseCoreTests.WorkbenchSnapshotTests testReturnsEmptyWithoutRequestingDocumentDataWhenNoLibrariesExist]' passed (0.000 seconds).
+Test Suite 'WorkbenchSnapshotTests' passed at 2026-12-19 13:29:30.029.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MarkwiseCoreTests.xctest' passed at 2026-12-19 13:29:30.029.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+Test Suite 'All tests' passed at 2026-12-19 13:29:30.029.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+CORETEST_EXIT=0

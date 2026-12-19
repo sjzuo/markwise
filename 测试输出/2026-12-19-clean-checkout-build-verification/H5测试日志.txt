@@ -1,0 +1,246 @@
+== 命令: cd Packages/MarkwiseEditor && npm test
+== 说明: package.json 的 test 脚本 = vue-tsc 类型检查 + vitest 两套用例（editor + bridge）
+----------------------------------------
+
+> @markwise/editor@0.1.0 test
+> npm run test:bridge && npm run test:dist
+
+
+> @markwise/editor@0.1.0 test:bridge
+> node --experimental-strip-types --test Editor/tests/bridge-*.test.mjs
+
+TAP version 13
+# Subtest: serializes concurrent commits using the latest acknowledged revision
+ok 1 - serializes concurrent commits using the latest acknowledged revision
+  ---
+  duration_ms: 23.486792
+  type: 'test'
+  ...
+# Subtest: a failed commit is retryable and does not advance the base revision
+ok 2 - a failed commit is retryable and does not advance the base revision
+  ---
+  duration_ms: 0.291709
+  type: 'test'
+  ...
+# Subtest: does not apply an old document commit response to a newly active document
+ok 3 - does not apply an old document commit response to a newly active document
+  ---
+  duration_ms: 0.501292
+  type: 'test'
+  ...
+# Subtest: does not reassign a queued change set to a newly active document
+ok 4 - does not reassign a queued change set to a newly active document
+  ---
+  duration_ms: 725.295625
+  type: 'test'
+  ...
+# Subtest: doc.load validates and returns folds and cursor restoration metadata
+ok 5 - doc.load validates and returns folds and cursor restoration metadata
+  ---
+  duration_ms: 0.5295
+  type: 'test'
+  ...
+# Subtest: doc.load rejects malformed encoding, fold ranges, and cursor positions before dispatch
+ok 6 - doc.load rejects malformed encoding, fold ranges, and cursor positions before dispatch
+  ---
+  duration_ms: 0.30325
+  type: 'test'
+  ...
+# Subtest: restores one-based cursor lines and clamps positions to document bounds
+ok 7 - restores one-based cursor lines and clamps positions to document bounds
+  ---
+  duration_ms: 0.151458
+  type: 'test'
+  ...
+# Subtest: editor.focus focuses the active CodeMirror view
+ok 8 - editor.focus focuses the active CodeMirror view
+  ---
+  duration_ms: 0.440584
+  type: 'test'
+  ...
+# Subtest: editor.setReadOnly applies both read-only states
+ok 9 - editor.setReadOnly applies both read-only states
+  ---
+  duration_ms: 0.298792
+  type: 'test'
+  ...
+# Subtest: editor handlers reject payloads outside the v1 contract
+ok 10 - editor handlers reject payloads outside the v1 contract
+  ---
+  duration_ms: 0.241041
+  type: 'test'
+  ...
+# Subtest: doc.load installs the native document and its base revision
+ok 11 - doc.load installs the native document and its base revision
+  ---
+  duration_ms: 0.092125
+  type: 'test'
+  ...
+# Subtest: counts CJK characters and Latin words using the product rule
+ok 12 - counts CJK characters and Latin words using the product rule
+  ---
+  duration_ms: 1.549417
+  type: 'test'
+  ...
+# Subtest: handles empty text, emoji, and multiple lines
+ok 13 - handles empty text, emoji, and multiple lines
+  ---
+  duration_ms: 0.163542
+  type: 'test'
+  ...
+# Subtest: clamps cursor line to a positive integer
+ok 14 - clamps cursor line to a positive integer
+  ---
+  duration_ms: 0.063916
+  type: 'test'
+  ...
+# Subtest: accepts protocol channel names and rejects malformed names
+ok 15 - accepts protocol channel names and rejects malformed names
+  ---
+  duration_ms: 0.518958
+  type: 'test'
+  ...
+# Subtest: generates 16-character lowercase hexadecimal request IDs
+ok 16 - generates 16-character lowercase hexadecimal request IDs
+  ---
+  duration_ms: 0.980417
+  type: 'test'
+  ...
+# Subtest: measures payload size as UTF-8 bytes, not JavaScript characters
+ok 17 - measures payload size as UTF-8 bytes, not JavaScript characters
+  ---
+  duration_ms: 0.067542
+  type: 'test'
+  ...
+# Subtest: uses the protocol payload ceiling
+ok 18 - uses the protocol payload ceiling
+  ---
+  duration_ms: 8.815958
+  type: 'test'
+  ...
+# Subtest: computes CRC-32/ISO-HDLC with the standard check vector
+ok 19 - computes CRC-32/ISO-HDLC with the standard check vector
+  ---
+  duration_ms: 0.137334
+  type: 'test'
+  ...
+# Subtest: uses UTF-16 code units for editor document length
+ok 20 - uses UTF-16 code units for editor document length
+  ---
+  duration_ms: 0.039541
+  type: 'test'
+  ...
+# Subtest: builds both required content.change integrity fields
+ok 21 - builds both required content.change integrity fields
+  ---
+  duration_ms: 0.321458
+  type: 'test'
+  ...
+# Subtest: routes native requests to the registered handler and returns its value
+ok 22 - routes native requests to the registered handler and returns its value
+  ---
+  duration_ms: 0.714625
+  type: 'test'
+  ...
+# Subtest: routes native events without request IDs
+ok 23 - routes native events without request IDs
+  ---
+  duration_ms: 0.078209
+  type: 'test'
+  ...
+# Subtest: rejects unknown channels and malformed envelopes
+ok 24 - rejects unknown channels and malformed envelopes
+  ---
+  duration_ms: 0.223041
+  type: 'test'
+  ...
+# Subtest: unregisters only the handler that was registered
+ok 25 - unregisters only the handler that was registered
+  ---
+  duration_ms: 0.060417
+  type: 'test'
+  ...
+# Subtest: rejects malformed protocol versions, channels, timestamps, and payloads
+ok 26 - rejects malformed protocol versions, channels, timestamps, and payloads
+  ---
+  duration_ms: 0.248125
+  type: 'test'
+  ...
+# Subtest: rejects invalid channel registration
+ok 27 - rejects invalid channel registration
+  ---
+  duration_ms: 0.064458
+  type: 'test'
+  ...
+# Subtest: waits for asynchronous handlers before resolving
+ok 28 - waits for asynchronous handlers before resolving
+  ---
+  duration_ms: 0.094959
+  type: 'test'
+  ...
+# Subtest: unsubscribing an old handler preserves its replacement
+ok 29 - unsubscribing an old handler preserves its replacement
+  ---
+  duration_ms: 0.045125
+  type: 'test'
+  ...
+# Subtest: normalizes inline Markdown, whitespace, and case
+ok 30 - normalizes inline Markdown, whitespace, and case
+  ---
+  duration_ms: 0.379917
+  type: 'test'
+  ...
+# Subtest: matches the specified SHA-1 prefix and excludes heading level
+ok 31 - matches the specified SHA-1 prefix and excludes heading level
+  ---
+  duration_ms: 0.375708
+  type: 'test'
+  ...
+# Subtest: disambiguates duplicate headings across levels using document-wide occurrence indexes
+ok 32 - disambiguates duplicate headings across levels using document-wide occurrence indexes
+  ---
+  duration_ms: 0.185958
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 825.712333
+
+> @markwise/editor@0.1.0 test:dist
+> node --test Editor/tests/dist-bundle.test.mjs
+
+TAP version 13
+# Subtest: dist/index.html loads the editor without ES module semantics
+ok 1 - dist/index.html loads the editor without ES module semantics
+  ---
+  duration_ms: 0.447875
+  type: 'test'
+  ...
+# Subtest: dist/index.html points at an existing relative bundle
+ok 2 - dist/index.html points at an existing relative bundle
+  ---
+  duration_ms: 0.589959
+  type: 'test'
+  ...
+# Subtest: editor styles are delivered with the page
+ok 3 - editor styles are delivered with the page
+  ---
+  duration_ms: 0.815959
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34.92025
+H5TEST_EXIT=0
