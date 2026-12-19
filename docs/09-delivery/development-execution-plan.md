@@ -31,11 +31,11 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 
 ## 2.1 目标工程结构与平台实施边界
 
-长期工程结构固定为一个仓库、一个 Xcode 工程、两个 App Target 和一个共享核心 Package：MarkwiseMac（macOS）、MarkwiseiOS（iPhone+iPad）与 Packages/MarkwiseCore。Editor/ 保存共享 H5 编辑器内核。
+长期工程结构固定为一个仓库、一个 Xcode 工程、两个 App Target 和两个职责清晰的 Swift Package：Xcode 工程位于 `MarkwiseApp/Markwise/Markwise.xcodeproj`；`Packages/MarkwiseCore` 承载共享领域核心；`Packages/MarkwiseEditor` 自包含编辑器原生宿主、WKWebView、JSBridge、会话层、H5 源码与编译资源。iPhone 与 iPad 共用 iOS Target。
 
 不创建独立 iPad Target，不拆成两个独立 Xcode 工程。共享业务逻辑而非强行共享所有 UI；平台文件访问、窗口/场景、菜单、快捷键、触控与键盘适配由各自 Target 实现。
 
-**现状（2026-12-18）：** 当前仓库已有一个 Xcode 工程、MarkwiseMac 与 MarkwiseiOS 两个 Target，以及支持 macOS/iOS 的 Core Package。MarkwiseiOS 已设置 iOS 27.0、iPhone+iPad 设备族和独立 Bundle Identifier，当前仅有无界面空场景入口；移动端 UI 设计、原生应用壳和 iOS WKWebView 宿主仍未实现。
+**现状（2026-12-19）：** 当前仓库已有一个 Xcode 工程、macOS 与 iOS 两个 App Target，以及 `Packages/MarkwiseCore` 和 `Packages/MarkwiseEditor`。编辑器 Swift/WKWebView/JSBridge/H5 源码统一归属 Editor Package；iOS Target 仍为技术验证阶段，当前入口 UI 不是已确认的产品界面。移动端 UI 设计、原生应用壳及完整 iOS 编辑器体验仍未完成。
 
 ### 跨平台工程落地顺序
 
@@ -43,7 +43,7 @@ Markwise 是面向 macOS、iPadOS、iOS 的 Markdown 写作与编辑应用。唯
 2. 将可复用领域模型、用例和协议收敛到 MarkwiseCore，保持 Core 不依赖 App Target。
 3. 审查 H5 资源打包、Bridge 协议与 WKWebView 生命周期，抽离平台无关部分。
 4. 检查 iPhone/iPad UI 设计覆盖；设计缺失的页面和状态不得自行实现。
-5. **已完成空壳 Target：** 在现有 Xcode 工程中新增 MarkwiseiOS，最低部署版本 iOS 27.0，支持 iPhone+iPad，并链接 MarkwiseCore；签名、资源和 Entitlements 按后续实际能力补齐。
+5. **已完成空壳 Target：** 现有 Xcode 工程包含 iOS Target，最低部署版本 iOS 27.0，支持 iPhone+iPad，并链接共享 Package；签名、资源和 Entitlements 按后续实际能力补齐。
 6. **已加入 CI 配置：** 对 macOS 与 iOS Simulator 分别构建，共享 Core 测试单独执行；首次 iOS 构建结果以本次提交对应的 CI 为准。
 7. 按已确认设计实现 iOS 原生应用壳与 UIKit / WKWebView 宿主，再逐模块开发；不得将 macOS AppKit / NSViewRepresentable 实现直接复用到 iOS。
 

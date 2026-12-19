@@ -44,7 +44,7 @@ jobs:
 
       - name: Install editor dependencies
         working-directory: Packages/MarkwiseEditor
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Type-check and build packaged H5 editor resources
         working-directory: Packages/MarkwiseEditor
@@ -70,10 +70,10 @@ jobs:
           xcodebuild -resolvePackageDependencies -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise
 
       - name: Build macOS application
-        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/MarkwiseMac ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData-macOS ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
 
       - name: Build iOS/iPadOS application
-        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/MarkwiseiOS CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/DerivedData-iOS CODE_SIGNING_ALLOWED=NO build
 
       - name: Verify packaged editor resources in both apps
         shell: bash

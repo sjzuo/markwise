@@ -27,7 +27,7 @@ if [ "$NODE_MAJOR" -lt 22 ]; then
 fi
 
 printf '\n[1/3] 安装 MarkwiseEditor H5 依赖……\n'
-npm install --no-audit --no-fund
+npm ci --no-audit --no-fund
 
 printf '\n[2/3] 类型检查并构建 H5 生产资源……\n'
 npm run build

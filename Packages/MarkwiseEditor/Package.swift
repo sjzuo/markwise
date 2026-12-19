@@ -19,7 +19,15 @@ let package = Package(
             dependencies: ["MarkwiseCore"],
             resources: [
                 .copy("Resources/editor-dist")
+            ],
+            plugins: [
+                .plugin(name: "ValidateEditorResourcesPlugin")
             ]
+        ),
+        .plugin(
+            name: "ValidateEditorResourcesPlugin",
+            capability: .buildTool(),
+            path: "Plugins/ValidateEditorResourcesPlugin"
         ),
         .testTarget(
             name: "MarkwiseEditorTests",
