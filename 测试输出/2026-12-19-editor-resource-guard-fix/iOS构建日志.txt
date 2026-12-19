@@ -1,0 +1,19 @@
+### iOS 正向构建（全新 DD=/tmp/r24/dd-ios）
+EXIT=0
+** BUILD SUCCEEDED **
+warning_count=9
+
+### iOS 增量 + 删除 index.html
+EXIT=0（预期非零）
+** BUILD SUCCEEDED **
+
+### iOS 全新 DD + 删除 index.html
+EXIT=65
+        buildCommands: [SwiftPM.SPMCustomBuildCommand(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: "/bin/sh", arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [:], workingDir: nil, inputPaths: [], outputPaths: [], pluginOutputDir: SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/tmp/r24/dd-ios-clean/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">), sandboxProfile: Optional(SwiftPM.SPMSandboxProfile(strictness: Basics.Sandbox.Strictness.writableTemporaryDirectory, writableDirectories: [<AbsolutePath:"/tmp/r24/dd-ios-clean/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">], readOnlyDirectories: [<AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor">])))]
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+### iOS 恢复资源后重建
+EXIT=0
+** BUILD SUCCEEDED **

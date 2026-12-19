@@ -1,0 +1,34 @@
+### macOS 正向构建（全新 DD=/tmp/r24/dd-mac）
+EXIT=0
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: warning: result of 'try?' is unused [#NoUsage]
+    |                             `- warning: result of 'try?' is unused [#NoUsage]
+2026-12-19 18:48:23.915 appintentsmetadataprocessor[83821:40737424] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+** BUILD SUCCEEDED **
+--- 尾部 ---
+** BUILD SUCCEEDED **
+
+
+### macOS 增量 + 删除 index.html
+EXIT=0（预期非零）
+** BUILD SUCCEEDED **
+
+### macOS 增量 + 空 index.html
+EXIT=0（预期非零）
+** BUILD SUCCEEDED **
+
+### macOS 全新 DD + 删除 index.html
+EXIT=65
+        buildCommands: [SwiftPM.SPMCustomBuildCommand(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: "/bin/sh", arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [:], workingDir: nil, inputPaths: [], outputPaths: [], pluginOutputDir: SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/tmp/r24/dd-mac-clean/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">), sandboxProfile: Optional(SwiftPM.SPMSandboxProfile(strictness: Basics.Sandbox.Strictness.writableTemporaryDirectory, writableDirectories: [<AbsolutePath:"/tmp/r24/dd-mac-clean/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">], readOnlyDirectories: [<AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor">])))]
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+### macOS 全新 DD + 空 index.html
+EXIT=65
+        buildCommands: [SwiftPM.SPMCustomBuildCommand(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: "/bin/sh", arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [:], workingDir: nil, inputPaths: [], outputPaths: [], pluginOutputDir: SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:"/tmp/r24/dd-mac-empty/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">), sandboxProfile: Optional(SwiftPM.SPMSandboxProfile(strictness: Basics.Sandbox.Strictness.writableTemporaryDirectory, writableDirectories: [<AbsolutePath:"/tmp/r24/dd-mac-empty/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin">], readOnlyDirectories: [<AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor">])))]
+MarkwiseEditor H5 resources are missing or empty:
+** BUILD FAILED **
+
+### macOS 恢复资源后增量构建
+EXIT=0
+** BUILD SUCCEEDED **

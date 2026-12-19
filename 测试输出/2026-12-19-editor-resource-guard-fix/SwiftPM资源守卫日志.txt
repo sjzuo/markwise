@@ -1,0 +1,157 @@
+### 首次构建 (g1)
+Building for debugging...
+[Planning deferred tasks]
+[38 / 56]
+[39 / 57] MarkwiseCore
+[49 / 102]
+[56 / 102]
+[58 / 102]
+[63 / 102]
+[67 / 102]
+[70 / 102]
+[72 / 102]
+[73 / 102]
+[84 / 102] MarkwiseCore
+[91 / 103] MarkwiseEditor
+[93 / 150]
+[105 / 150]
+[117 / 150]
+[120 / 150]
+[125 / 150]
+[128 / 150]
+[130 / 150]
+[141 / 150] MarkwiseEditor
+[147 / 150] MarkwiseEditor
+/private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m303 |[0;0m                             self.hasTerminalLoadFailure = true
+[0;36m304 |[0;0m                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+[0;36m305 |[0;0m                             [4;39mtry? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")[0;0m
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m306 |[0;0m                         }
+[0;36m307 |[0;0m                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+Build complete! (6.47秒)
+
+### 重复构建 (g2)
+Building for debugging...
+[1 / 4]
+Build complete! (0.21秒)
+
+### 增量+删除 (g3)
+Building for debugging...
+Build complete! (0.20秒)
+
+### 增量+空文件 (g4)
+Building for debugging...
+Build complete! (0.19秒)
+
+### 恢复 (g5)
+Building for debugging...
+[3 / 5] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.21秒)
+
+### 全新scratch+删除 (g6-missing-fresh)
+Building for debugging...
+[Planning deferred tasks]
+[38 / 56]
+[39 / 57] MarkwiseCore
+[49 / 102]
+[56 / 102]
+[58 / 102]
+[63 / 102]
+[67 / 102]
+[70 / 102]
+[72 / 102]
+[73 / 102]
+[84 / 102] MarkwiseCore
+[91 / 103]
+[94 / 150]
+[95 / 150]
+[109 / 150] MarkwiseCore
+[119 / 150]
+[122 / 150]
+[127 / 150]
+[128 / 150]
+[130 / 150]
+[140 / 150] MarkwiseEditor
+[141 / 150] MarkwiseEditor
+MarkwiseEditor H5 resources are missing or empty:
+/private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources f429079a4a185c8f2105e3eb2682c242 failed with a nonzero exit code. Command line:     cd /private/tmp/r24/pkgroot/MarkwiseEditor
+    /usr/bin/sandbox-exec -p \(version\ 1\)'
+'\(deny\ default\)'
+'\(import\ \"system.sb\"\)'
+'\(allow\ file-read\*\)'
+'\(allow\ process\*\)'
+'\(allow\ mach-lookup\ \(global-name\ \"com.apple.lsd.mapdb\"\)\)'
+'\(allow\ mach-lookup\ \(global-name\ \"com.apple.mobileassetd.v2\"\)\)'
+'\(allow\ file-write\*'
+'\ \ \ \ \(subpath\ \"/private/tmp\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/tmp\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/C\"\)'
+'\)'
+'\(allow\ file-write\*'
+'\ \ \ \ \(subpath\ \"/private/tmp/r24/scratch2/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/TemporaryItems\"\)'
+'\)'
+' /bin/sh -c if\ \[\ \!\ -s\ \"\$1\"\ \]\;\ then'
+'\ \ \ \ echo\ \"MarkwiseEditor\ H5\ resources\ are\ missing\ or\ empty:\"\ \>\&2'
+'\ \ \ \ echo\ \"\$1\"\ \>\&2'
+'\ \ \ \ echo\ \"From\ Packages/MarkwiseEditor\ run:\ npm\ ci\ \&\&\ npm\ run\ build\"\ \>\&2'
+'\ \ \ \ exit\ 1'
+'fi markwise-editor-resource-guard /private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+error: Build failed
+
+### 全新scratch+空文件 (g7-empty-fresh)
+Building for debugging...
+[3 / 17]
+[5 / 8] MarkwiseEditor
+[13 / 16] MarkwiseEditor
+MarkwiseEditor H5 resources are missing or empty:
+/private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources f429079a4a185c8f2105e3eb2682c242 failed with a nonzero exit code. Command line:     cd /private/tmp/r24/pkgroot/MarkwiseEditor
+    /usr/bin/sandbox-exec -p \(version\ 1\)'
+'\(deny\ default\)'
+'\(import\ \"system.sb\"\)'
+'\(allow\ file-read\*\)'
+'\(allow\ process\*\)'
+'\(allow\ mach-lookup\ \(global-name\ \"com.apple.lsd.mapdb\"\)\)'
+'\(allow\ mach-lookup\ \(global-name\ \"com.apple.mobileassetd.v2\"\)\)'
+'\(allow\ file-write\*'
+'\ \ \ \ \(subpath\ \"/private/tmp\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/tmp\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/C\"\)'
+'\)'
+'\(allow\ file-write\*'
+'\ \ \ \ \(subpath\ \"/private/tmp/r24/scratch2/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin\"\)'
+'\ \ \ \ \(subpath\ \"/private/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/TemporaryItems\"\)'
+'\)'
+' /bin/sh -c if\ \[\ \!\ -s\ \"\$1\"\ \]\;\ then'
+'\ \ \ \ echo\ \"MarkwiseEditor\ H5\ resources\ are\ missing\ or\ empty:\"\ \>\&2'
+'\ \ \ \ echo\ \"\$1\"\ \>\&2'
+'\ \ \ \ echo\ \"From\ Packages/MarkwiseEditor\ run:\ npm\ ci\ \&\&\ npm\ run\ build\"\ \>\&2'
+'\ \ \ \ exit\ 1'
+'fi markwise-editor-resource-guard /private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+error: Build failed
+
+### 全新scratch恢复 (g8-restore)
+Building for debugging...
+[5 / 14] MarkwiseEditor
+[11 / 20] MarkwiseEditor
+[13 / 16] MarkwiseEditor
+/private/tmp/r24/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m303 |[0;0m                             self.hasTerminalLoadFailure = true
+[0;36m304 |[0;0m                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+[0;36m305 |[0;0m                             [4;39mtry? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")[0;0m
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m306 |[0;0m                         }
+[0;36m307 |[0;0m                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+Build complete! (1.13秒)
+

@@ -1,0 +1,56 @@
+=== 工程状态检查（2026-12-19 第二十四轮）===
+--- 分支 / HEAD ---
+feat/editor-reliability-recovery
+a6e7748d8ab3401e862394295b92af9958ca2131
+--- 基准 ---
+27211039...? 本轮基准=a6e7748d8ab3401e862394295b92af9958ca2131
+--- HEAD 是否等于基准 ---
+YES
+--- 基线提交 ---
+a6e7748 fix: keep editor resource validation out of bundles
+2756ef3 test: rerun p0 build and editor resource guard
+6220940 fix: correct SwiftData folder cascade key path
+--- 本轮产品改动 ---
+Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift
+--- 旧目录 MarkwiseMac / MarkwiseiOS ---
+(以上为空表示不存在)
+--- Packages 目录 ---
+MarkwiseCore
+MarkwiseEditor
+--- 顶层目录 ---
+测试输出
+AGENTS.md
+docs
+MarkwiseApp
+Packages
+UI 设计
+UI 验收截图
+--- Build Editor.command 权限 ---
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x: OK
+--- 工作区（已排除本机 xcuserdata/xcscheme） ---
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-editor-resource-guard-fix/"
+(以上为本轮新增，仅测试输出目录)
+--- 编译警告 ---
+macOS: 3 条 / iOS: 9 条
+--- 编译错误 ---
+macOS: 0 / iOS: 0
+--- mkdir 噪声统计 ---
+mac=0
+ios=0
+g1=0
+g2=0
+g3=0
+g4=0
+g5=0
+g6-missing-fresh=0
+g7-empty-fresh=0
+g8-restore=0
+mac-missing-incr=0
+mac-empty-incr=0
+ios-missing-incr=0
+mac-missing-clean=0
+mac-empty-clean=0
+ios-missing-clean=0
+mac-restore=0
+ios-restore=0
