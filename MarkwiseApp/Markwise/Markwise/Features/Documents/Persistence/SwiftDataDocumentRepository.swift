@@ -167,9 +167,17 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         guard let record = try documentRecord(id: id.rawValue, libraryID: libraryID) else {
             throw DocumentRepositoryError.notFound
         }
-        record.isTrashed = isTrashed
-        record.trashedAt = isTrashed ? (date ?? .now) : nil
-        record.updatedAt = .now
+        if isTrashed {
+            if !record.isTrashed {
+                record.isTrashed = true
+                record.trashedAt = date ?? .now
+                record.updatedAt = .now
+            }
+        } else if record.isTrashed {
+            record.isTrashed = false
+            record.trashedAt = nil
+            record.updatedAt = .now
+        }
         try saveContext()
     }
 
