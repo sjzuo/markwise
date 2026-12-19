@@ -1,0 +1,41 @@
+=== SwiftPM 增量资源守卫日志（Package 副本：/tmp/r25/pkgroot/MarkwiseEditor，scratch：/tmp/r25/scratch）===
+命令：swift build --scratch-path /tmp/r25/scratch
+
+退出码汇总：a1=0 a2=0 a3=1 a4=0 a5=1 a6=0 a7=0 a8=0
+----- a1-first (exit 见上, 原始日志 35 行) -----
+/private/tmp/r25/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+Build complete! (6.92秒)
+
+----- a2-repeat (exit 见上, 原始日志 3 行) -----
+Build complete! (0.20秒)
+
+----- a3-deleted (exit 见上, 原始日志 32 行) -----
+error: Build input file cannot be found: '/private/tmp/r25/pkgroot/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it?
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources f6c166a5c76d74153a32a1ae60572778 failed with a nonzero exit code. Command line:     cd /private/tmp/r25/pkgroot/MarkwiseEditor
+error: Build failed
+
+----- a4-restore (exit 见上, 原始日志 3 行) -----
+Build complete! (0.21秒)
+
+----- a5-empty (exit 见上, 原始日志 34 行) -----
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: CustomTask Validate\ MarkwiseEditor\ H5\ resources f6c166a5c76d74153a32a1ae60572778 failed with a nonzero exit code. Command line:     cd /private/tmp/r25/pkgroot/MarkwiseEditor
+error: Build failed
+
+----- a6-restore (exit 见上, 原始日志 3 行) -----
+Build complete! (0.26秒)
+
+----- a7-modified (exit 见上, 原始日志 3 行) -----
+Build complete! (0.21秒)
+
+----- a8-modify-2 (exit 见上, 原始日志 3 行) -----
+Build complete! (0.22秒)
+
+=== 守卫执行判定：marker mtime ===
+a7 前 marker mtime=1797677846，a8 后=1797677855（间隔 9 秒，证明内容变化触发重新校验）
+
+=== marker 落点（scratch）===
+SCRATCH/out/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid
+SCRATCH/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/editor-resources-valid

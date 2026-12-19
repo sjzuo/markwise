@@ -1,0 +1,76 @@
+=== macOS 增量构建日志（DerivedData=/tmp/r25/dd-mac，全程同一个）===
+命令：xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -destination 'platform=macOS' -derivedDataPath /tmp/r25/dd-mac CODE_SIGNING_ALLOWED=NO build
+退出码：b1=0 b2=0 b3=65 b4=0 b5=65 b6=0 b7(残留复测)=65
+----- b1-first (exit 见上, 原始日志 1785 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+SwiftCompile normal arm64 Compiling\ WorkbenchSnapshot.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Workbench/WorkbenchSnapshot.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ LibraryCreationRequest.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryCreationRequest.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ Library.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/Library.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ DocumentID.swift,\ DocumentNameValidator.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentID.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentNameValidator.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ LibraryRepository.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ DocumentRepository.swift,\ MarkwiseDocument.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentRepository.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/MarkwiseDocument.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ DocumentCreation.swift,\ DocumentFolder.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentCreation.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentFolder.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ LibraryManagement.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryManagement.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ LibraryLaunchResolver.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryLaunchResolver.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ CloudSyncSettings.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseCore/Sources/MarkwiseCore/Settings/CloudSyncSettings.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling CloudSyncSettings.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentRepository.swift, MarkwiseDocument.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentID.swift, DocumentNameValidator.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentCreation.swift, DocumentFolder.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryManagement.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryLaunchResolver.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryCreationRequest.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling Library.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftDriverJobDiscovery normal arm64 Compiling WorkbenchSnapshot.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+SwiftCompile normal arm64 Compiling\ EditorContentIntegrity.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorContentIntegrity.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 Compiling\ EditorResourceSchemeHandler.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorResourceSchemeHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 Compiling\ EditorDocumentSnapshot.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorDocumentSnapshot.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 Compiling\ EditorWebView.swift /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorWebView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+真实H5提示=0 原生missingInput=0
+
+----- b2-repeat (exit 见上, 原始日志 104 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+** BUILD SUCCEEDED **
+
+真实H5提示=0 原生missingInput=0
+
+----- b3-deleted (exit 见上, 原始日志 674 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD FAILED **
+
+真实H5提示=0 原生missingInput=1
+
+----- b4-restore (exit 见上, 原始日志 689 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+** BUILD SUCCEEDED **
+
+真实H5提示=0 原生missingInput=0
+
+----- b5-empty (exit 见上, 原始日志 677 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+真实H5提示=1 原生missingInput=0
+
+----- b6-restore (exit 见上, 原始日志 689 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+** BUILD SUCCEEDED **
+
+真实H5提示=0 原生missingInput=0
+
+----- b7-residue-mac (exit 见上, 原始日志 688 行) -----
+[debug]: Compiling plugin to executable at /tmp/r25/dd-mac/Build/Products/PluginExecutables/ValidateEditorResourcesPlugin
+error: Build input file cannot be found: '/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD FAILED **
+
+真实H5提示=0 原生missingInput=1
+
+=== marker 落点 ===
+DD/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/editor-resources-valid
+DD/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid
+DD/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid

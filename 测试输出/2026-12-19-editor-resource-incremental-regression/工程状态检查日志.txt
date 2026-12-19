@@ -1,0 +1,45 @@
+=== 工程状态检查（第二十五轮，2026-12-19 18:59:06）===
+--- 分支 ---
+feat/editor-reliability-recovery
+--- HEAD ---
+9b311ca4cfadd8d0f8abb91d76da2dc3508a30ba
+--- 基准 ---
+9b311ca4cfadd8d0f8abb91d76da2dc3508a30ba
+--- HEAD==基准 ---
+YES
+--- 最近提交 ---
+9b311ca docs: specify incremental editor resource guard contract
+fbe5043 docs: specify incremental editor resource guard contract
+a9e7f59 docs: specify incremental editor resource guard contract
+1c8f3ea fix: restore incremental editor resource validation
+90b3ae0 test: verify editor resource guard fixes
+--- 工作区（排除本机 xcuserdata/xcscheme）---
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-editor-resource-incremental-regression/"
+--- 产品代码变更 ---
+数量=1
+--- 旧目录 MarkwiseMac / MarkwiseiOS ---
+(以上为空=不存在)
+--- Packages ---
+MarkwiseCore
+MarkwiseEditor
+--- Build Editor.command ---
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x: OK
+--- 本轮端点提交改动 ---
+Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift
+docs/05-editor/editor-architecture.md
+docs/09-delivery/build-and-release.md
+docs/CHANGELOG.md
+--- plugin.swift 声明（本轮修复）---
+9:        let validationMarker = context.pluginWorkDirectory
+36:                    validationMarker.string
+38:                inputFiles: [resourcesDirectory, entryPoint],
+39:                outputFiles: [validationMarker]
+--- 编译错误/警告 ---
+macOS: err=0 warn=3
+iOS: err=0 warn=9
+--- 仓库内残留 marker（非 git 跟踪，来自历史 .build）---
+Dec 19 18:34:25 2026 0 bytes Packages/MarkwiseEditor/.build/out/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid
+Dec 19 18:34:25 2026 0 bytes Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources/editor-resources-valid
+--- GitHub Actions ---
+未运行（本轮全部为本地只读构建）
