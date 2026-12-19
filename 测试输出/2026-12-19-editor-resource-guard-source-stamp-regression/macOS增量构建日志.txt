@@ -1,0 +1,72 @@
+=== macOS 增量构建日志（第二十六轮）===
+DerivedData：/tmp/r26/dd-mac（全新，全程同一目录）
+命令：xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -destination 'platform=macOS' -derivedDataPath /tmp/r26/dd-mac CODE_SIGNING_ALLOWED=NO build
+退出码：m1=0 m2=0 m3=65 m4=0 m5=65 m6=0 m7=0 m8(恢复终版)=0 m9(残留复测)=65
+场景：m1 首次 / m2 重复 / m3 删除 / m4 恢复 / m5 清空 / m6 恢复 / m7 修改内容
+
+----- m1-first (原始日志 1766 行) -----
+SwiftCompile normal arm64 Compiling\ EditorResourcesValidation.swift /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD SUCCEEDED **
+
+----- m2-repeat (原始日志 85 行) -----
+** BUILD SUCCEEDED **
+
+----- m3-deleted (原始日志 36 行) -----
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+----- m4-restore (原始日志 699 行) -----
+SwiftCompile normal arm64 Compiling\ EditorResourcesValidation.swift /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD SUCCEEDED **
+
+----- m5-empty (原始日志 36 行) -----
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+----- m6-restore (原始日志 699 行) -----
+SwiftCompile normal arm64 Compiling\ EditorResourcesValidation.swift /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD SUCCEEDED **
+
+----- m7-modified (原始日志 699 行) -----
+SwiftCompile normal arm64 Compiling\ EditorResourcesValidation.swift /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD SUCCEEDED **
+
+----- m8-restore-final (原始日志 718 行) -----
+SwiftCompile normal arm64 Compiling\ EditorResourcesValidation.swift /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftCompile normal arm64 /tmp/r26/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourcesValidation.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+** BUILD SUCCEEDED **
+
+----- m9-residue (原始日志 36 行) -----
+MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+
+=== 关键原始行（m3 删除）===
+Apply build tool plug-in “ValidateEditorResourcesPlugin” to target “MarkwiseEditor” in package “markwiseeditor”
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+=== 关键原始行（m5 清空）===
+Apply build tool plug-in “ValidateEditorResourcesPlugin” to target “MarkwiseEditor” in package “markwiseeditor”
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+** BUILD FAILED **
+=== 生成源码位置 ===
+DD/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift
+=== Bundle 内 marker / 生成源码 ===
+(空=通过)
+=== 生成源码编译产物 ===
+DD/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/EditorResourcesValidation.o

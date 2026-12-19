@@ -1,0 +1,50 @@
+=== SwiftPM 增量资源守卫日志（第二十六轮）===
+执行目录：/tmp/r26/pkgroot/MarkwiseEditor（Packages 副本）
+scratch：/tmp/r26/scratch2（全新）
+命令：swift build --scratch-path /tmp/r26/scratch2
+
+退出码汇总：s1=0 s2=0 s3=1 s4=0 s5=1 s6=0 s7=0 s8=0 s9=0
+场景：s1 首次 / s2 重复 / s3 删除 / s4 恢复 / s5 清空 / s6 恢复 / s7 修改内容 / s8 再次修改 / s9 第三次修改
+
+----- s1-first (原始日志 34 行) -----
+Build complete! (6.76秒)
+
+----- s2-repeat (原始日志 2 行) -----
+Build complete! (0.19秒)
+
+----- s3-deleted (原始日志 4 行) -----
+error: MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: build planning stopped due to build-tool plugin failures
+
+----- s4-restore (原始日志 5 行) -----
+Build complete! (0.70秒)
+
+----- s5-empty (原始日志 4 行) -----
+error: MarkwiseEditor H5 resources are missing or empty:
+From Packages/MarkwiseEditor run: npm ci && npm run build
+error: build planning stopped due to build-tool plugin failures
+
+----- s6-restore (原始日志 5 行) -----
+Build complete! (0.69秒)
+
+----- s7-modified (原始日志 4 行) -----
+Build complete! (0.52秒)
+
+----- s8-modified2 (原始日志 5 行) -----
+Build complete! (0.68秒)
+
+----- s9-modified3 (原始日志 4 行) -----
+Build complete! (0.53秒)
+
+=== 生成文件（stamp）位置 ===
+Dec 19 19:05:13 2026 49 bytes SCRATCH/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/EditorResourcesValidation.swift
+
+=== stamp mtime 前后对比（证明修改内容后重新执行）===
+修改前 mtime=1797678305（Dec 19 19:05:05），第三次修改后 mtime=1797678313（Dec 19 19:05:13）
+
+=== Package bundle 内是否含 stamp / marker ===
+(空=通过)
+
+=== stamp 被视为源码编译的产物 ===
+SCRATCH/out/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/EditorResourcesValidation.o

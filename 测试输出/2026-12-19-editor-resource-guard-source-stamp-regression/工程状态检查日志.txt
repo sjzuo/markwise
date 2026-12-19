@@ -1,0 +1,40 @@
+=== 工程状态检查（第二十六轮）===
+开始时间：2026-12-19 19:04:14 CST +0800
+--- 分支 ---
+feat/editor-reliability-recovery
+--- HEAD ---
+c8f9815da54664f9c430f4f536e527a267b1b6aa
+--- 基准 ---
+c8f9815da54664f9c430f4f536e527a267b1b6aa
+--- HEAD==基准 ---
+YES
+--- 最近提交 ---
+c8f9815 docs: clarify editor resource guard regression status
+dccff6e docs: correct editor regression changelog entry
+a406a91 docs: record editor resource guard regression findings
+18b7c13 docs: clarify editor validation stamp artifact type
+4e2d514 docs: update editor resource guard build contract
+--- 工作区（排除本机 xcuserdata/xcscheme）---
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-editor-resource-guard-source-stamp-regression/"
+--- 产品代码改动数量 ---
+1
+--- MarkwiseMac / MarkwiseiOS ---
+(空=不存在)
+--- Packages ---
+MarkwiseCore
+MarkwiseEditor
+--- Build Editor.command ---
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x: OK
+--- 本轮端点提交改动（37d7dbb..c8f9815）---
+Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift
+docs/05-editor/editor-architecture.md
+docs/09-delivery/build-and-release.md
+docs/CHANGELOG.md
+--- 编译警告/错误 ---
+macOS m1: warning=3 error=0
+iOS i1: warning=9 error=0
+--- index.html SHA256 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+--- GitHub Actions ---
+未运行
