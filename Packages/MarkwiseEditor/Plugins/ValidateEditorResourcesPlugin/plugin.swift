@@ -1,4 +1,3 @@
-import Foundation
 import PackagePlugin
 
 @main
@@ -7,24 +6,31 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
         let entryPoint = context.package.directory
             .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
 
-        guard FileManager.default.fileExists(atPath: entryPoint.string),
-              let attributes = try? FileManager.default.attributesOfItem(atPath: entryPoint.string),
-              let fileSize = attributes[.size] as? NSNumber,
-              fileSize.intValue > 0 else {
-            Diagnostics.error(
-                """
-                MarkwiseEditor H5 resources are missing or empty:
-                Sources/MarkwiseEditor/Resources/editor-dist/index.html
+        // A prebuild command runs on every build, including incremental builds.
+        // This is intentional: a previously successful build must not hide a
+        // subsequently deleted or emptied H5 entry point behind the build cache.
+        let validationScript = #"""
+        if [ ! -s "$1" ]; then
+            echo "MarkwiseEditor H5 resources are missing or empty:" >&2
+            echo "$1" >&2
+            echo "From Packages/MarkwiseEditor run: npm ci && npm run build" >&2
+            exit 1
+        fi
+        """#
 
-                From Packages/MarkwiseEditor run:
-                npm ci && npm run build
-
-                The Apple app build is stopped to prevent packaging an unusable editor.
-                """
+        return [
+            .prebuildCommand(
+                displayName: "Validate MarkwiseEditor H5 resources",
+                executable: Path("/bin/sh"),
+                arguments: [
+                    "-c",
+                    validationScript,
+                    "markwise-editor-resource-guard",
+                    entryPoint.string
+                ],
+                outputFilesDirectory: context.pluginWorkDirectory
+                    .appending("ValidateEditorResources")
             )
-            return []
-        }
-
-        return []
+        ]
     }
 }
