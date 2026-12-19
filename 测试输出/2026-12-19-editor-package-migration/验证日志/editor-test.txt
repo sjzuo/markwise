@@ -1,0 +1,61 @@
+Building for debugging...
+[1 / 1]
+Build complete! (0.48秒)
+Test Suite 'All tests' started at 2026-12-19 13:16:18.395.
+Test Suite 'MarkwiseEditorTests.xctest' started at 2026-12-19 13:16:18.397.
+Test Suite 'EditorDocumentSnapshotTests' started at 2026-12-19 13:16:18.397.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentIntegrityMatchesStandardCRC32Vector]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentIntegrityMatchesStandardCRC32Vector]' passed (0.001 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentLengthUsesUTF16CodeUnits]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testContentLengthUsesUTF16CodeUnits]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testDocLoadPayloadUsesProtocolFieldNames]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testDocLoadPayloadUsesProtocolFieldNames]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionAppliesUTF16PatchesInDescendingOrder]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionAppliesUTF16PatchesInDescendingOrder]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsContentIntegrityMismatchWithoutMutation]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsContentIntegrityMismatchWithoutMutation]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOtherDocumentAndAcceptsCurrentCommit]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOtherDocumentAndAcceptsCurrentCommit]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOverlappingOrOutOfBoundsPatches]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsOverlappingOrOutOfBoundsPatches]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSessionRejectsStaleChangeWithoutMutatingSnapshot]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotCodableRoundTripPreservesEditorState]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorDocumentSnapshotTests testSnapshotDefaultsRepresentNewEditableDocument]' passed (0.000 seconds).
+Test Suite 'EditorDocumentSnapshotTests' passed at 2026-12-19 13:16:18.400.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'EditorSessionPersistenceTests' started at 2026-12-19 13:16:18.400.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testCancelledQueuedCommitDoesNotMutateDocument]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testConcurrentCommitsArePersistedInRevisionOrder]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testDocumentMismatchDoesNotPersist]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testExternalFileModificationIsRejectedWithoutOverwritingIt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testExternalFileModificationIsRejectedWithoutOverwritingIt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testFoldChangesPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testIncrementalChangePersistsValidatedUTF16Patch]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testInvalidFoldChangesAreRejectedBeforePersistence]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testMetricsPersistWithoutAdvancingContentRevisionOrUpdatedAt]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testPersistenceFailureDoesNotPublishCandidateSession]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testSaveUsesLatestRenamedDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' started.
+Test Case '-[MarkwiseEditorTests.EditorSessionPersistenceTests testStaleRevisionIsRejectedWithoutPersistence]' passed (0.000 seconds).
+Test Suite 'EditorSessionPersistenceTests' passed at 2026-12-19 13:16:18.403.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'MarkwiseEditorTests.xctest' passed at 2026-12-19 13:16:18.403.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'All tests' passed at 2026-12-19 13:16:18.403.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

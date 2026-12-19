@@ -1,0 +1,22 @@
+
+> @markwise/editor@0.1.0 build
+> tsc --noEmit && vite build --config vite.config.ts
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+../Sources/MarkwiseEditor/Resources/editor-dist/index.html                  0.41 kB │ gzip:   0.30 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js  537.80 kB │ gzip: 186.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 561ms
+
+> @markwise/editor@0.1.0 postbuild
+> touch Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
+
+H5BUILD_EXIT=0

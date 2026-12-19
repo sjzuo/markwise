@@ -1,0 +1,1252 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -derivedDataPath .build/MigVerifyMac clean build
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  MarkwiseCore: /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore @ local
+  MarkwiseEditor: /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008132-001A31C026D1401C, name:My Mac }
+{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+{ platform:macOS, name:Any Mac }
+{ platform:iOS Simulator, arch:arm64, id:83B1DB42-47FE-4E14-8195-16C7441DBFFA, OS:27.2, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:B9DECBCA-480A-4DDE-BEBE-0FF7FC5E0325, OS:27.2, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:8FFC54FE-7CF0-4AEF-BDEE-CA175F473767, OS:27.2, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:65B2E86E-8A93-444D-A233-B12E2E8937D0, OS:27.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:ED116EDB-604A-4AD9-853B-6A7625A61BD5, OS:27.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:153410D3-442D-4121-87A1-5E3D62F8077B, OS:27.2, name:iPad mini (A20 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:B979FD14-ADB3-4BE7-BAE7-2CC40F995B1E, OS:27.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:3B1FBB48-8CA8-493F-96A3-0574A55BCA23, OS:27.2, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:1AA60BD7-D191-48A7-A9C2-1BCAFAA28A29, OS:27.2, name:iPhone 18 Pro }
+{ platform:iOS Simulator, arch:arm64, id:C7229A3B-6634-4B81-9D15-357D1C995EFD, OS:27.2, name:iPhone 18 Pro }
+{ platform:iOS Simulator, arch:arm64, id:F2B089BE-1FDC-4475-B81A-AD6B215322DD, OS:27.2, name:iPhone 18 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:292B546C-39FD-4958-BBCB-24B118D0B943, OS:27.2, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:3BB70E22-3F8F-4958-B766-9D9C2E562432, OS:27.2, name:iPhone Duo }
+{ platform:iOS Simulator, arch:arm64, id:53749241-7A1E-4F2C-BDAE-3638F889B344, OS:27.2, name:iPhone Duo }
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+** CLEAN SUCCEEDED **
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008132-001A31C026D1401C, name:My Mac }
+{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+{ platform:macOS, name:Any Mac }
+{ platform:iOS Simulator, arch:arm64, id:83B1DB42-47FE-4E14-8195-16C7441DBFFA, OS:27.2, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:B9DECBCA-480A-4DDE-BEBE-0FF7FC5E0325, OS:27.2, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:8FFC54FE-7CF0-4AEF-BDEE-CA175F473767, OS:27.2, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:65B2E86E-8A93-444D-A233-B12E2E8937D0, OS:27.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:ED116EDB-604A-4AD9-853B-6A7625A61BD5, OS:27.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:153410D3-442D-4121-87A1-5E3D62F8077B, OS:27.2, name:iPad mini (A20 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:B979FD14-ADB3-4BE7-BAE7-2CC40F995B1E, OS:27.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:3B1FBB48-8CA8-493F-96A3-0574A55BCA23, OS:27.2, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:1AA60BD7-D191-48A7-A9C2-1BCAFAA28A29, OS:27.2, name:iPhone 18 Pro }
+{ platform:iOS Simulator, arch:arm64, id:C7229A3B-6634-4B81-9D15-357D1C995EFD, OS:27.2, name:iPhone 18 Pro }
+{ platform:iOS Simulator, arch:arm64, id:F2B089BE-1FDC-4475-B81A-AD6B215322DD, OS:27.2, name:iPhone 18 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:292B546C-39FD-4958-BBCB-24B118D0B943, OS:27.2, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:3BB70E22-3F8F-4958-B766-9D9C2E562432, OS:27.2, name:iPhone Duo }
+{ platform:iOS Simulator, arch:arm64, id:53749241-7A1E-4F2C-BDAE-3638F889B344, OS:27.2, name:iPhone Duo }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (6 targets)
+    Target 'Markwise' in project 'Markwise'
+        ➜ Explicit dependency on target 'MarkwiseCore-product' in project 'MarkwiseCore'
+        ➜ Explicit dependency on target 'MarkwiseEditor-product' in project 'MarkwiseEditor'
+    Target 'MarkwiseEditor-product' in project 'MarkwiseEditor'
+        ➜ Explicit dependency on target 'MarkwiseEditor' in project 'MarkwiseEditor'
+        ➜ Explicit dependency on target 'MarkwiseEditor_MarkwiseEditor' in project 'MarkwiseEditor'
+        ➜ Explicit dependency on target 'MarkwiseCore-product' in project 'MarkwiseCore'
+    Target 'MarkwiseEditor' in project 'MarkwiseEditor'
+        ➜ Explicit dependency on target 'MarkwiseEditor_MarkwiseEditor' in project 'MarkwiseEditor'
+        ➜ Explicit dependency on target 'MarkwiseCore-product' in project 'MarkwiseCore'
+    Target 'MarkwiseEditor_MarkwiseEditor' in project 'MarkwiseEditor' (no dependencies)
+    Target 'MarkwiseCore-product' in project 'MarkwiseCore'
+        ➜ Explicit dependency on target 'MarkwiseCore' in project 'MarkwiseCore'
+    Target 'MarkwiseCore' in project 'MarkwiseCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 023727a158666c77987bd656a036f349
+Build description path: /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/XCBuildData/023727a158666c77987bd656a036f349.xcbuilddata
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/CompilationCache.noindex
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/CompilationCache.noindex
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise-5e44544c2959df12308967bcc0edaf5f-VFS/all-product-headers.yaml
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise-5e44544c2959df12308967bcc0edaf5f-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-create-build-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyStaticMetadataFileList (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.modulemap (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.modulemap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/empty-MarkwiseEditor_MarkwiseEditor.plist (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/empty-MarkwiseEditor_MarkwiseEditor.plist
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.LinkFileList (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.LinkFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-OutputFileMap.json (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_const_extract_protocols.json (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/resource_bundle_accessor.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/resource_bundle_accessor.swift
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftConstValuesFileList (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/MarkwiseEditor_MarkwiseEditor.DependencyStaticMetadataFileList (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/MarkwiseEditor_MarkwiseEditor.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/MarkwiseEditor_MarkwiseEditor.DependencyMetadataFileList (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/MarkwiseEditor_MarkwiseEditor.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyMetadataFileList (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyMetadataFileList
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseEditor.modulemap /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.modulemap (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.modulemap /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.LinkFileList (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.LinkFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_const_extract_protocols.json (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftConstValuesFileList (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-OutputFileMap.json (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.modulemap (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.modulemap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyStaticMetadataFileList (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyMetadataFileList (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/empty-Markwise.plist (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/empty-Markwise.plist
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.LinkFileList (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.LinkFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_const_extract_protocols.json (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftConstValuesFileList (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-OutputFileMap.json (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.hmap
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseCore.modulemap /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.modulemap (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.modulemap /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyStaticMetadataFileList (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyMetadataFileList (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-project-headers.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-project-headers.hmap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-own-target-headers.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-generated-files.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-generated-files.hmap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-target-headers.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-non-framework-target-headers.hmap (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibPath-normal-arm64.txt (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibInstallName-normal-arm64.txt (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents
+
+WriteAuxiliaryFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/Entitlements.plist (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    write-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/Entitlements.plist
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app
+
+ProcessInfoPlistFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Info.plist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/empty-MarkwiseEditor_MarkwiseEditor.plist (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-infoPlistUtility /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor_MarkwiseEditor-b.build/empty-MarkwiseEditor_MarkwiseEditor.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Info.plist
+
+CpResource /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources
+
+RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle
+
+Touch /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle (in target 'MarkwiseEditor_MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /usr/bin/touch -c /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle
+
+SwiftDriver MarkwiseCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseCore -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwisecore -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stddef-6ECAAGZM9CRMPHWIYXD30X4I4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_AvailabilityInternal-81SNA6C72TNQK294GNE4KA3MC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftShims-6XJQ0S0Q31C7H5JAJ2AJQX1VA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ptrcheck-1FE1MZ01Z706EYHIUAKQ1S2N0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdarg-2MFW3QENLJ4LARM99JQ4CO84V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdbool-K3K598QYTWWUIWQ0OJ31KTMJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ptrauth-2XEC3W0ARDPIP6SPHY6JLS7O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-C3ZEVN6ATPCVRXKE0Y931BPS3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_float-4MTHP2MEJZOYAA1L4C6NH0S95.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation1-BQ6X7E6N8NXS4R8A0RI6DW5JW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation2-8CGMXKOABQT2BGIGFQXOYOCLY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_limits-EN5ZZCCZNZ9D39HVYM83OKZKC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/sys_types-DFBHLGXQY9JDQJXAU9B60NX4H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/string_h-1RSZD541BT6S2OXTJ5KJWNTQX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdint-14JIXSZ19Z2DRQ13NAUYCGDDQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/libDER-6EJ1HURUE51OSHANFOVFSCYHQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation3-1J0OTHZ1JTC77981XZA1ZU03T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_inttypes-DN0RQ0UTU78I58DK873VGIO4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Darwin-D3B4P552CLSHDZDLRY60C6TYW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/libkern-CFNOQFXPA07E951O4A0519NOF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/MachO-2RQAQKMNRH4AV5NVYRZJ5Z12B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/launch-8B63CHGWBFL8OGD3D6FH7MSDM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ObjectiveC-7P7W6KMZ9QUL0TXFZRJXBCP3J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os_object-3RHBNDJQ6WUUYQHM6K9RB29ES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os_workgroup-4E57HMEXO5852F2LDCSLH70T2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Dispatch-EYH7FDCLB5TC276F9AJJPCV4Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreFoundation-8F08LY534Q0P33KQBM1ZFW0NH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/XPC-5OP4QLBY0CVH40JOS7JOMTATO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CFNetwork-C6IIMO5A5SCSW06J3D9EUVIY8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Security-A0OVYGNF5WDJFMV761GR0007T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/IOKit-C50E6OQ7KUH8EYR3RU3CC12EQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DiskArbitration-EHUEVRY0ZLBI1BF91JWYYVR9L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreServices-9A5SM2TVL8I3HK9EESW0H2EUY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Foundation-A61MTD275RU5N2418Y1RNR5H4.pcm
+
+SwiftCompile normal arm64 Compiling\ LibraryCreationRequest.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryCreationRequest.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryCreationRequest.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile LibraryCreationRequest.swift
+
+SwiftCompile normal arm64 Compiling\ LibraryLaunchResolver.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryLaunchResolver.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryLaunchResolver.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile LibraryLaunchResolver.swift
+
+SwiftCompile normal arm64 Compiling\ LibraryRepository.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile LibraryRepository.swift
+
+SwiftCompile normal arm64 Compiling\ CloudSyncSettings.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Settings/CloudSyncSettings.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Settings/CloudSyncSettings.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile CloudSyncSettings.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MarkwiseCore (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Library.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/Library.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/Library.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile Library.swift
+
+SwiftCompile normal arm64 Compiling\ DocumentRepository.swift,\ MarkwiseDocument.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentRepository.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/MarkwiseDocument.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile DocumentRepository.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/MarkwiseDocument.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile MarkwiseDocument.swift
+
+SwiftCompile normal arm64 Compiling\ DocumentID.swift,\ DocumentNameValidator.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentID.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentNameValidator.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentID.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile DocumentID.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentNameValidator.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile DocumentNameValidator.swift
+
+SwiftCompile normal arm64 Compiling\ DocumentCreation.swift,\ DocumentFolder.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentCreation.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentFolder.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentCreation.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile DocumentCreation.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Documents/DocumentFolder.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile DocumentFolder.swift
+
+SwiftCompile normal arm64 Compiling\ LibraryManagement.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryManagement.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Libraries/LibraryManagement.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile LibraryManagement.swift
+
+SwiftCompile normal arm64 Compiling\ WorkbenchSnapshot.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Workbench/WorkbenchSnapshot.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore/Sources/MarkwiseCore/Workbench/WorkbenchSnapshot.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile WorkbenchSnapshot.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MarkwiseCore (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CloudSyncSettings.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftDriver\ Compilation\ Requirements MarkwiseCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseCore -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwisecore -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseCore-Swift.h /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-Swift.h (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-swiftHeaderTool -arch arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-Swift.h -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseCore-Swift.h
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftdoc (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.abi.json (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftsourceinfo (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriver MarkwiseEditor normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseEditor -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwiseeditor -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DeveloperToolsSupport-EHSOCJ78RT6YHIA106PMY6OTC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreData-60IVW5JGHXSVAC712NMFTHJIM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DataDetection-96GQXSESMYZ268O7PPGG83MQ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreAudioTypes-5MEVCJJJY0PSVQ0KQJ51SICPY.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentRepository.swift, MarkwiseDocument.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/IOSurface-ARSNAA5OUAJOXQKB2QPKTVL1G.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentCreation.swift, DocumentFolder.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreGraphics-D3ADN1UYF23YUBZGUCEJYMJXC.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentID.swift, DocumentNameValidator.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ColorSync-6UJO3VN00ZAHM1LN96KWA7MJO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_intrinsics-2IS1NFUVTA5OSA99AMKZTLSV9.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryLaunchResolver.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CUPS-9Z4R8UZKHG3EZLGYVEN8BY3Z8.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryRepository.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryManagement.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-9HONW99J7U2MQY4USMKKJBEPM.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryCreationRequest.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdatomic-23LF08JN6E7CBZWZMNBXF5RY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Symbols-8CN60CCBWQNV05TE58S9FOES5.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Library.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkbenchSnapshot.swift (in target 'MarkwiseCore' from project 'MarkwiseCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_tgmath-F1OWPVH11EPAKQJX39FLESYYW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreTransferable-6ISUWI8JTXYXWPJ7DWUE7MAZ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreAudio-9JML31KL2AVTT6L17VGBXS4OQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/dnssd-N0XJPJLIDO8VXWPCVX1XWBVG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os-AXC5VN3N854MOLWNI6ZXQMHUL.pcm
+
+SwiftDriver\ Compilation MarkwiseCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseCore -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwisecore -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.o normal (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.swiftmodule -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.o
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/OpenGL-2ZBYSPHGJ15NNNPU8GG2ROYYU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Metal-AUKUNQ1C2OW1DYVI18M4K9704.pcm
+
+ExtractAppIntentsMetadata (in target 'MarkwiseCore' from project 'MarkwiseCore')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name MarkwiseCore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier markwisecore.MarkwiseCore --output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.appintents --target-triple arm64-apple-macos27.0 --binary-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseCore.o --dependency-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore_dependency_info.dat --stringsdata-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftFileList --metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyMetadataFileList --static-metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/MarkwiseCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseCore.build/Debug/MarkwiseCore-t.build/Objects-normal/arm64/MarkwiseCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 13:16:14.659 appintentsmetadataprocessor[98245:39585313] Starting App Intents metadata extraction
+2026-12-19 13:16:14.719 appintentsmetadataprocessor[98245:39585313] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreText-EM1URC3O28G8N4A9A4AVSVJ4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Accessibility-BKOFMULXYTP8I3ZASHZ0OZIO7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/JavaScriptCore-APFDVI2FP8RUZ7Z08HZ0SQW60.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ImageIO-AQ2SSFTG6OYB2K71NEFPISKN2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Network-151NJ36IMGK2D1Z9BEACCWMDB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/OSLog-4EWZ7HQT3LN6T6WTU8JH63PEK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ApplicationServices-3LWY86SMTCB0ZHBLVWQUDUO50.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/simd-CFDESSVV2FL6HUQ9UW1ROMFAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreVideo-95MSK93FD9RNECT1L95MQ8ISV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreImage-8BGW9R2AJSYK27YYP5CR4KP5S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreMedia-9GXZHF7TWWU18ZPPNN40PNN2O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/QuartzCore-EI4KVHWDDAMMFHEVOWIDD6ZSV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftUICore-9AL4XLXUWJ9VBOFWF972WJQME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/AppKit-A7YJ513N533OV4UGCYIZNWSM8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Spatial-BI4Q3Y35Z68EEZA36I87P2NEG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/WebKit-5XSTLKOJ14M7MLV3X2HFBNVFL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftUI-6NOTO6A2MGQF65POXMCKXTJL2.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MarkwiseEditor (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ EditorSession.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorSession.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorSession.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorSession.swift
+
+SwiftCompile normal arm64 Compiling\ EditorResourceSchemeHandler.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorResourceSchemeHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorResourceSchemeHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorResourceSchemeHandler.swift
+
+SwiftCompile normal arm64 Compiling\ EditorDocumentID.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorDocumentID.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorDocumentID.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorDocumentID.swift
+
+SwiftCompile normal arm64 Compiling\ EditorContentIntegrity.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorContentIntegrity.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorContentIntegrity.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorContentIntegrity.swift
+
+SwiftCompile normal arm64 Compiling\ EditorDocumentSnapshot.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorDocumentSnapshot.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorDocumentSnapshot.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorDocumentSnapshot.swift
+
+SwiftCompile normal arm64 Compiling\ EditorSessionPersistence.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorSessionPersistence.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Session/EditorSessionPersistence.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorSessionPersistence.swift
+
+SwiftCompile normal arm64 Compiling\ resource_bundle_accessor.swift,\ EditorBridge.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/resource_bundle_accessor.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: warning: result of 'try?' is unused [#NoUsage]
+303 |                             self.hasTerminalLoadFailure = true
+304 |                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+305 |                             try? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")
+    |                             `- warning: result of 'try?' is unused [#NoUsage]
+306 |                         }
+307 |                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/resource_bundle_accessor.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile resource_bundle_accessor.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorBridge.swift
+
+SwiftCompile normal arm64 Compiling\ EditorSessionCoordinator.swift,\ WeakEditorScriptMessageHandler.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorSessionCoordinator.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/WeakEditorScriptMessageHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorSessionCoordinator.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorSessionCoordinator.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/WeakEditorScriptMessageHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile WeakEditorScriptMessageHandler.swift
+
+SwiftCompile normal arm64 Compiling\ MarkwiseEditorView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Public/MarkwiseEditorView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Public/MarkwiseEditorView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile MarkwiseEditorView.swift
+
+SwiftCompile normal arm64 Compiling\ EditorWebView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorWebView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor/Sources/MarkwiseEditor/WebView/EditorWebView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-SwiftPerFileCompile EditorWebView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorDocumentID.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorContentIntegrity.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorSessionPersistence.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorDocumentSnapshot.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MarkwiseEditor (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriver\ Compilation\ Requirements MarkwiseEditor normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseEditor -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwiseeditor -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseEditor-Swift.h /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-Swift.h (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-swiftHeaderTool -arch arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-Swift.h -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/GeneratedModuleMaps/MarkwiseEditor-Swift.h
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.abi.json (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftdoc (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftsourceinfo (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+ProcessProductPackaging "" /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.app-sandbox" = 1;
+    "com.apple.security.files.user-selected.read-write" = 1;
+    "com.apple.security.get-task-allow" = 1;
+    "com.apple.security.network.client" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent
+
+ProcessProductPackagingDER /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent.der (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /usr/bin/derq query -f xml -i /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent.der --raw
+
+GenerateAssetSymbols /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Assets.xcassets (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Assets.xcassets --compile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_dependencies --output-partial-info-plist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 27.0 --platform macosx --bundle-identifier com.markwise.Markwise --generate-swift-asset-symbols /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/thinned (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/thinned
+
+MkDir /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/unthinned (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /bin/mkdir -p /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/unthinned
+
+CompileAssetCatalogVariant thinned /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Assets.xcassets (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Assets.xcassets --compile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 27.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist_thinned
+
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorSession.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriver Markwise normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Markwise -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_const_extract_protocols.json -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-generated-files.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-own-target-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise-5e44544c2959df12308967bcc0edaf5f-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-project-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ptrauth-KJ0JPWX3WGR7JUSDKDYTUE45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stddef-38ZONLQQAJAFV8AGUHPGM5M4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-4X7B3C6VEP1IT8B81RMABC9Z4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_AvailabilityInternal-DEL3KKMA2XIH3BXGQRCIPN3TB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DeveloperToolsSupport-55B9BVJ4FX1CP7A026RHH9Q85.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftShims-4M4RV69WHJASPERWN7OR60W4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdarg-D7OBZGDV5CRO87PFGRX20YB40.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ptrcheck-A9YHDNP05Y0CDYMBNSVH3888.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdbool-ES4DQP4369C6ZCW777FKSUO4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_float-B702MWZO6B7DAWJH6OHPMGXCR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation1-CIZYMXFY5AR9DVR2A9F6NK7TO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation2-DSVBEH66XXE0PQR19ENEFSSL1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_limits-53MDLXIZ6PQ75JSU3TVALJUPN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/sys_types-BC5KC5LRLJKK4OUY1SWP2IV9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/string_h-97TPQA017ONSDLW46S1S0J0PX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_tgmath-CVYMEIV2BEMTK9UM4HTYL1XTE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdint-8EZRHRQK3JJJ0IT1XO69J95NI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_intrinsics-5UIKSO0C3SSDSO7MWRFOB5YRK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/libDER-2TKI22U6XQ583U7VJJTUWRGQJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_stdatomic-DCU0J2XAYIELZ6JWYICYJIGF7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_DarwinFoundation3-3VOS47UHN3TV2A370KYKUI8YF.pcm
+
+LinkAssetCatalog /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Assets.xcassets (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-linkAssetCatalog --thinned /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/thinned --thinned-dependencies /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist_unthinned --output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources --plist-output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/_Builtin_inttypes-2MOYWRWY2CTOEJINT8I53X58D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Darwin-GXI7UDBIGBIJ6VCTIBFHX3HX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/simd-ET8MB9NYX3R6R3V0HAFB8XZQB.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarkwiseEditorView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorSessionCoordinator.swift, WeakEditorScriptMessageHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling resource_bundle_accessor.swift, EditorBridge.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorResourceSchemeHandler.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorWebView.swift (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+
+SwiftDriver\ Compilation MarkwiseEditor normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name MarkwiseEditor -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name markwiseeditor -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_const_extract_protocols.json -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.o normal (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.swiftmodule -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.o
+
+ExtractAppIntentsMetadata (in target 'MarkwiseEditor' from project 'MarkwiseEditor')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/Packages/MarkwiseEditor
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name MarkwiseEditor --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier markwiseeditor.MarkwiseEditor --output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.appintents --target-triple arm64-apple-macos27.0 --binary-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor.o --dependency-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor_dependency_info.dat --stringsdata-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftFileList --metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyMetadataFileList --static-metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/MarkwiseEditor.DependencyStaticMetadataFileList --swift-const-vals-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/MarkwiseEditor.build/Debug/MarkwiseEditor-t.build/Objects-normal/arm64/MarkwiseEditor.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 13:16:17.307 appintentsmetadataprocessor[98473:39585911] Starting App Intents metadata extraction
+2026-12-19 13:16:17.360 appintentsmetadataprocessor[98473:39585911] Extracted no relevant App Intents symbols, skipping writing output
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources
+
+Ld /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/__preview.dylib normal (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -install_name @rpath/Markwise.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/__preview.dylib
+
+ProcessInfoPlistFile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Info.plist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/empty-Markwise.plist (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-infoPlistUtility /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/empty-Markwise.plist -producttype com.apple.product-type.application -genpkginfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/MachO-AKPI6TR623Y3LD8ZEJHPPV3EN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/libkern-D4S6U0G9PXB3F3768FZ0234ZC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/launch-8HZXN9J4RVKQGSHA18FAMJKB5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CUPS-BPBOOD0UCWJBY04AGUQ85TS2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Spatial-72ESXZ0FH4CZSA2Q9RNC11955.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ObjectiveC-15IE1E44HI2SYBBU117Q71G7O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os_object-8TQHVV3HV43D98VDNFTN8SFF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os_workgroup-1U1CY4ZBEZM31TD0EIAV0CN90.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Dispatch-1EIL4AO49VT155O2XFD84IMB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/XPC-6Z41U1LDLGBV4SM3UBWUHI4AW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreFoundation-7135A4JE8KJWI0WW0JFVWLK6Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/dnssd-5J7RJGY58C3NJVRU8D65S004Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/os-5TMKZTUQRFN475QM80YGK2FES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/IOKit-A2Z63QBRD2GOSOH1IJRB7GFU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreAudioTypes-50VWO22YFRJIWQG9L5405H40H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Security-2IQFTTTWOBBPMVEXX4AK8B3WF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ColorSync-CE4XJV1J46X335LXILNXHGGGH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CFNetwork-DGR5IO21VU0C3G2BM3UG2HVYB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DiskArbitration-9MFP6ZBPVHSE0DBD09WSXV5RG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreGraphics-DHHB3QA38X9VJHN04FKIHB89.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreServices-BV1C324WV03N5U5UNMJD52S1D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreText-7ZGGDP4W2MZ57OWNNY2ZOIAR5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ImageIO-37P558APXXITSL90CMA7BFX3C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Foundation-EIRORD9Z4TYISWJ37TMZENCCL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/JavaScriptCore-8426D0T88E389HOZ7NCXUTUZ9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/OSLog-ARPUUE066THZKUB1GSVX6D7OY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreAudio-6BZLD0XQYT2DWPEB8HFF3PBB9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreData-4AMJK7JZD2P8JO0WBD6RW5AEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreTransferable-AHKD75392OJ30QTQ7ROGMW62J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/LocalAuthentication-2O1U0QLQFW46WKIUI784T9UV9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/DataDetection-5ATDF7RB8BID52TQWT4LM59QF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Accessibility-9Q8KC8FQURC2L54TCJBYXXGTL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/IOSurface-BEJRZ4FBJK8DO8Z8W7ZM844PD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-2HO1YKHIWFVRLK1I666U6HJTB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/ApplicationServices-2BWDUUR3HTFY84ORCGXU7QZWU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Network-DS6ODPW1L8J5GUS3RO308JWCU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Symbols-855B86L9H95IRVMPH468PVQSW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/Metal-CG2268EKNLZO2MK4G1IP1MJLU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/OpenGL-DMT8RRJ2YKTCOWW1CQ4L1PIZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreVideo-A2ISBG8J6CFR6Q7MH2FQPGMTP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreMedia-7JXXZ91VWHAK1G576OLXDCKF9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/CoreImage-7WCE76ZB1EK1ZSVS8YA9ZNLD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/QuartzCore-VEB02T084YVS183294DS7KZY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftUICore-1AGLFGRV8857NUFMPD9PT21B1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/AppKit-CQ8X8R87MIAPSY3WX2123UXD7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/WebKit-CELD1YBNXFPGHS6V72CUK35VH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules/SwiftUI-6U4PGLSINCKR44I0XLWTRQMZ9.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Markwise (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+
+SwiftCompile normal arm64 Compiling\ WorkbenchEditorPane.swift,\ WorkbenchView.swift,\ WorkbenchFailureView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchEditorPane.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/States/WorkbenchFailureView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchEditorPane.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchEditorPane.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/WorkbenchView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/States/WorkbenchFailureView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchFailureView.swift
+
+SwiftCompile normal arm64 Compiling\ LibraryCreationService.swift,\ LibraryCreationSheet.swift,\ LibraryRecord.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Creation/LibraryCreationService.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Creation/LibraryCreationSheet.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LibraryRecord.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Creation/LibraryCreationService.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibraryCreationService.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Creation/LibraryCreationSheet.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibraryCreationSheet.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LibraryRecord.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibraryRecord.swift
+
+SwiftCompile normal arm64 Compiling\ InspectorView.swift,\ WorkbenchTreeStateStore.swift,\ WorkbenchViewModel.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Inspector/InspectorView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Presentation/WorkbenchTreeStateStore.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Presentation/WorkbenchViewModel.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Inspector/InspectorView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile InspectorView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Presentation/WorkbenchTreeStateStore.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchTreeStateStore.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Presentation/WorkbenchViewModel.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ WorkbenchEmptyLibraryView.swift,\ WorkbenchTheme.swift,\ WorkbenchTypography.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/WorkbenchEmptyLibraryView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Theme/WorkbenchTheme.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Theme/WorkbenchTypography.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/WorkbenchEmptyLibraryView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchEmptyLibraryView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Theme/WorkbenchTheme.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchTheme.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Theme/WorkbenchTypography.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchTypography.swift
+
+SwiftCompile normal arm64 Compiling\ LocalFolderAuthorization.swift,\ SwiftDataLibraryRepository.swift,\ FileTreeView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalFolderAuthorization.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/SwiftDataLibraryRepository.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/FileTree/FileTreeView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalFolderAuthorization.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LocalFolderAuthorization.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/SwiftDataLibraryRepository.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile SwiftDataLibraryRepository.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/FileTree/FileTreeView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile FileTreeView.swift
+
+SwiftCompile normal arm64 Compiling\ WorkbenchUnavailableStorageView.swift,\ ContentView.swift,\ GeneratedAssetSymbols.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/States/WorkbenchUnavailableStorageView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/ContentView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/States/WorkbenchUnavailableStorageView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchUnavailableStorageView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/ContentView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ LibrarySelectionStore.swift,\ LocalCloudSyncSettingsStore.swift,\ LocalFolderAccessSession.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LibrarySelectionStore.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalCloudSyncSettingsStore.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalFolderAccessSession.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LibrarySelectionStore.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibrarySelectionStore.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalCloudSyncSettingsStore.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LocalCloudSyncSettingsStore.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Libraries/Persistence/LocalFolderAccessSession.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LocalFolderAccessSession.swift
+
+SwiftCompile normal arm64 Compiling\ MarkwiseApp.swift,\ LibraryPersistenceController.swift,\ DocumentCreationService.swift,\ DocumentRecord.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/App/MarkwiseApp.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Core/Persistence/LibraryPersistenceController.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Creation/DocumentCreationService.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/DocumentRecord.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/App/MarkwiseApp.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile MarkwiseApp.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Core/Persistence/LibraryPersistenceController.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibraryPersistenceController.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Creation/DocumentCreationService.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile DocumentCreationService.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/DocumentRecord.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile DocumentRecord.swift
+
+SwiftCompile normal arm64 Compiling\ LibrarySidebarView.swift,\ FolderAccessRequiredView.swift,\ WorkbenchEmptyDocumentView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Sidebar/LibrarySidebarView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/FolderAccessRequiredView.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/WorkbenchEmptyDocumentView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/Sidebar/LibrarySidebarView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LibrarySidebarView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/FolderAccessRequiredView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile FolderAccessRequiredView.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Workbench/States/WorkbenchEmptyDocumentView.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile WorkbenchEmptyDocumentView.swift
+
+SwiftCompile normal arm64 Compiling\ FolderRecord.swift,\ LocalFolderDocumentRepository.swift,\ SwiftDataDocumentRepository.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/FolderRecord.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/LocalFolderDocumentRepository.swift /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/FolderRecord.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile FolderRecord.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/LocalFolderDocumentRepository.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile LocalFolderDocumentRepository.swift
+
+SwiftCompile normal arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-SwiftPerFileCompile SwiftDataDocumentRepository.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibrarySelectionStore.swift, LocalCloudSyncSettingsStore.swift, LocalFolderAccessSession.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkbenchEmptyLibraryView.swift, WorkbenchTheme.swift, WorkbenchTypography.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkbenchUnavailableStorageView.swift, ContentView.swift, GeneratedAssetSymbols.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarkwiseApp.swift, LibraryPersistenceController.swift, DocumentCreationService.swift, DocumentRecord.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibrarySidebarView.swift, FolderAccessRequiredView.swift, WorkbenchEmptyDocumentView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Markwise (in target 'Markwise' from project 'Markwise')
+
+SwiftDriver\ Compilation\ Requirements Markwise normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Markwise -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_const_extract_protocols.json -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-generated-files.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-own-target-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise-5e44544c2959df12308967bcc0edaf5f-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-project-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryCreationService.swift, LibraryCreationSheet.swift, LibraryRecord.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftMergeGeneratedHeaders /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/Markwise-Swift.h /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-Swift.h (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-swiftHeaderTool -arch arm64 /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-Swift.h -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/Markwise-Swift.h
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftdoc (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftdoc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.abi.json (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.abi.json /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftsourceinfo (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftsourceinfo /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkbenchEditorPane.swift, WorkbenchView.swift, WorkbenchFailureView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling InspectorView.swift, WorkbenchTreeStateStore.swift, WorkbenchViewModel.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalFolderAuthorization.swift, SwiftDataLibraryRepository.swift, FileTreeView.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FolderRecord.swift, LocalFolderDocumentRepository.swift, SwiftDataDocumentRepository.swift (in target 'Markwise' from project 'Markwise')
+
+SwiftDriver\ Compilation Markwise normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Markwise -Onone @/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex -sdk-module-cache-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_const_extract_protocols.json -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-generated-files.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-own-target-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise-5e44544c2959df12308967bcc0edaf5f-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-project-headers.hmap -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/include -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources-normal/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources/arm64 -Xcc -I/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise-Swift.h -working-directory /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib normal (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -filelist /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.LinkFileList -install_name @rpath/Markwise.debug.dylib -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-ExecutorLinkFileList-normal-arm64.txt (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    construct-stub-executor-link-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Markwise' from project 'Markwise')
+
+Ld /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise normal (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -F/Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise-ExecutorLinkFileList-normal-arm64.txt /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise
+
+CopySwiftLibs /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-swiftStdLibTool --copy --verbose --sign 9260160B92E8E76A77146771F5729FEDBC5C425F --scan-executable /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib --scan-folder /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Frameworks --scan-folder /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/PlugIns --scan-folder /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Library/SystemExtensions --scan-folder /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Markwise --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier com.markwise.Markwise --output /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise --dependency-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise_dependency_info.dat --stringsdata-file /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftFileList --metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyMetadataFileList --static-metadata-file-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.DependencyStaticMetadataFileList --swift-const-vals-list /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Objects-normal/arm64/Markwise.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 13:16:21.088 appintentsmetadataprocessor[98630:39586373] Starting App Intents metadata extraction
+2026-12-19 13:16:21.089 appintentsmetadataprocessor[98630:39586373] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+    Signing Identity:     "Apple Development: shaojiazuo@163.com (63QCZZZ693)"
+    
+    /usr/bin/codesign --force --sign 9260160B92E8E76A77146771F5729FEDBC5C425F -o runtime --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/Markwise.debug.dylib
+
+CodeSign /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/__preview.dylib (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+    Signing Identity:     "Apple Development: shaojiazuo@163.com (63QCZZZ693)"
+    
+    /usr/bin/codesign --force --sign 9260160B92E8E76A77146771F5729FEDBC5C425F -o runtime --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app/Contents/MacOS/__preview.dylib
+
+CodeSign /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    
+    Signing Identity:     "Apple Development: shaojiazuo@163.com (63QCZZZ693)"
+    
+    /usr/bin/codesign --force --sign 9260160B92E8E76A77146771F5729FEDBC5C425F -o runtime --entitlements /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/Markwise.build/Debug/Markwise.build/Markwise.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app
+
+RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-RegisterExecutionPolicyException /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app
+
+Validate /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-validationUtility /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    /usr/bin/touch -c /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app
+
+RegisterWithLaunchServices /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Users/sjzuo/Desktop/Markwise-m0-acceptance/MarkwiseApp/Markwise
+    builtin-lsregisterurl --record-path /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Products/Debug/Markwise.app
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/sjzuo/Desktop/Markwise-m0-acceptance/.build/MigVerifyMac/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+MAC_EXIT=0

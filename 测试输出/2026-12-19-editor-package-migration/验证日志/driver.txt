@@ -1,0 +1,4 @@
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -derivedDataPath .build/MigVerifyMac clean build
+echo MAC_EXIT=0
+xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/MigVerifyIOS build
+echo IOS_EXIT=0
