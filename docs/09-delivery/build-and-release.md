@@ -46,6 +46,23 @@ A failed `xcodebuild` may leave the last successful product under the same Deriv
 
 CI performs the same order: install the lockfile-pinned Node dependencies with `npm ci`, type-check/build H5, run JSBridge tests, run both Swift Package test suites, then build macOS and iOS apps and verify that both app products contain `editor-dist/index.html`.
 
+## Isolated App build and artifact verification
+
+Use `scripts/build-and-verify-app.sh` from the repository root after building the Editor H5 resources. It accepts `macos` or `ios-simulator` and builds the `Markwise` scheme with code signing disabled.
+
+Each invocation uses a fresh temporary DerivedData directory, so a failed build cannot accidentally reuse a previous successful product. The script publishes an App only after `xcodebuild` exits successfully, the App product exists, the packaged `editor-dist/index.html` is non-empty, and the complete packaged `editor-dist` directory matches the source output. It also records the source and packaged entry-point SHA-256 values and the build log.
+
+Artifacts are written to unique run directories under `build/local-app-artifacts/` (ignored by Git). Build logs are retained under that directory's `logs/` subdirectory. Set `MARKWISE_ARTIFACTS_DIR` to choose another local output root. A failed run may leave its log and an empty run directory, but it never publishes an App artifact. Do not distribute an artifact unless the script reports verification passed for that exact run.
+
+Examples:
+
+```sh
+./scripts/build-and-verify-app.sh macos
+./scripts/build-and-verify-app.sh ios-simulator
+```
+
+This wrapper is a local build-and-artifact gate, not a substitute for device testing, UI review, signing, notarization, or release acceptance. Its behavior must be verified on a Mac with Xcode 27 before treating P2-03 as closed.
+
 ## Build constraints
 
 The editor uses Vite + TypeScript + CodeMirror 6, relative asset paths for offline file loading, and no React/Vue/Svelte runtime. Output size and file-count budgets remain subject to the product's delivery requirements and must be measured against the actual production output.
