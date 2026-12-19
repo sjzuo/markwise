@@ -6,6 +6,12 @@ This changelog tracks repository-level changes. It does not replace product rele
 
 ## Unreleased
 
+### Fixed
+
+- Preserve independently trashed descendants when deleting or restoring a parent folder by using cascade-owned trash timestamps in both persistence backends.
+- Restore a child folder as a visible root-level folder when its parent remains trashed; document the behavior and local index metadata migration.
+- Keep the editor resource-validation marker in the SwiftPM plugin work directory rather than the app resource bundle.
+
 ### Documentation
 
 - Establish a structured documentation information architecture.
