@@ -1,6 +1,6 @@
 # ADR-011: Route all delete entry points through TrashService soft deletion
 
-**Status:** Proposed · Not yet accepted or implemented  
+**Status:** Accepted · Persistence semantics implemented; Trash UI and retention workflow remain pending  
 **Source decision:** v1.1.2 ADR-11  
 **Date:** Not recorded in source baseline
 
