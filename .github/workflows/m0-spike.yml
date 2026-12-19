@@ -79,8 +79,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MAC_APP_PATH=".build/MarkwiseMac/Build/Products/Debug/Markwise.app"
-          IOS_APP_PATH=".build/MarkwiseiOS/Build/Products/Debug-iphonesimulator/Markwise.app"
+          MAC_APP_PATH=".build/DerivedData-macOS/Build/Products/Debug/Markwise.app"
+          IOS_APP_PATH=".build/DerivedData-iOS/Build/Products/Debug-iphonesimulator/Markwise.app"
           test -d "$MAC_APP_PATH"
           test -x "$MAC_APP_PATH/Contents/MacOS/Markwise"
           test -f "$MAC_APP_PATH/Contents/Info.plist"
