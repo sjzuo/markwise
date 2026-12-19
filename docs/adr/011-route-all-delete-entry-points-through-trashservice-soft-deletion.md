@@ -17,3 +17,12 @@ Unify library, folder, and document deletion as soft delete to support undo, tra
 
 ## Revisit when
 CloudKit behavior and data-lifecycle requirements justify a revised deletion model.
+
+
+## Implementation clarification: cascade ownership and independent restore
+
+A folder deletion assigns one shared `trashedAt` timestamp to the active descendants newly moved into Trash. A descendant that was already trashed retains its earlier timestamp. Restoring a folder restores only descendants carrying the folder's cascade timestamp; independently trashed descendants remain in Trash.
+
+A user may restore a child folder while its parent remains in Trash. That child folder and descendants belonging to the child's own cascade become visible immediately as a root-level folder. The local-folder backend physically moves the directory and remaps its index paths; the SwiftData backend clears the restored folder's `parentID`. Later restoration of the original parent must not reclaim the independently restored child.
+
+The local index stores explicit trash timestamps and decodes older indexes without those fields using empty timestamp maps. File modification dates are not a substitute for trash timestamps.
