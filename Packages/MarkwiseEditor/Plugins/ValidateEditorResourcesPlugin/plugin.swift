@@ -13,6 +13,9 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             echo "From Packages/MarkwiseEditor run: npm ci && npm run build" >&2
             exit 1
         fi
+
+        mkdir -p "$2"
+        printf 'validated\\n' > "$2/editor-resources-valid"
         """#
 
         // A prebuild command runs before build planning on every invocation.
@@ -26,7 +29,9 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
                     "-c",
                     validationScript,
                     "markwise-editor-resource-guard",
-                    entryPoint.string
+                    entryPoint.string,
+                    context.pluginWorkDirectory
+                        .appending("ValidateEditorResources").string
                 ],
                 outputFilesDirectory: context.pluginWorkDirectory
                     .appending("ValidateEditorResources")
