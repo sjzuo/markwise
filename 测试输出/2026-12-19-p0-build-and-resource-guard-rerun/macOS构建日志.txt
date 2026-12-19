@@ -1,0 +1,11 @@
+### macOS 正向构建（全新 DerivedData=/tmp/r23/dd-mac）
+COMMAND: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -destination 'platform=macOS' -derivedDataPath /tmp/r23/dd-mac CODE_SIGNING_ALLOWED=NO build
+EXIT=0
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: warning: result of 'try?' is unused [#NoUsage]
+    |                             `- warning: result of 'try?' is unused [#NoUsage]
+2026-12-19 18:40:16.302 appintentsmetadataprocessor[81130:40725039] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+** BUILD SUCCEEDED **
+--- 尾部 ---
+
+** BUILD SUCCEEDED **
+

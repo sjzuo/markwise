@@ -1,0 +1,19 @@
+=== 分支/HEAD ===
+feat/editor-reliability-recovery
+6220940a11841e2ec08180fd8cd1d501bcf7143e
+=== 旧目录 ===
+(以上为空则无旧目录)
+=== Packages ===
+MarkwiseCore
+MarkwiseEditor
+=== 脚本权限 ===
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x OK
+=== 本轮变更 ===
+MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift
+=== 工作区 ===
+(以上为空则仅本机 xcuserdata)
+=== 警告统计 ===
+mac=3 ios=9
+=== 关键错误 ===
+mac_error=0 ios_error=0

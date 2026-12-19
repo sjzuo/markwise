@@ -1,0 +1,9 @@
+### iOS Simulator 正向构建（全新 DerivedData=/tmp/r23/dd-ios）
+COMMAND: xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj -scheme Markwise -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/r23/dd-ios CODE_SIGNING_ALLOWED=NO build
+EXIT=0
+** BUILD SUCCEEDED **
+warning_count=9
+--- 尾部 ---
+note: Disabling hardened runtime with ad-hoc codesigning. (in target 'Markwise' from project 'Markwise')
+** BUILD SUCCEEDED **
+
