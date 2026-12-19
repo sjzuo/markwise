@@ -14,7 +14,6 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
         // SwiftPM constructs the command graph, so a missing input can produce
         // our actionable diagnostic instead of SwiftPM's generic missing-input
         // error.
-        let entryPointURL = URL(fileURLWithPath: entryPoint.string)
         let fileSize = (try? FileManager.default.attributesOfItem(atPath: entryPoint.string)[.size]) as? NSNumber
         guard FileManager.default.fileExists(atPath: entryPoint.string),
               let fileSize,
