@@ -7,7 +7,7 @@ OUTPUT_DIR="$PACKAGE_DIR/Sources/MarkwiseEditor/Resources/editor-dist"
 FAILURE_MESSAGE=""
 
 print_error() {
-  printf '\\n[MarkwiseEditor] 构建失败：%s\\n' "$1" >&2
+  printf '\n[MarkwiseEditor] 构建失败：%s\n' "$1" >&2
   printf '按回车键关闭窗口……'
   read -r _ || true
 }
@@ -37,20 +37,20 @@ if [ "$NODE_MAJOR" -lt 22 ]; then
   exit 1
 fi
 
-printf '\\n[1/3] 安装 MarkwiseEditor H5 依赖……\\n'
+printf '\n[1/3] 安装 MarkwiseEditor H5 依赖……\n'
 npm ci --no-audit --no-fund
 
-printf '\\n[2/3] 类型检查并构建 H5 生产资源……\\n'
+printf '\n[2/3] 类型检查并构建 H5 生产资源……\n'
 npm run build
 
-printf '\\n[3/3] 验证构建产物……\\n'
+printf '\n[3/3] 验证构建产物……\n'
 if [ ! -s "$OUTPUT_DIR/index.html" ]; then
   FAILURE_MESSAGE="未找到有效的构建入口：$OUTPUT_DIR/index.html"
   exit 1
 fi
 
-printf '\\n[MarkwiseEditor] 构建成功！\\n'
-printf '资源目录：%s\\n\\n' "$OUTPUT_DIR"
+printf '\n[MarkwiseEditor] 构建成功！\n'
+printf '资源目录：%s\n\n' "$OUTPUT_DIR"
 
 if command -v open >/dev/null 2>&1; then
   open "$OUTPUT_DIR"
