@@ -1,0 +1,119 @@
+=== 脚本静态检查日志（第二十七轮）===
+脚本：scripts/build-and-verify-app.sh（100644，blob f54b58d…，SHA256 e4220f9b2a40d15d8ec4be91e756c9c833c7bcaa54cd8e54c29e1a5a967fedf6）
+
+--- bash -n ---
+exit=0
+
+--- shellcheck ---
+shellcheck 未安装，跳过（NOT TESTED）
+
+--- 参数校验实际执行 ---
+无参数 exit=2
+Usage:
+  scripts/build-and-verify-app.sh macos
+  scripts/build-and-verify-app.sh ios-simulator
+非法平台 exit=2
+Usage:
+  scripts/build-and-verify-app.sh macos
+  scripts/build-and-verify-app.sh ios-simulator
+
+--- 关键实现片段 ---
+#!/bin/bash
+set -Eeuo pipefail
+
+ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_PATH="$ROOT_DIR/MarkwiseApp/Markwise/Markwise.xcodeproj"
+SCHEME="Markwise"
+CONFIGURATION="Debug"
+PLATFORM="${1:-}"
+
+usage() {
+ARTIFACTS_ROOT="${MARKWISE_ARTIFACTS_DIR:-$ROOT_DIR/build/local-app-artifacts}"
+RUN_ID="$(date -u '+%Y%m%dT%H%M%SZ')-$$"
+RUN_DIR="$ARTIFACTS_ROOT/$PLATFORM/$RUN_ID"
+LOG_DIR="$ARTIFACTS_ROOT/logs"
+LOG_FILE="$LOG_DIR/$PLATFORM-$RUN_ID.log"
+DERIVED_DATA="$(mktemp -d "${TMPDIR:-/tmp}/markwise-derived-data.XXXXXX")"
+STAGING_DIR="$(mktemp -d "${TMPDIR:-/tmp}/markwise-app-staging.XXXXXX")"
+
+cleanup() {
+  rm -rf "$DERIVED_DATA" "$STAGING_DIR"
+}
+trap cleanup EXIT
+
+mkdir -p "$RUN_DIR" "$LOG_DIR"
+
+printf '[Markwise] Platform: %s\n' "$PLATFORM"
+printf '[Markwise] Isolated DerivedData: %s\n' "$DERIVED_DATA"
+set +e
+xcodebuild \
+  -project "$PROJECT_PATH" \
+  -scheme "$SCHEME" \
+  -configuration "$CONFIGURATION" \
+  -destination "$DESTINATION" \
+  -derivedDataPath "$DERIVED_DATA" \
+  CODE_SIGNING_ALLOWED=NO \
+  build 2>&1 | tee "$LOG_FILE"
+BUILD_STATUS=${PIPESTATUS[0]}
+set -e
+
+if [[ "$BUILD_STATUS" -ne 0 ]]; then
+  printf '\n[Markwise] xcodebuild failed (exit %s); no App artifact was published.\n' "$BUILD_STATUS" >&2
+  exit "$BUILD_STATUS"
+fi
+
+BUILT_APP="$DERIVED_DATA/Build/Products/$CONFIGURATION/Markwise.app"
+if [[ ! -d "$BUILT_APP" ]]; then
+  printf 'Build succeeded but expected App product is missing: %s\n' "$BUILT_APP" >&2
+  exit 1
+fi
+
+PACKAGED_ENTRY="$(find "$BUILT_APP" -type f -path '*/editor-dist/index.html' -print -quit)"
+if [[ -z "$PACKAGED_ENTRY" || ! -s "$PACKAGED_ENTRY" ]]; then
+  printf 'Built App does not contain a non-empty editor-dist/index.html.\n' >&2
+  exit 1
+fi
+STAGED_APP="$STAGING_DIR/Markwise.app"
+ditto "$BUILT_APP" "$STAGED_APP"
+mkdir -p "$RUN_DIR"
+ditto "$STAGED_APP" "$RUN_DIR/Markwise.app"
+
+SOURCE_SHA="$(shasum -a 256 "$SOURCE_ENTRY" | awk '{print $1}')"
+PACKAGED_RELATIVE="${PACKAGED_ENTRY#"$BUILT_APP"/}"
+PACKAGED_SHA="$(shasum -a 256 "$RUN_DIR/Markwise.app/$PACKAGED_RELATIVE" | awk '{print $1}')"
+
+if [[ "$SOURCE_SHA" != "$PACKAGED_SHA" ]]; then
+  rm -rf "$RUN_DIR/Markwise.app"
+  printf 'Editor entry-point checksum mismatch; artifact rejected.\n' >&2
+  exit 1
+fi
+
+cat > "$RUN_DIR/verification.txt" <<EOF
+Platform: $PLATFORM
+Scheme: $SCHEME
+Configuration: $CONFIGURATION
+Build exit status: $BUILD_STATUS
+Editor source index.html SHA-256: $SOURCE_SHA
+Editor packaged index.html SHA-256: $PACKAGED_SHA
+Full editor-dist comparison: passed
+DerivedData: isolated temporary directory (removed after verification)
+EOF
+
+printf '\n[Markwise] Build and artifact verification passed.\n'
+printf 'App: %s\n' "$RUN_DIR/Markwise.app"
+printf 'Verification: %s\n' "$RUN_DIR/verification.txt"
+
+--- 依赖命令清单 ---
+awk cat date diff dirname ditto find mkdir mktemp rm shasum tee xcodebuild 
+
+--- 是否依赖 Python / 额外工具 ---
+2:set -Eeuo pipefail
+82:BUILD_STATUS=${PIPESTATUS[0]}
+
+--- 静态审查结论 ---
+1) set -Eeuo pipefail + set +e 包裹 xcodebuild，PIPESTATUS[0] 取真实退出码：正确
+2) 构建失败分支在第 85-88 行 exit，早于任何 ditto 复制：不存在失败后复制产物的路径
+3) DerivedData 与 staging 均为 mktemp -d，trap cleanup EXIT 清理：不复用历史 DD
+4) 日志目录 logs/ 与运行目录 <platform>/<RUN_ID>/ 分离，RUN_ID 含时间戳+PID：互不覆盖
+5) 资源校验：源 -s 检查 → App 存在性 → editor-dist 非空 → diff -qr 全目录 → SHA256
+6) 唯一疑点：BUILT_APP 固定为 Build/Products/$CONFIGURATION/Markwise.app，未区分 Debug-iphonesimulator

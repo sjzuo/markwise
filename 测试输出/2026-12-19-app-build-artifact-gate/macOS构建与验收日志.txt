@@ -1,0 +1,69 @@
+=== macOS 真实构建与验收日志（第二十七轮）===
+命令：MARKWISE_ARTIFACTS_DIR=/tmp/r27/artifacts bash scripts/build-and-verify-app.sh macos
+开始时间：2026-12-19 19:24:59 CST
+脚本退出码：0
+
+--- 运行时输出（尾部）---
+    cd /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/MarkwiseApp/Markwise
+    builtin-lsregisterurl --record-path /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Products/Debug/Markwise.app
+
+Touch /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Products/Debug/Markwise.app (in target 'Markwise' from project 'Markwise')
+    cd /Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/MarkwiseApp/Markwise
+    /usr/bin/touch -c /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Products/Debug/Markwise.app
+
+PruneExplicitPrecompiledModules /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T/markwise-derived-data.jVuIYX/SDKExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+
+[Markwise] Build and artifact verification passed.
+App: /tmp/r27/artifacts/macos/20261219T112342Z-95845/Markwise.app
+Verification: /tmp/r27/artifacts/macos/20261219T112342Z-95845/verification.txt
+Log: /tmp/r27/artifacts/logs/macos-20261219T112342Z-95845.log
+
+--- xcodebuild 结果 ---
+BUILD SUCCEEDED=1 BUILD FAILED=0
+
+--- 隔离 DerivedData 路径（来自日志）---
+/var/folders/xw/wl0zs32j3lbd6f2587hww69m0000gn/T//markwise-derived-data.jVuIYX
+
+--- 产物目录 ---
+/tmp/r27/artifacts
+/tmp/r27/artifacts/ios-simulator
+/tmp/r27/artifacts/ios-simulator/20261219T112401Z-96176
+/tmp/r27/artifacts/logs
+/tmp/r27/artifacts/logs/ios-simulator-20261219T112401Z-96176.log
+/tmp/r27/artifacts/logs/macos-20261219T112342Z-95845.log
+/tmp/r27/artifacts/macos
+/tmp/r27/artifacts/macos/20261219T112342Z-95845
+/tmp/r27/artifacts/macos/20261219T112342Z-95845/Markwise.app
+/tmp/r27/artifacts/macos/20261219T112342Z-95845/verification.txt
+
+--- verification.txt ---
+Platform: macos
+Scheme: Markwise
+Configuration: Debug
+Build exit status: 0
+Editor source index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Editor packaged index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+Full editor-dist comparison: passed
+DerivedData: isolated temporary directory (removed after verification)
+
+--- Bundle editor-dist 与源目录对比 ---
+diff exit=0
+
+--- Bundle 内文件清单 ---
+./.gitkeep
+./assets/index-NKTO4hMB.js
+./index.html
+
+--- SHA256 对比 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r27/artifacts/macos/20261219T112342Z-95845/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+
+--- 临时目录清理 ---
+(无残留)

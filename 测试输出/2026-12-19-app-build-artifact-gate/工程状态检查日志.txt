@@ -1,0 +1,58 @@
+=== 工程状态检查日志（第二十七轮）===
+检查时间：2026-12-19 19:25:49 CST
+
+--- git remote ---
+origin	https://github.com/sjzuo/markwise.git (fetch)
+origin	https://github.com/sjzuo/markwise.git (push)
+--- 当前分支 ---
+feat/editor-reliability-recovery
+--- HEAD ---
+19fb7527fae7652c60e9c3a7d525e102c1cff7b7
+--- 本轮基准 ---
+19fb7527fae7652c60e9c3a7d525e102c1cff7b7
+--- 是否一致 ---
+一致
+
+--- 本轮新增提交范围 2ffe422..HEAD ---
+19fb752 docs: use bash for both app build targets
+10c8289 docs: invoke app build wrapper through bash
+f85b7b1 docs: record isolated app artifact verification workflow
+b2c7020 docs: document isolated app build artifact gate
+fcb6270 build: keep artifact verification independent of Python
+3c23a7b build: add isolated app build and artifact verification script
+--- 变更文件 ---
+ docs/09-delivery/build-and-release.md |  17 +++++
+ docs/CHANGELOG.md                     |   1 +
+ scripts/build-and-verify-app.sh       | 137 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 155 insertions(+)
+
+--- 工程结构 ---
+Markwise
+Markwise.xcodeproj
+Markwise.xcodeproj: 存在
+MarkwiseCore
+MarkwiseEditor
+MarkwiseMac: 缺失  MarkwiseiOS: 缺失
+仓库内 build/: 不存在
+
+--- 脚本信息 ---
+100644 f54b58da9621f59edc2a501755f8c973fb7eed6b 0	scripts/build-and-verify-app.sh
+     137 scripts/build-and-verify-app.sh
+e4220f9b2a40d15d8ec4be91e756c9c833c7bcaa54cd8e54c29e1a5a967fedf6  scripts/build-and-verify-app.sh
+
+--- 关键行 ---
+90:BUILT_APP="$DERIVED_DATA/Build/Products/$CONFIGURATION/Markwise.app"
+
+--- 未提交变更（含本机状态文件）---
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/project.xcworkspace/xcuserdata/sjzuo.xcuserdatad/UserInterfaceState.xcuserstate
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+ M Packages/MarkwiseCore/.swiftpm/xcode/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-app-build-artifact-gate/"
+--- 排除本机 xcuserdata/xcscheme 后的产品代码变更 ---
+?? "\346\265\213\350\257\225\350\276\223\345\207\272/2026-12-19-app-build-artifact-gate/"
+
+--- H5 源码 SHA256 复核 ---
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+
+--- 结束时间 ---
+2026-12-19 19:25:49 CST
