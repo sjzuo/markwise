@@ -70,9 +70,10 @@ H5 资源通过 `Bundle.module` 加载；不依赖 App 的 `Bundle.main`，也�
 
 - 在 `Packages/MarkwiseEditor` 执行 `npm ci` 与 `npm run build`，产物写入 `Resources/editor-dist`。
 - SwiftPM 通过 `.copy("Resources/editor-dist")` 将编译资源打入 Package resource bundle。
-- `ValidateEditorResourcesPlugin` 必须声明 `editor-dist` 目录和 `index.html` 为构建输入，并将成功 stamp 写入 `context.pluginWorkDirectory`。目录输入追踪入口文件新增/删除，文件输入追踪内容变化（包括清空）；不能把输入/输出列表改为空，否则增量构建可能跳过校验。
-- 校验 stamp 不属于 H5 资源，不得进入 Package 或 App Bundle；必须通过 Bundle 检查验证这一点。
-- 资源缺失或为空时，SwiftPM 与 Xcode 构建必须失败；恢复资源后增量构建必须重新成功。macOS 与 iOS Simulator 都要覆盖完整的增量回归序列。
+- `ValidateEditorResourcesPlugin` 在插件规划阶段使用 Foundation 读取 `index.html` 文件属性；入口缺失或大小为 0 时，必须抛出包含 `npm ci && npm run build` 指引的明确错误，避免 SwiftPM 调度阶段的通用 missing-input 报错。
+- 有效资源进入构建图后，build command 声明 `editor-dist` 目录与 `index.html` 为输入，跟踪资源内容变化；增量 stamp 使用 `context.pluginWorkDirectory` 下的 comment-only `.swift` 输出，由 Swift 编译器处理，不能作为资源复制进 Package 或 App Bundle。
+- 不得通过声明普通非 Swift 输出文件作为 stamp，因为 SwiftPM 会将这类 build command 输出作为资源处理；也不得移除输入/输出依赖而导致增量构建跳过校验。
+- 资源缺失或为空时，SwiftPM 与 Xcode 构建必须失败并显示自定义提示；恢复资源后增量构建必须重新成功。macOS 与 iOS Simulator 都要覆盖完整的增量回归序列，并确认 stamp 不进入任何资源 Bundle。
 - 仅加载 App 内打包资源，不设计远程 H5 加载。
 - 资源读取范围限制在 editor-dist 目录。
 - Markdown HTML 块在 V1 不渲染；链接 scheme 白名单为 http/https/mailto。
