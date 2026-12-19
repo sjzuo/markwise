@@ -1,0 +1,28 @@
+=== 顶层目录 ===
+测试输出
+AGENTS.md
+docs
+MarkwiseApp
+Packages
+UI 设计
+UI 验收截图
+=== 旧目录 ===
+(空=无)
+=== Packages ===
+MarkwiseCore
+MarkwiseEditor
+=== 本轮变更文件 ===
+MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/LocalFolderDocumentRepository.swift
+MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift
+Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift
+docs/07-storage-sync/conflict-resolution-and-recovery.md
+docs/07-storage-sync/file-library-io-and-indexing.md
+docs/CHANGELOG.md
+docs/adr/011-route-all-delete-entry-points-through-trashservice-soft-deletion.md
+=== 构建脚本权限 ===
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x OK
+=== 编译警告统计 ===
+/tmp/r22/logs/mac-build.log:0
+/tmp/r22/logs/ios-build.log:8
+/tmp/r22/logs/E1-normal.log:2

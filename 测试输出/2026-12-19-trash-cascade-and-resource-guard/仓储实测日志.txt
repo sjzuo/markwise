@@ -1,0 +1,98 @@
+
+===== A1 Local: independent delete then parent cascade =====
+PASS | A1.1 independent doc delete records timestamp | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.2 independent folder delete records timestamp | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.3 cascade keeps doc timestamp | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.4 cascade keeps child folder timestamp | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.5 parent cascade records own timestamp | trashedAt=1700000600.000 expect=1700000600.000
+NOTE | A1 after parent restore | P=Optional(false) D1=Optional(true) C1=Optional(true) C1doc=Optional(true) other=Optional(false)
+PASS | A1.6 parent P restored | P=Optional(false)
+PASS | A1.7 independently deleted doc stays trashed | D1=Optional(true)
+PASS | A1.8 independently deleted folder stays trashed | C1=Optional(true)
+PASS | A1.9 original doc timestamp preserved | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.10 original folder timestamp preserved | trashedAt=1700000000.000 expect=1700000000.000
+PASS | A1.11 unrelated doc untouched
+PASS | A1.12 D1 file still on disk
+PASS | A1.13 C1 folder still on disk
+OBSERVE | A1 doc inside trashed C1 | C1doc.isTrashed=Optional(true) C1.isTrashed=Optional(true) C1doc.trashedAt=1700000000.000
+
+===== A2 SwiftData: independent delete then parent cascade =====
+PASS | A2.1 independent doc timestamp
+PASS | A2.2 independent folder timestamp
+PASS | A2.3 cascade keeps doc timestamp | trashedAt=1700000000.000
+PASS | A2.4 cascade keeps child folder timestamp
+PASS | A2.5 parent records own timestamp
+NOTE | A2 after parent restore | P=Optional(false) D1=Optional(true) C1=Optional(true) C1doc=Optional(true) other=Optional(false)
+PASS | A2.6 parent restored
+PASS | A2.7 independent doc stays trashed
+PASS | A2.8 independent folder stays trashed
+PASS | A2.9 doc timestamp preserved | trashedAt=1700000000.000
+PASS | A2.10 folder timestamp preserved | trashedAt=1700000000.000
+PASS | A2.11 unrelated doc untouched
+OBSERVE | A2 doc inside trashed C1 | C1doc.isTrashed=Optional(true) C1.isTrashed=Optional(true) C1doc.trashedAt=1700000000.000
+
+===== B1 Local: cascade then restore =====
+PASS | B1.1 parent restored
+PASS | B1.2 child folder restored
+PASS | B1.3 document restored
+PASS | B1.4 nested document restored
+PASS | B1.5 parent relationship intact | parentID=Optional(MarkwiseCore.FolderID(rawValue: 76CDC72E-C10C-4763-9937-02405A871B68)) expect=FolderID(rawValue: 76CDC72E-C10C-4763-9937-02405A871B68)
+PASS | B1.6 trashedAt cleared
+PASS | B1.7 files intact
+PASS | B1.8 state persisted after reopen
+
+===== B2 SwiftData: cascade then restore =====
+PASS | B2.1 parent restored
+PASS | B2.2 child restored
+PASS | B2.3 document restored
+PASS | B2.4 nested document restored
+PASS | B2.5 parent relationship intact
+PASS | B2.6 trashedAt cleared
+
+===== C1 Local: restore child folder while parent still trashed =====
+PASS | C1.1 child restored
+PASS | C1.2 parent still trashed
+PASS | C1.3 child visible in normal tree | visible=["C1", "Other"]
+PASS | C1.4 child is root level | parentID=nil
+OBSERVE | C1 paths | existsAtRoot=true existsUnderP=false
+PASS | C1.5 child directory moved to root
+PASS | C1.6 child content preserved
+PASS | C1.7 state persisted after reopen
+
+===== C2 SwiftData: restore child folder while parent still trashed =====
+PASS | C2.1 child restored
+PASS | C2.2 parent still trashed
+PASS | C2.3 child visible in normal tree
+PASS | C2.4 child reparented to root
+
+===== D1 Local: trash timestamp persisted across repository reopen =====
+PASS | D1.1 doc timestamp survives reopen | trashedAt=1700000000.000
+PASS | D1.2 folder timestamp survives reopen | trashedAt=1700000000.000
+PASS | D1.3 restore clears doc metadata
+
+===== E1 repeated delete keeps first timestamp =====
+PASS | E1.1 database repeated delete keeps first timestamp | trashedAt=1700000000.000
+PASS | E1.2 still trashed
+PASS | E1.4 local repeated delete keeps first timestamp | trashedAt=1700000000.000
+PASS | E1.5 local still trashed
+
+===== E2 restore independently trashed child after parent already restored =====
+PASS | E2.1 child still trashed after parent restore
+PASS | E2.2 child restored afterwards
+PASS | E2.3 child stays under parent | parentID=Optional(MarkwiseCore.FolderID(rawValue: A04AFD04-7E16-456E-9422-CD4A00191F49))
+PASS | E2.4 child directory still under P
+PASS | E2.5 child document restored with its folder
+PASS | E2.6 database child restored into parent
+PASS | E2.7 database doc restored with its folder | doc=Optional(false)
+
+===== E3 local index write failure rollback =====
+NOTE | E3 save failure error=Error Domain=NSCocoaErrorDomain Code=513 "Creating a temporary file via mktemp failed. Creating the temporary file via _amkrtemp previously also failed with errno 13" UserInfo={NSUserStringVariant=(
+    Folder
+), NSFilePath=/tmp/r22/fs-g/.markwise-index.json, NSURL=file:///tmp/r22/fs-g/.markwise-index.json, NSDebugDescription=Creating a temporary file via mktemp failed. Creating the temporary file via _amkrtemp previously also failed with errno 13, NSUnderlyingError=0x74dd30c420 {Error Domain=NSPOSIXErrorDomain Code=13 "Permission denied"}}
+PASS | E3.1 write failure surfaced as error
+PASS | E3.2 in-memory state rolled back | D1=Optional(false)
+PASS | E3.3 persisted state unchanged
+
+===== SUMMARY =====
+PASS_COUNT=66
+FAIL_COUNT=0

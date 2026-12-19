@@ -1,0 +1,11 @@
+### macOS 构建（xcodebuild, destination=platform=macOS, DD=/tmp/r22/dd-mac）
+EXIT=65
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift:289:23: error: Expected expression path in Swift key path (in target 'Markwise' from project 'Markwise')
+** BUILD FAILED **
+--- 尾部 ---
+
+
+The following build commands failed:
+	SwiftDriver Markwise normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Markwise' from project 'Markwise')
+	Building project Markwise with scheme Markwise
+(2 failures)
