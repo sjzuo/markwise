@@ -1,3 +1,4 @@
+import Foundation
 import PackagePlugin
 
 @main
@@ -6,9 +7,25 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
         let resourcesDirectory = context.package.directory
             .appending("Sources/MarkwiseEditor/Resources/editor-dist")
         let entryPoint = resourcesDirectory.appending("index.html")
-        let validationMarker = context.pluginWorkDirectory
-            .appending("editor-resources-valid")
+        let validationSource = context.pluginWorkDirectory
+            .appending("EditorResourcesValidation.swift")
 
+        // Validate while the plugin is planning the build. This runs before
+        // SwiftPM constructs the command graph, so a missing input can produce
+        // our actionable diagnostic instead of SwiftPM's generic missing-input
+        // error.
+        let entryPointURL = URL(fileURLWithPath: entryPoint.string)
+        let fileSize = (try? FileManager.default.attributesOfItem(atPath: entryPoint.string)[.size]) as? NSNumber
+        guard FileManager.default.fileExists(atPath: entryPoint.string),
+              let fileSize,
+              fileSize.intValue > 0 else {
+            throw MissingEditorResourcesError(path: entryPoint.string)
+        }
+
+        // BuildCommand outputs with a .swift extension are compiled as source
+        // files rather than copied into the resource bundle. The generated file
+        // is intentionally comment-only: it is an incremental dependency stamp,
+        // not runtime code or an H5 resource.
         let validationScript = #"""
         if [ ! -s "$1" ]; then
             echo "MarkwiseEditor H5 resources are missing or empty:" >&2
@@ -17,13 +34,9 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             exit 1
         fi
 
-        : > "$2"
+        printf '%s\\n' '// MarkwiseEditor H5 resource validation passed.' > "$2"
         """#
 
-        // Track both the resource directory and entry point:
-        // - directory changes detect adding/removing index.html;
-        // - the file input detects content changes, including truncation;
-        // - the stamp lives in the plugin work directory, never in editor-dist.
         return [
             .buildCommand(
                 displayName: "Validate MarkwiseEditor H5 resources",
@@ -33,11 +46,23 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
                     validationScript,
                     "markwise-editor-resource-guard",
                     entryPoint.string,
-                    validationMarker.string
+                    validationSource.string
                 ],
                 inputFiles: [resourcesDirectory, entryPoint],
-                outputFiles: [validationMarker]
+                outputFiles: [validationSource]
             )
         ]
+    }
+}
+
+private struct MissingEditorResourcesError: Error, CustomStringConvertible {
+    let path: String
+
+    var description: String {
+        """
+        MarkwiseEditor H5 resources are missing or empty:
+        \(path)
+        From Packages/MarkwiseEditor run: npm ci && npm run build
+        """
     }
 }
