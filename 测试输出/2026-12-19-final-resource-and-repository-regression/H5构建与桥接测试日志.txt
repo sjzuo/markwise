@@ -1,0 +1,272 @@
+[B7] npm ci --no-audit --no-fund
+
+added 37 packages in 910ms
+real 1.02
+user 0.39
+sys 0.32
+NPM_CI_EXIT=0
+[B8] npm run build
+
+> @markwise/editor@0.1.0 build
+> tsc --noEmit && vite build --config vite.config.ts
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+../Sources/MarkwiseEditor/Resources/editor-dist/index.html                  0.41 kB │ gzip:   0.30 kB
+../Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js  537.80 kB │ gzip: 186.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 593ms
+
+> @markwise/editor@0.1.0 postbuild
+> touch Sources/MarkwiseEditor/Resources/editor-dist/.gitkeep
+
+real 1.54
+user 2.26
+sys 0.18
+NPM_BUILD_EXIT=0
+[B9] npm run test:bridge
+
+> @markwise/editor@0.1.0 test:bridge
+> node --experimental-strip-types --test Editor/tests/bridge-*.test.mjs
+
+TAP version 13
+# Subtest: serializes concurrent commits using the latest acknowledged revision
+ok 1 - serializes concurrent commits using the latest acknowledged revision
+  ---
+  duration_ms: 24.152291
+  type: 'test'
+  ...
+# Subtest: a failed commit is retryable and does not advance the base revision
+ok 2 - a failed commit is retryable and does not advance the base revision
+  ---
+  duration_ms: 0.311209
+  type: 'test'
+  ...
+# Subtest: does not apply an old document commit response to a newly active document
+ok 3 - does not apply an old document commit response to a newly active document
+  ---
+  duration_ms: 0.502459
+  type: 'test'
+  ...
+# Subtest: does not reassign a queued change set to a newly active document
+ok 4 - does not reassign a queued change set to a newly active document
+  ---
+  duration_ms: 723.844625
+  type: 'test'
+  ...
+# Subtest: doc.load validates and returns folds and cursor restoration metadata
+ok 5 - doc.load validates and returns folds and cursor restoration metadata
+  ---
+  duration_ms: 0.653125
+  type: 'test'
+  ...
+# Subtest: doc.load rejects malformed encoding, fold ranges, and cursor positions before dispatch
+ok 6 - doc.load rejects malformed encoding, fold ranges, and cursor positions before dispatch
+  ---
+  duration_ms: 0.387583
+  type: 'test'
+  ...
+# Subtest: restores one-based cursor lines and clamps positions to document bounds
+ok 7 - restores one-based cursor lines and clamps positions to document bounds
+  ---
+  duration_ms: 0.177333
+  type: 'test'
+  ...
+# Subtest: editor.focus focuses the active CodeMirror view
+ok 8 - editor.focus focuses the active CodeMirror view
+  ---
+  duration_ms: 0.48575
+  type: 'test'
+  ...
+# Subtest: editor.setReadOnly applies both read-only states
+ok 9 - editor.setReadOnly applies both read-only states
+  ---
+  duration_ms: 0.317792
+  type: 'test'
+  ...
+# Subtest: editor handlers reject payloads outside the v1 contract
+ok 10 - editor handlers reject payloads outside the v1 contract
+  ---
+  duration_ms: 0.2455
+  type: 'test'
+  ...
+# Subtest: doc.load installs the native document and its base revision
+ok 11 - doc.load installs the native document and its base revision
+  ---
+  duration_ms: 0.090959
+  type: 'test'
+  ...
+# Subtest: counts CJK characters and Latin words using the product rule
+ok 12 - counts CJK characters and Latin words using the product rule
+  ---
+  duration_ms: 2.4055
+  type: 'test'
+  ...
+# Subtest: handles empty text, emoji, and multiple lines
+ok 13 - handles empty text, emoji, and multiple lines
+  ---
+  duration_ms: 0.404083
+  type: 'test'
+  ...
+# Subtest: clamps cursor line to a positive integer
+ok 14 - clamps cursor line to a positive integer
+  ---
+  duration_ms: 0.1895
+  type: 'test'
+  ...
+# Subtest: accepts protocol channel names and rejects malformed names
+ok 15 - accepts protocol channel names and rejects malformed names
+  ---
+  duration_ms: 0.405
+  type: 'test'
+  ...
+# Subtest: generates 16-character lowercase hexadecimal request IDs
+ok 16 - generates 16-character lowercase hexadecimal request IDs
+  ---
+  duration_ms: 0.925666
+  type: 'test'
+  ...
+# Subtest: measures payload size as UTF-8 bytes, not JavaScript characters
+ok 17 - measures payload size as UTF-8 bytes, not JavaScript characters
+  ---
+  duration_ms: 0.066417
+  type: 'test'
+  ...
+# Subtest: uses the protocol payload ceiling
+ok 18 - uses the protocol payload ceiling
+  ---
+  duration_ms: 10.90325
+  type: 'test'
+  ...
+# Subtest: computes CRC-32/ISO-HDLC with the standard check vector
+ok 19 - computes CRC-32/ISO-HDLC with the standard check vector
+  ---
+  duration_ms: 0.173167
+  type: 'test'
+  ...
+# Subtest: uses UTF-16 code units for editor document length
+ok 20 - uses UTF-16 code units for editor document length
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: builds both required content.change integrity fields
+ok 21 - builds both required content.change integrity fields
+  ---
+  duration_ms: 0.493458
+  type: 'test'
+  ...
+# Subtest: routes native requests to the registered handler and returns its value
+ok 22 - routes native requests to the registered handler and returns its value
+  ---
+  duration_ms: 0.687792
+  type: 'test'
+  ...
+# Subtest: routes native events without request IDs
+ok 23 - routes native events without request IDs
+  ---
+  duration_ms: 0.0755
+  type: 'test'
+  ...
+# Subtest: rejects unknown channels and malformed envelopes
+ok 24 - rejects unknown channels and malformed envelopes
+  ---
+  duration_ms: 0.2225
+  type: 'test'
+  ...
+# Subtest: unregisters only the handler that was registered
+ok 25 - unregisters only the handler that was registered
+  ---
+  duration_ms: 0.061375
+  type: 'test'
+  ...
+# Subtest: rejects malformed protocol versions, channels, timestamps, and payloads
+ok 26 - rejects malformed protocol versions, channels, timestamps, and payloads
+  ---
+  duration_ms: 0.26925
+  type: 'test'
+  ...
+# Subtest: rejects invalid channel registration
+ok 27 - rejects invalid channel registration
+  ---
+  duration_ms: 0.07725
+  type: 'test'
+  ...
+# Subtest: waits for asynchronous handlers before resolving
+ok 28 - waits for asynchronous handlers before resolving
+  ---
+  duration_ms: 0.109833
+  type: 'test'
+  ...
+# Subtest: unsubscribing an old handler preserves its replacement
+ok 29 - unsubscribing an old handler preserves its replacement
+  ---
+  duration_ms: 0.049666
+  type: 'test'
+  ...
+# Subtest: normalizes inline Markdown, whitespace, and case
+ok 30 - normalizes inline Markdown, whitespace, and case
+  ---
+  duration_ms: 0.366084
+  type: 'test'
+  ...
+# Subtest: matches the specified SHA-1 prefix and excludes heading level
+ok 31 - matches the specified SHA-1 prefix and excludes heading level
+  ---
+  duration_ms: 0.378334
+  type: 'test'
+  ...
+# Subtest: disambiguates duplicate headings across levels using document-wide occurrence indexes
+ok 32 - disambiguates duplicate headings across levels using document-wide occurrence indexes
+  ---
+  duration_ms: 0.169666
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 838.90325
+real 0.95
+user 0.52
+sys 0.09
+NPM_TEST_EXIT=0
+=== package-lock 变化 ===
+(空表示未变化)
+=== 构建产物 ===
+Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist:
+total 8
+drwxr-xr-x@ 3 sjzuo  staff   96 Dec 19 15:24 assets
+-rw-r--r--@ 1 sjzuo  staff  414 Dec 19 15:24 index.html
+
+Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/assets:
+total 1056
+-rw-r--r--@ 1 sjzuo  staff  537802 Dec 19 15:24 index-NKTO4hMB.js
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js
+=== index.html 内容 ===
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Markwise Editor</title>
+    <script defer src="./assets/index-NKTO4hMB.js"></script>
+  </head>
+  <body>
+    <main id="editor-root" aria-label="Markdown 文档编辑画布"></main>
+  </body>
+</html>
+=== git 工作区（排除 xcuserdata） ===

@@ -1,0 +1,58 @@
+=== 模式与权限 ===
+mode=-rwxr-xr-x (octal 0755)
+100755 0ca54c545a37c4182ea3847c880c57ef594891bb 0	Packages/MarkwiseEditor/Build Editor.command
+test -x: OK
+=== 成功路径 ===
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM npm run build
+
+[3/3] 验证构建产物……
+
+[MarkwiseEditor] 构建成功！
+资源目录：/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist
+
+F_SUCCESS_EXIT=0
+=== 失败路径（npm run build 退出 1） ===
+F_FAIL_EXIT=1
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM simulated vite failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……\n--- 末尾字节 ---
+0000000   ：  **  **   1  ）  **  **  \n  按  **  **  回  **  **  车  **
+0000020   **  键  **  **  关  **  **  闭  **  **  窗  **  **  口  **  **
+0000040    …  **  **   …  **  **   \   n                                
+0000050
+错误提示出现次数=1
+=== Node 版本门禁（shim 返回 18） ===
+F_NODE_EXIT=1
+
+[MarkwiseEditor] 构建失败：当前 Node.js 版本过低（需要 22 或更高版本）。
+按回车键关闭窗口……\n低版本提示次数=1
+=== unbound variable 扫描（全部脚本日志） ===
+/tmp/r21/logs/F-fail.out:0
+/tmp/r21/logs/F-node.out:0
+/tmp/r21/logs/F-script.log:1
+
+===== F-fail.out =====
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM simulated vite failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……\n
+===== F-node.out =====
+
+[MarkwiseEditor] 构建失败：当前 Node.js 版本过低（需要 22 或更高版本）。
+按回车键关闭窗口……\n

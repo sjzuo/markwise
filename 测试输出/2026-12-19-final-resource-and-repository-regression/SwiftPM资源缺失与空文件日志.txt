@@ -1,0 +1,62 @@
+# 第二十轮 SwiftPM 资源缺失 / 空文件负向日志（基线 65ce061）
+
+[A3] 删除 index.html 后增量构建
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+real 1.66
+user 1.13
+sys 0.39
+A3_EXIT=1
+
+[A4] 清空 index.html（0 字节）后增量构建
+size=0
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+real 1.62
+user 1.11
+sys 0.38
+A4_EXIT=1
+[A6] 删除资源后的冷构建（--scratch-path /tmp/r21/scratch）
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/tmp/r21/scratch/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+real 1.62
+user 1.09
+sys 0.39
+A6_EXIT=1
+[A8] 删除资源后连续两次构建（缓存绕过检查）
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+A8_1_EXIT=1
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+A8_2_EXIT=1
+Building for debugging...
+[1 / 1]
+Build complete! (0.23秒)
+A8_RESTORE_EXIT=0
+H5提示出现次数(A8段)=4
+A8_1_EXIT=1
+A8_2_EXIT=1
+Build complete! (0.23秒)
+A8_RESTORE_EXIT=0
+H5提示出现次数(A8段)=4
