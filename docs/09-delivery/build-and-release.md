@@ -36,7 +36,7 @@ xcodebuild -project MarkwiseApp/Markwise/Markwise.xcodeproj \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-Run the H5 build before building the Swift Package/App. Vite writes the production bundle into `Resources/editor-dist`; SwiftPM copies that directory into the Package resource bundle, and the runtime loads it through `Bundle.module`. The tracked `.gitkeep` only preserves the resource directory in a clean checkout; it is not a usable editor build. Run `npm ci && npm run build` before building the Swift Package/App. A SwiftPM build-tool plugin checks for a non-empty `index.html` and fails the build when the H5 output is missing. If H5 source changes, rebuild the assets before launching the app.
+Run the H5 build before building the Swift Package/App. Vite writes the production bundle into `Resources/editor-dist`; SwiftPM copies that directory into the Package resource bundle, and the runtime loads it through `Bundle.module`. The tracked `.gitkeep` only preserves the resource directory in a clean checkout; it is not a usable editor build. Run `npm ci && npm run build` before building the Swift Package/App. A SwiftPM build-tool plugin is configured to check for a non-empty `index.html` and emit a build error when the H5 output is missing. This guard remains subject to the clean-checkout and missing-resource verification recorded for the current toolchain. If H5 source changes, rebuild the assets before launching the app.
 
 CI performs the same order: install the lockfile-pinned Node dependencies with `npm ci`, type-check/build H5, run JSBridge tests, run both Swift Package test suites, then build macOS and iOS apps and verify that both app products contain `editor-dist/index.html`.
 

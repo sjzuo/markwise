@@ -4,11 +4,11 @@ import PackagePlugin
 @main
 struct ValidateEditorResourcesPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
-        let entryPoint = context.package.directoryURL
-            .appending(path: "Sources/MarkwiseEditor/Resources/editor-dist/index.html")
+        let entryPoint = context.package.directory
+            .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
 
-        guard FileManager.default.fileExists(atPath: entryPoint.path),
-              let attributes = try? FileManager.default.attributesOfItem(atPath: entryPoint.path),
+        guard FileManager.default.fileExists(atPath: entryPoint.string),
+              let attributes = try? FileManager.default.attributesOfItem(atPath: entryPoint.string),
               let fileSize = attributes[.size] as? NSNumber,
               fileSize.intValue > 0 else {
             Diagnostics.error(

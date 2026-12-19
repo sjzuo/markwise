@@ -11,7 +11,7 @@ print_error() {
   read -r _ || true
 }
 
-trap 'status=$?; if [ "$status" -ne 0 ]; then print_error "请检查上方错误信息（退出码：$status）"; fi' EXIT
+trap 'status=$?; if [ "$status" -ne 0 ]; then print_error "请检查上方错误信息（退出码：${status}）"; fi' EXIT
 
 cd "$PACKAGE_DIR"
 
