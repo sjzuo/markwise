@@ -3,11 +3,8 @@ import PackagePlugin
 @main
 struct ValidateEditorResourcesPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
-        let resourceDirectory = context.package.directory
-            .appending("Sources/MarkwiseEditor/Resources/editor-dist")
-        let entryPoint = resourceDirectory.appending("index.html")
-        let validationStamp = context.pluginWorkDirectory
-            .appending("editor-resources-valid.stamp")
+        let entryPoint = context.package.directory
+            .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
 
         let validationScript = #"""
         if [ ! -s "$1" ]; then
@@ -16,25 +13,23 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             echo "From Packages/MarkwiseEditor run: npm ci && npm run build" >&2
             exit 1
         fi
-        mkdir -p "$(dirname "$2")"
-        touch "$2"
         """#
 
+        // A prebuild command runs before build planning on every invocation.
+        // Do not declare index.html as an input: SwiftPM would reject a missing
+        // input before this script could print the actionable recovery message.
         return [
-            .buildCommand(
+            .prebuildCommand(
                 displayName: "Validate MarkwiseEditor H5 resources",
                 executable: Path("/bin/sh"),
                 arguments: [
                     "-c",
                     validationScript,
                     "markwise-editor-resource-guard",
-                    entryPoint.string,
-                    validationStamp.string
+                    entryPoint.string
                 ],
-                // Directory input detects addition/removal; file input detects
-                // content changes such as truncating index.html to zero bytes.
-                inputFiles: [resourceDirectory, entryPoint],
-                outputFiles: [validationStamp]
+                outputFilesDirectory: context.pluginWorkDirectory
+                    .appending("ValidateEditorResources")
             )
         ]
     }
