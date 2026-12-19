@@ -266,7 +266,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
     }
 
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
-        guard try folderRecord(id: id.rawValue, libraryID: libraryID) != nil else {
+        guard let root = try folderRecord(id: id.rawValue, libraryID: libraryID) else {
             throw DocumentRepositoryError.notFound
         }
 
@@ -278,7 +278,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         while let parentID = pendingIDs.popLast() {
             let childIDs = folders
                 .filter { $0.parentID == parentID }
-                .map(\.id)
+                .map(\\.id)
                 .filter { !subtreeIDs.contains($0) }
             subtreeIDs.formUnion(childIDs)
             pendingIDs.append(contentsOf: childIDs)
@@ -287,18 +287,55 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         let documents = try context.fetch(FetchDescriptor<DocumentRecord>(
             predicate: #Predicate { $0.libraryID == libraryID }
         ))
-        let trashedAt = isTrashed ? (date ?? .now) : nil
         let now = Date.now
 
-        for folder in folders where subtreeIDs.contains(folder.id) {
-            folder.isTrashed = isTrashed
-            folder.trashedAt = trashedAt
-            folder.updatedAt = now
-        }
-        for document in documents where document.folderID.map(subtreeIDs.contains) == true {
-            document.isTrashed = isTrashed
-            document.trashedAt = trashedAt
-            document.updatedAt = now
+        if isTrashed {
+            // A parent deletion must not replace an earlier, independent trash
+            // timestamp. The timestamp identifies which cascade owns the state.
+            let cascadeDate = root.isTrashed ? (root.trashedAt ?? date ?? now) : (date ?? now)
+            for folder in folders where subtreeIDs.contains(folder.id) {
+                if !folder.isTrashed {
+                    folder.isTrashed = true
+                    folder.trashedAt = cascadeDate
+                    folder.updatedAt = now
+                }
+            }
+            for document in documents where document.folderID.map(subtreeIDs.contains) == true {
+                if !document.isTrashed {
+                    document.isTrashed = true
+                    document.trashedAt = cascadeDate
+                    document.updatedAt = now
+                }
+            }
+        } else {
+            // Restore only records deleted by this folder's cascade. Items that
+            // were already in Trash keep their own timestamp and remain there.
+            let cascadeDate = root.trashedAt
+            for folder in folders where subtreeIDs.contains(folder.id) {
+                guard folder.isTrashed else { continue }
+                if folder.id == root.id || (cascadeDate != nil && folder.trashedAt == cascadeDate) {
+                    folder.isTrashed = false
+                    folder.trashedAt = nil
+                    folder.updatedAt = now
+                }
+            }
+            for document in documents where document.folderID.map(subtreeIDs.contains) == true {
+                guard document.isTrashed else { continue }
+                if cascadeDate != nil && document.trashedAt == cascadeDate {
+                    document.isTrashed = false
+                    document.trashedAt = nil
+                    document.updatedAt = now
+                }
+            }
+
+            // A child folder restored while its parent remains in Trash becomes
+            // a root-level folder, so it is immediately visible in the normal tree.
+            if let parentID = root.parentID,
+               let parent = try folderRecord(id: parentID, libraryID: libraryID),
+               parent.isTrashed {
+                root.parentID = nil
+                root.updatedAt = now
+            }
         }
         try saveContext()
     }
