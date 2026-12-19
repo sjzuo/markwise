@@ -3,8 +3,11 @@ import PackagePlugin
 @main
 struct ValidateEditorResourcesPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
-        let entryPoint = context.package.directory
-            .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
+        let resourcesDirectory = context.package.directory
+            .appending("Sources/MarkwiseEditor/Resources/editor-dist")
+        let entryPoint = resourcesDirectory.appending("index.html")
+        let validationMarker = context.pluginWorkDirectory
+            .appending("editor-resources-valid")
 
         let validationScript = #"""
         if [ ! -s "$1" ]; then
@@ -13,13 +16,14 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             echo "From Packages/MarkwiseEditor run: npm ci && npm run build" >&2
             exit 1
         fi
+
+        : > "$2"
         """#
 
-        // Deliberately declare no input or output files:
-        // - SwiftPM must execute the check even when index.html is missing,
-        //   so the actionable diagnostic comes from this script.
-        // - No generated marker is needed; plugin outputs must not leak into
-        //   the MarkwiseEditor resource bundle.
+        // Track both the resource directory and entry point:
+        // - directory changes detect adding/removing index.html;
+        // - the file input detects content changes, including truncation;
+        // - the stamp lives in the plugin work directory, never in editor-dist.
         return [
             .buildCommand(
                 displayName: "Validate MarkwiseEditor H5 resources",
@@ -28,10 +32,11 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
                     "-c",
                     validationScript,
                     "markwise-editor-resource-guard",
-                    entryPoint.string
+                    entryPoint.string,
+                    validationMarker.string
                 ],
-                inputFiles: [],
-                outputFiles: []
+                inputFiles: [resourcesDirectory, entryPoint],
+                outputFiles: [validationMarker]
             )
         ]
     }
