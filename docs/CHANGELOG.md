@@ -22,7 +22,7 @@ This changelog tracks repository-level changes. It does not replace product rele
 ### Notes
 
 - The current design baseline is v1.1.2; implementation status has not been independently verified.
-- 第二十五轮回归验证 that missing/empty H5 resources now block SwiftPM, macOS and iOS Simulator incremental builds (P1-01 closed). That test also exposed marker pollution in Package/App bundles and a missing custom diagnostic on deletion; the latest source/documentation correction is awaiting another full regression. Failed Xcode builds may retain stale products under DerivedData, which must never be packaged after a nonzero exit.
+- 第二十五轮回归已验证：H5 资源缺失或为空时，SwiftPM、macOS 与 iOS Simulator 的增量构建均会失败，P1-01 已关闭。该轮同时发现校验标记污染资源 Bundle、删除入口文件时缺少自定义提示；最新源码与文档修正仍待完整回归。Xcode 构建失败后可能保留 DerivedData 中的旧产物，非零退出码对应的产物不得打包或分发。
 
 ## 2026-12-17
 
