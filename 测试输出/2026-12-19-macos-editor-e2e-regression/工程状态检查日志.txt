@@ -1,0 +1,41 @@
+第三十轮 工程状态检查日志
+仓库：/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise
+remote origin：https://github.com/sjzuo/markwise.git
+
+一、测试开始前（20:26 CST）
+  git rev-parse --abbrev-ref HEAD → feat/editor-reliability-recovery
+  git rev-parse HEAD → 0af1ba4526afc1edfabcd22582333ec7763b5117（= 本轮基准）
+  git fetch origin → 已拉取最新提交，HEAD 未变化
+  git status --porcelain：
+    M MarkwiseApp/Markwise/Markwise.xcodeproj/project.xcworkspace/xcuserdata/sjzuo.xcuserdatad/UserInterfaceState.xcuserstate
+    M MarkwiseApp/Markwise/Markwise.xcodeproj/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+    M Packages/MarkwiseCore/.swiftpm/xcode/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+  → 仅本机 Xcode 用户态文件，无产品代码改动
+
+二、构建（20:28）
+  命令：MARKWISE_ARTIFACTS_DIR=/tmp/r30/artifacts bash scripts/build-and-verify-app.sh macos
+  （脚本无执行位，必须以 bash 调用）
+  verification.txt：
+    Platform: macos
+    Scheme: Markwise
+    Configuration: Debug
+    Products configuration directory: Debug
+    Build exit status: 0
+    Editor source index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+    Editor packaged index.html SHA-256: 669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96
+    Full editor-dist comparison: passed
+    DerivedData: isolated temporary directory (removed after verification)
+  日志尾：** BUILD SUCCEEDED ** / [Markwise] Build and artifact verification passed.
+
+三、测试期间
+  未修改任何产品 Swift / H5 / Xcode 工程 / Package / 构建脚本 / 产品文档 / 既有测试断言
+  仅在 /tmp 下创建自动化工具、构建产物与只读 DB 拷贝
+  git status 仍仅上述 3 个 xcuserdata/xcscheme 变更（测试输出目录在提交时统一加入）
+
+四、本轮测试数据变更（工作区外）
+  /Users/sjzuo/Desktop/Markwise-P0-Regression-Docs/无标题文稿 4.md（新建，86 B，测试产物）
+  /Users/sjzuo/Desktop/Markwise-P0-Regression-Docs/P0-基础文稿.md（误覆盖 266 B → 22 B，事故，见缺陷清单）
+  ~/Library/Application Support/MarkwiseLocal.store 新增文库 QA30 数据库库 及文稿 1 篇
+
+五、提交前核对（提交前执行）
+  见本轮提交说明：HEAD parent = 0af1ba4；提交内容仅 测试输出/2026-12-19-macos-editor-e2e-regression/ 下文件；无 xcuserdata；不改其他测试目录。

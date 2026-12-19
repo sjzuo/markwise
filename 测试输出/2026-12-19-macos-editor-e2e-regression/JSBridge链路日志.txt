@@ -1,0 +1,49 @@
+第三十轮 JSBridge 链路取证日志（macOS，2026-12-19 CST）
+被测：/tmp/r30/artifacts/macos/20261219T122824Z-9611/Markwise.app（HEAD 0af1ba4）
+说明：产品代码无 os_log/Logger，isInspectable 未开启，无法直接读取桥消息；
+      以下以“可观测副作用”证明链路：编辑器文本(AX) → 检查器统计(metrics.change) → 磁盘/DB(content.commit) → 重开/重启(doc.load)。
+
+[20:32:50] 新建文稿 无标题文稿 4.md（0 字节，符合 BUG-09-01 前置）
+[20:32:50] content.change: 真实键入 27 字符 "QA30 首次输入：中文 English 123，！？"
+[20:32:51] metrics.change: 检查器 字数=4 字符数=27（与输入长度一致）
+[20:32:52] content.commit: 文件 47 字节（UTF-8 27 字符 = 47 字节），内容逐字一致
+[20:33:20] doc.load(切换): 切到 无标题文稿 3 → 再切回 → AX 仍为 27 字符原文
+[20:33:44] Cmd+Q 退出；[20:33:52] 重启(pid 11159)；打开 无标题文稿 4 → AX 原文一致，4 字/27 字符
+
+[20:37:29] content.change: 粘贴 "QA30中文粘贴：持久化 2026。"（18 字符/36 字节）
+[20:37:30] metrics.change: 2 字 / 18 字符
+[20:37:31] content.commit: 文件 36 字节
+[20:38:22] content.change: 真实键入 " abcXYZ123!?"（12 字符）
+[20:38:22] metrics.change: 3 字 / 30 字符
+[20:38:23] content.commit: 文件 48 字节
+
+[20:38:50] undo#1 (Cmd+Z): AX 18 字符；文件 36 字节，mtime 20:38:50
+[20:38:59] undo#2: AX 0 字符；文件 0 字节，mtime 20:38:59
+[20:39:09] redo#1 (Cmd+Shift+Z): AX 18 字符；文件 36 字节，mtime 20:39:09
+[20:39:19] redo#2: AX 30 字符；文件 48 字节，mtime 20:39:19
+            → 编辑历史与 content.commit 严格同步
+
+[20:39:40] 高速输入 59 字符 @5ms/字符："The quick brown fox jumps over 13 lazy dogs! 2026 QA30-fast"
+[20:39:40] metrics.change: 11 字 / 59 字符；content.commit: 59 字节（0.5s 内完成）
+
+[20:40:08] 行尾键入 " TAIL-A" 后立即切换文稿（0ms）→ 切回后 66 字符 / 12 字，文件 66 字节
+
+[20:40:xx] 行尾键入 " QUIT-B" 后立即 Cmd+Q → 退出后文件仍为 66 字节（最后 8 字符未 commit）
+[20:40:55] 保存延迟测量：键入 " MARK1" 后 t+300ms 文件仍 66 字节，t+400ms 变为 72 字节
+            → 防抖窗口约 300–400ms，退出无 flush
+
+[20:41:05] 行尾键入 " SAVE-OK"，等待 600ms 退出 → 文件 80 字节；重启后 AX 80 字符 / 14 字
+
+[20:41:35] doc.load 保真：P0-保存测试.md 磁盘 126 字符 / 270 字节 → AX 126 字符，逐字相等（match=True）
+[20:42:02] 跨文稿隔离：无标题文稿 4 加 " ISO-9"（86 字符/15 字/86 字节）；P0-保存测试 仍逐字等于磁盘，size/mtime 未变
+[20:42:28] 同一文稿连续打开 3 次：AX 长度均 86，尾部一致，文件未变
+
+[20:45:xx] 数据库文库 QA30 数据库库 创建成功；新建文稿
+[20:45:5x] content.change: "DB30 数据库文稿：第一段 ABC123"（21 字符）
+[20:45:5x] metrics.change: 10 字 / 21 字符；DB commit: ZBYTECOUNT=39，ZWORDCOUNT=10，ZCONTENTREVISION=2，ZBODY 逐字一致
+[20:46:0x] 追加 " v2" → 11 字 / 24 字符；ZBYTECOUNT=42，ZCONTENTREVISION=3，ZBODY 一致
+[20:46:2x] 库切换 P0 ↔ QA30 → AX 一致；Cmd+Q 重启(pid 13970) → 手动选中后 AX 一致（11 字/24 字符）
+
+[20:50:xx] 长文稿 doc.load：磁盘 57,190 字符 → 检查器 字符数=57,190（AX 值仅 527 字符，WebKit 虚拟化）
+[20:53:xx] 超大文稿：406,788 字符 → 字符数=406,788
+[20:55:xx] 超限文稿：1,361,905 字符 → 字符数=1,361,905（无上限拒绝，见 P3-30-02）

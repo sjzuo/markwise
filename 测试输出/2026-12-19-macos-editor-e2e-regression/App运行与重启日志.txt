@@ -1,0 +1,27 @@
+第三十轮 App 运行与重启日志（macOS）
+产物：/tmp/r30/artifacts/macos/20261219T122824Z-9611/Markwise.app
+
+[20:28:24] 构建完成：** BUILD SUCCEEDED **；Build exit status 0；editor-dist 全量比对 passed
+[20:29:0x] open -n ... Markwise.app → pid 10133（窗口 position 70,30；size 1845×1050）
+[20:30] CGEvent 点击列表首行 → 选中 P0-基础文稿（标题区 26 字）
+[20:32] 通过 Add 菜单（AXMenuButton help=新建文稿或文件夹）新建 无标题文稿 4 → 文件 0 字节
+[20:33:44] Cmd+Q → 进程退出（pgrep 无匹配）
+[20:33:52] 重新 open -n → pid 11159
+[20:33:5x] 打开 无标题文稿 4 → 内容/统计与退出前一致（4 字 / 27 字符）
+[20:40:0x] 键入选 " QUIT-B" 后立即 Cmd+Q → 进程立即退出（无未保存提示）；磁盘仍为 66 字节
+[20:40:2x] 重新 open -n → pid 12674
+[20:41:0x] 键入选 " SAVE-OK" + 600ms 后 Cmd+Q → 文件 80 字节
+[20:41:1x] 重新 open -n → pid 12819
+[20:41:2x] 打开 无标题文稿 4 → 80 字符 / 14 字（含 SAVE-OK）
+[20:45] 创建数据库文库 QA30 数据库库；新建文稿并输入
+[20:46:1x] Cmd+Q → 重新 open -n → pid 13970
+[20:46:2x] 选中 QA30 数据库库 → 无标题文稿 → 正文 24 字符（DB 恢复）
+[20:50–20:56] 依次打开 长文稿 / 超大文稿 / 超限文稿，读取检查器统计
+
+进程归属注意：
+  同名进程可能存在多个实例（含用户自建 .build 实例），AX 查询必须使用 “first process whose unix id is <pid>”，
+  不能用 process "Markwise"，否则会串台到其他实例。
+
+窗口：
+  position (70,30)，size 1845×1050（两次重启后均未变化）
+  截图参数：screencapture -x -R70,30,1845,1050（Retina 2× → 3690×2100 px）

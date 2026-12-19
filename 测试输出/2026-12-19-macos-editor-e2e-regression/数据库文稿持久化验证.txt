@@ -1,0 +1,30 @@
+第三十轮 数据库文稿持久化验证（SwiftDataDocumentRepository 路径）
+SwiftData 库：~/Library/Application Support/MarkwiseLocal.store（测试期间仅只读拷贝到 /tmp/r30/db3、/tmp/r30/db4 查询）
+
+一、新建数据库文库
+  操作：侧栏“新建库” → 名称 “QA30 数据库库” → 存储方式 “数据库存储” → Return 提交
+  结果：侧栏出现 “QA30 数据库库”，主区空态 “还没有文稿 / 点击下方按钮即可在当前库中创建文稿。”
+  文库行（创建前快照 /tmp/r30/db2）：仅有 4 个 localFolder 文库，无该库 → 创建后库列表包含 QA30 数据库库
+
+二、首次输入后 DB 行（20:45:5x）
+  SQL: select Z_PK,ZTITLE,ZWORDCOUNT,ZLINECOUNT,ZBYTECOUNT,ZCONTENTREVISION,ZRELATIVEPATH from ZDOCUMENTRECORD;
+  结果：
+    Z_PK=1  ZTITLE=无标题文稿  ZWORDCOUNT=10  ZLINECOUNT=1  ZBYTECOUNT=39  ZCONTENTREVISION=2  ZRELATIVEPATH=（空）
+  正文：ZBODY = “DB30 数据库文稿：第一段 ABC123”
+  存储方式：ZBODYSTORAGERAW = inline
+  校验：正文 21 字符，UTF-8 39 字节 ✓；检查器同时显示 10 字 / 21 字符 ✓
+
+三、第二次编辑（追加 " v2"）后 DB 行（20:46:0x）
+  结果：
+    ZWORDCOUNT=11  ZBYTECOUNT=42  ZCONTENTREVISION=3
+  ZBODY = “DB30 数据库文稿：第一段 ABC123 v2”
+  校验：24 字符 / 42 字节 ✓；修订号 2 → 3 单调递增 ✓
+
+四、库切换与重启
+  切到 P0 回归文库再切回 QA30 数据库库 → 打开文稿，AX 与 DB 正文一致
+  Cmd+Q 退出 → 重启(pid 13970) → 默认未选中文稿（检查器“选择一篇文稿以查看大纲与统计信息。”）
+  手动选中 “无标题文稿” → AX = “DB30 数据库文稿：第一段 ABC123 v2”，检查器 11 字 / 24 字符 ✓
+
+五、说明
+  本地文件夹文库不落 ZDOCUMENTRECORD（4 个 localFolder 文库对应 0 行），其文稿只存在于磁盘 + .markwise-index.json；
+  因此 contentRevision 只能在数据库文库观测，本轮已在数据库文库完成 revision 2→3 的观测。
