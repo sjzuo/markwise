@@ -286,7 +286,7 @@ final class SwiftDataDocumentRepository: DocumentRepository {
         while let parentID = pendingIDs.popLast() {
             let childIDs = folders
                 .filter { $0.parentID == parentID }
-                .map(\\.id)
+                .map(\.id)
                 .filter { !subtreeIDs.contains($0) }
             subtreeIDs.formUnion(childIDs)
             pendingIDs.append(contentsOf: childIDs)
