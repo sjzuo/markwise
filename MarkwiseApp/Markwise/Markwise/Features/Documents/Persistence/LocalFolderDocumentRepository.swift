@@ -278,6 +278,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
         try validateLibrary(libraryID)
         guard let document = try await fetchDocument(id: id, libraryID: libraryID),
               let relative = document.relativePath else { throw LocalFolderRepositoryError.notFound }
+        let previousIndex = index
         if isTrashed {
             if index.trashedDocuments.insert(relative).inserted {
                 index.documentTrashDates[relative] = date ?? .now
@@ -286,7 +287,12 @@ final class LocalFolderDocumentRepository: DocumentRepository {
             index.trashedDocuments.remove(relative)
             index.documentTrashDates.removeValue(forKey: relative)
         }
-        try ensureIndexIsSaved()
+        do {
+            try ensureIndexIsSaved()
+        } catch {
+            index = previousIndex
+            throw error
+        }
     }
 
     func fetchFolder(id: FolderID, libraryID: UUID) async throws -> DocumentFolder? {
@@ -381,6 +387,8 @@ final class LocalFolderDocumentRepository: DocumentRepository {
 
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
         try validateLibrary(libraryID)
+        let previousIndex = index
+        var movedDirectory: (source: URL, destination: URL)?
         var rootURL = try folderURL(for: id)
         var rootRelative = relativePath(for: rootURL)
 
@@ -392,6 +400,7 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                     throw DocumentRepositoryError.duplicateName
                 }
                 try fileManager.moveItem(at: rootURL, to: destination)
+                movedDirectory = (source: rootURL, destination: destination)
                 let newRelative = relativePath(for: destination)
                 remapIndexPaths(from: rootRelative, to: newRelative)
                 rootURL = destination
@@ -446,7 +455,15 @@ final class LocalFolderDocumentRepository: DocumentRepository {
                 }
             }
         }
-        try ensureIndexIsSaved()
+        do {
+            try ensureIndexIsSaved()
+        } catch {
+            if let movedDirectory {
+                try? fileManager.moveItem(at: movedDirectory.destination, to: movedDirectory.source)
+            }
+            index = previousIndex
+            throw error
+        }
     }
 
     private func validateLibrary(_ id: UUID) throws {
