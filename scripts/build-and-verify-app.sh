@@ -21,9 +21,11 @@ USAGE
 case "$PLATFORM" in
   macos)
     DESTINATION="platform=macOS"
+    PRODUCTS_CONFIGURATION="$CONFIGURATION"
     ;;
   ios-simulator)
     DESTINATION="generic/platform=iOS Simulator"
+    PRODUCTS_CONFIGURATION="$CONFIGURATION-iphonesimulator"
     ;;
   *)
     usage >&2
@@ -87,9 +89,11 @@ if [[ "$BUILD_STATUS" -ne 0 ]]; then
   exit "$BUILD_STATUS"
 fi
 
-BUILT_APP="$DERIVED_DATA/Build/Products/$CONFIGURATION/Markwise.app"
+BUILT_APP="$DERIVED_DATA/Build/Products/$PRODUCTS_CONFIGURATION/Markwise.app"
 if [[ ! -d "$BUILT_APP" ]]; then
   printf 'Build succeeded but expected App product is missing: %s\n' "$BUILT_APP" >&2
+  printf 'Available App products:\n' >&2
+  find "$DERIVED_DATA/Build/Products" -maxdepth 3 -name '*.app' -print >&2 || true
   exit 1
 fi
 
@@ -124,6 +128,7 @@ cat > "$RUN_DIR/verification.txt" <<EOF
 Platform: $PLATFORM
 Scheme: $SCHEME
 Configuration: $CONFIGURATION
+Products configuration directory: $PRODUCTS_CONFIGURATION
 Build exit status: $BUILD_STATUS
 Editor source index.html SHA-256: $SOURCE_SHA
 Editor packaged index.html SHA-256: $PACKAGED_SHA
