@@ -3,12 +3,12 @@ import PackagePlugin
 @main
 struct ValidateEditorResourcesPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
-        let entryPoint = context.package.directory
-            .appending("Sources/MarkwiseEditor/Resources/editor-dist/index.html")
+        let resourceDirectory = context.package.directory
+            .appending("Sources/MarkwiseEditor/Resources/editor-dist")
+        let entryPoint = resourceDirectory.appending("index.html")
+        let validationStamp = context.pluginWorkDirectory
+            .appending("editor-resources-valid.stamp")
 
-        // A prebuild command runs on every build, including incremental builds.
-        // This is intentional: a previously successful build must not hide a
-        // subsequently deleted or emptied H5 entry point behind the build cache.
         let validationScript = #"""
         if [ ! -s "$1" ]; then
             echo "MarkwiseEditor H5 resources are missing or empty:" >&2
@@ -16,20 +16,25 @@ struct ValidateEditorResourcesPlugin: BuildToolPlugin {
             echo "From Packages/MarkwiseEditor run: npm ci && npm run build" >&2
             exit 1
         fi
+        mkdir -p "$(dirname "$2")"
+        touch "$2"
         """#
 
         return [
-            .prebuildCommand(
+            .buildCommand(
                 displayName: "Validate MarkwiseEditor H5 resources",
                 executable: Path("/bin/sh"),
                 arguments: [
                     "-c",
                     validationScript,
                     "markwise-editor-resource-guard",
-                    entryPoint.string
+                    entryPoint.string,
+                    validationStamp.string
                 ],
-                outputFilesDirectory: context.pluginWorkDirectory
-                    .appending("ValidateEditorResources")
+                // Directory input detects addition/removal; file input detects
+                // content changes such as truncating index.html to zero bytes.
+                inputFiles: [resourceDirectory, entryPoint],
+                outputFiles: [validationStamp]
             )
         ]
     }
