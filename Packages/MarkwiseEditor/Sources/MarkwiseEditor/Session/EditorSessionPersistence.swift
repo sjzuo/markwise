@@ -169,19 +169,34 @@ public actor EditorSessionPersistence {
     }
 
     private func persist(_ candidate: EditorSession) async throws {
-        var updated = document
-        updated.body = candidate.snapshot.text
-        updated.folds = candidate.snapshot.folds.map {
-            DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
-        }
-
         do {
+            // Resolve the latest repository record immediately before writing.
+            // Rename/move operations may update title or relativePath while this
+            // editor session remains alive. Never save through a stale file path.
+            guard let latest = try await repository.fetchDocument(
+                id: document.id,
+                libraryID: document.libraryID
+            ) else {
+                throw DocumentRepositoryError.notFound
+            }
+            guard latest.contentRevision == document.contentRevision else {
+                throw EditorSessionPersistenceError.revisionConflict
+            }
+
+            var updated = latest
+            updated.body = candidate.snapshot.text
+            updated.folds = candidate.snapshot.folds.map {
+                DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
+            }
+
             let saved = try await repository.saveDocument(
                 updated,
-                expectedRevision: document.contentRevision
+                expectedRevision: latest.contentRevision
             )
             document = saved
             session = candidate
+        } catch let error as EditorSessionPersistenceError {
+            throw error
         } catch let error as DocumentRepositoryError {
             if case .revisionConflict = error {
                 throw EditorSessionPersistenceError.revisionConflict

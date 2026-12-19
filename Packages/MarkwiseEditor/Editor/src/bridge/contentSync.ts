@@ -81,6 +81,7 @@ export type ContentChangeSync = {
 export function createContentChangeHandler(
   getDocument: () => { documentId: string | null; baseVersion: number },
   setBaseVersion: (version: number) => void,
+  onSaveError: (error: unknown) => void = () => undefined,
 ): ContentChangeSync {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let accumulatedChanges: ChangeSet | undefined;
@@ -152,7 +153,11 @@ export function createContentChangeHandler(
         if (getDocument().documentId !== documentId) return;
         if (typeof reply.contentRevision === "number") setBaseVersion(reply.contentRevision);
       } catch {
-        await sendCommit(documentId, text);
+        try {
+          await sendCommit(documentId, text);
+        } catch (error) {
+          onSaveError(error);
+        }
       }
     });
   };

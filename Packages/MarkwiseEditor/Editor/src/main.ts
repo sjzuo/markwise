@@ -33,6 +33,7 @@ let baseVersion = 0;
 const contentSync = createContentChangeHandler(
   () => ({ documentId: activeDocumentId, baseVersion }),
   version => { baseVersion = version; },
+  error => showSaveFailure(error),
 );
 
 const extensions: Extension[] = [
@@ -76,6 +77,37 @@ const extensions: Extension[] = [
 
 const createEditorState = (doc: string) => EditorState.create({ doc, extensions });
 const state = createEditorState(initialDocument);
+
+// Persistence failures must never be silently swallowed. Keep the unsaved
+// document in the editor and show a persistent, actionable warning.
+let saveFailureBanner: HTMLElement | undefined;
+function showSaveFailure(error: unknown) {
+  if (!saveFailureBanner) {
+    saveFailureBanner = document.createElement("div");
+    saveFailureBanner.setAttribute("role", "alert");
+    Object.assign(saveFailureBanner.style, {
+      position: "fixed",
+      zIndex: "10000",
+      left: "50%",
+      bottom: "20px",
+      transform: "translateX(-50%)",
+      maxWidth: "min(680px, calc(100vw - 32px))",
+      padding: "12px 16px",
+      borderRadius: "10px",
+      background: "#8B2C22",
+      color: "#FFFFFF",
+      boxShadow: "0 4px 18px rgba(0,0,0,.2)",
+      font: "13px -apple-system, BlinkMacSystemFont, sans-serif",
+    });
+    document.body.appendChild(saveFailureBanner);
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  saveFailureBanner.textContent = `保存失败，当前编辑内容仍保留在画布中。请勿关闭文稿；可继续编辑并稍后重试。错误：${message}`;
+}
+function clearSaveFailure() {
+  saveFailureBanner?.remove();
+  saveFailureBanner = undefined;
+}
 
 let metricsTimer: ReturnType<typeof setTimeout> | undefined;
 let foldsTimer: ReturnType<typeof setTimeout> | undefined;
@@ -157,7 +189,11 @@ const unregisterNativeHandlers = registerEditorBridgeHandlers({
 const commitCurrentDocument = () => {
   const text = view.state.doc.toString();
   if (text === initialDocument) return Promise.resolve();
-  return contentSync.commit(text).catch(() => undefined);
+  return contentSync.commit(text).then(() => {
+    clearSaveFailure();
+  }).catch(error => {
+    showSaveFailure(error);
+  });
 };
 
 window.addEventListener("blur", commitCurrentDocument);

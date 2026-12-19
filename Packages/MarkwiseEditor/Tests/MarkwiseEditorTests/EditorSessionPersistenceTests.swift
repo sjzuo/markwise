@@ -244,6 +244,37 @@ final class EditorSessionPersistenceTests: XCTestCase {
         XCTAssertEqual(snapshot.contentRevision, 2)
     }
 
+    func testSaveUsesLatestRenamedDocumentMetadata() async throws {
+        let initial = MarkwiseDocument(
+            libraryID: UUID(),
+            title: "新建文稿",
+            body: "初始",
+            contentRevision: 2,
+            relativePath: "新建文稿.md"
+        )
+        let repository = InMemoryDocumentRepository(document: initial)
+        let persistence = EditorSessionPersistence(document: initial, repository: repository)
+
+        _ = try await repository.renameDocument(
+            id: initial.id,
+            libraryID: initial.libraryID,
+            to: "正式标题"
+        )
+
+        let result = try await persistence.apply(EditorContentCommit(
+            docId: initial.id.rawValue.uuidString,
+            baseVersion: 2,
+            text: "重命名后首次输入"
+        ))
+
+        XCTAssertEqual(result, .applied(contentRevision: 3))
+        let saved = await repository.currentDocument()
+        XCTAssertEqual(saved.title, "正式标题")
+        XCTAssertEqual(saved.relativePath, "正式标题.md")
+        XCTAssertEqual(saved.body, "重命名后首次输入")
+        XCTAssertEqual(saved.contentRevision, 3)
+    }
+
     func testStaleRevisionIsRejectedWithoutPersistence() async throws {
         let initial = MarkwiseDocument(libraryID: UUID(), body: "原文", contentRevision: 7)
         let repository = InMemoryDocumentRepository(document: initial)
@@ -303,6 +334,15 @@ private actor InMemoryDocumentRepository: DocumentRepository {
 
     func createDocument(_ document: MarkwiseDocument) async throws -> MarkwiseDocument {
         self.document = document
+        return document
+    }
+
+    func renameDocument(id: DocumentID, libraryID: UUID, to title: String) async throws -> MarkwiseDocument {
+        guard id == document.id, libraryID == document.libraryID else {
+            throw DocumentRepositoryError.notFound
+        }
+        document.title = title
+        document.relativePath = "\(title).md"
         return document
     }
 
