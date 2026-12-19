@@ -111,11 +111,8 @@ mkdir -p "$RUN_DIR"
 ditto "$STAGED_APP" "$RUN_DIR/Markwise.app"
 
 SOURCE_SHA="$(shasum -a 256 "$SOURCE_ENTRY" | awk '{print $1}')"
-PACKAGED_SHA="$(shasum -a 256 "$RUN_DIR/Markwise.app/$(python3 - "$BUILT_APP" "$PACKAGED_ENTRY" <<'PY'
-import os, sys
-print(os.path.relpath(sys.argv[2], sys.argv[1]))
-PY
-)" | awk '{print $1}')"
+PACKAGED_RELATIVE="${PACKAGED_ENTRY#"$BUILT_APP"/}"
+PACKAGED_SHA="$(shasum -a 256 "$RUN_DIR/Markwise.app/$PACKAGED_RELATIVE" | awk '{print $1}')"
 
 if [[ "$SOURCE_SHA" != "$PACKAGED_SHA" ]]; then
   rm -rf "$RUN_DIR/Markwise.app"
