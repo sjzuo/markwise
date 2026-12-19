@@ -210,7 +210,7 @@ private struct InspectorSummaryRequest: Hashable, Sendable {
 }
 
 private struct InspectorDocumentSummary: Sendable {
-    static let maximumVisibleHeadings = 200
+    nonisolated static let maximumVisibleHeadings = 200
 
     let request: InspectorSummaryRequest
     let visibleHeadings: [InspectorHeadingItem]
@@ -218,7 +218,7 @@ private struct InspectorDocumentSummary: Sendable {
     let tableCount: Int
     let characterCount: Int
 
-    init(request: InspectorSummaryRequest, body: String) throws {
+    nonisolated init(request: InspectorSummaryRequest, body: String) throws {
         self.request = request
 
         var headings: [InspectorHeadingItem] = []
@@ -272,5 +272,10 @@ private struct InspectorDocumentSummary: Sendable {
 private struct InspectorHeadingItem: Sendable {
     let level: Int
     let title: String
+
+    nonisolated init(level: Int, title: String) {
+        self.level = level
+        self.title = title
+    }
 }
 #endif
