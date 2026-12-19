@@ -184,6 +184,10 @@ public actor EditorSessionPersistence {
             }
 
             var updated = latest
+            // Keep the last successfully persisted fingerprint from this editor
+            // session. The freshly fetched record may already contain external
+            // file changes; adopting its hash here would bless and overwrite them.
+            updated.fileContentHash = document.fileContentHash
             updated.body = candidate.snapshot.text
             updated.folds = candidate.snapshot.folds.map {
                 DocumentFoldState(stableID: $0.stableID, headingLevel: $0.level, isFolded: $0.folded)
