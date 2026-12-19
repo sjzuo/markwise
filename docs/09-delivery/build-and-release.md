@@ -48,7 +48,7 @@ CI performs the same order: install the lockfile-pinned Node dependencies with `
 
 ## Isolated App build and artifact verification
 
-Use `scripts/build-and-verify-app.sh` from the repository root after building the Editor H5 resources. It accepts `macos` or `ios-simulator` and builds the `Markwise` scheme with code signing disabled.
+Use `scripts/build-and-verify-app.sh` from the repository root after building the Editor H5 resources. It accepts `macos` or `ios-simulator` and builds the `Markwise` scheme with code signing disabled. The macOS product is read from `Build/Products/Debug/`, while the iOS Simulator product is read from `Build/Products/Debug-iphonesimulator/`; these platform-specific Xcode product directories must not be conflated.
 
 Each invocation uses a fresh temporary DerivedData directory, so a failed build cannot accidentally reuse a previous successful product. The script publishes an App only after `xcodebuild` exits successfully, the App product exists, the packaged `editor-dist/index.html` is non-empty, and the complete packaged `editor-dist` directory matches the source output. It also records the source and packaged entry-point SHA-256 values and the build log.
 
