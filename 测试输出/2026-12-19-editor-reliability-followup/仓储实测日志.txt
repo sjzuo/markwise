@@ -1,0 +1,55 @@
+
+===== C SwiftData searchText separators =====
+PASS | C1.1 rename searchText is title+LF+body | value="新标题\n重命名前的正文" hasLF=true hasCR=false literalBackslashN=false scalars=11
+PASS | C1.2 rename has no literal backslash-n
+PASS | C1.3 rename keeps body
+PASS | C1.4 rename keeps ID
+PASS | C2.1 move retitles with suffix | title=重名 2
+PASS | C2.2 move searchText is newTitle+LF+body | value="重名 2\n移动正文" hasLF=true hasCR=false literalBackslashN=false scalars=9
+PASS | C2.3 move has no literal backslash-n
+PASS | C2.4 move keeps body
+PASS | C2.5 move keeps ID
+PASS | C3.1 save searchText is title+LF+body | value="保存测试\n新正文内容" hasLF=true hasCR=false literalBackslashN=false scalars=10
+PASS | C3.2 save has no literal backslash-n
+PASS | C3.3 save keeps body
+PASS | C3.4 save keeps ID
+PASS | C3.5 save advances revision | revision=1
+PASS | C3.6 stored searchText uses LF | stored="保存测试\n新正文内容"
+PASS | C4.1 create searchText is title+LF+body | value="创建测试\n创建正文"
+
+===== D1 Local folder restore semantics =====
+PASS | D1.1 deep subtree folders trashed
+PASS | D1.2 deep document trashed
+PASS | D1.3 independently trashed subfolder trashed
+PASS | D1.4 unrelated folder untouched
+NOTE | local after parent restore | deep=Optional(false) C2=Optional(false) subdoc=Optional(false) kept=Optional(false) other=Optional(false) root=Optional(false)
+FAIL | D1.5 individually trashed document stays trashed | deep.isTrashed=Optional(false)
+FAIL | D1.6 independently trashed subfolder stays trashed | C2.isTrashed=Optional(false)
+FAIL | D1.7 document inside independently trashed subfolder stays trashed | subdoc.isTrashed=Optional(false)
+PASS | D1.8 cascade-trashed sibling restored | kept.isTrashed=Optional(false)
+PASS | D1.9 unrelated documents unaffected | other=Optional(false) root=Optional(false)
+PASS | D1.10 deep folder E restored with parent
+
+===== D2 SwiftData folder restore semantics =====
+PASS | D2.1 deep subtree folders trashed
+PASS | D2.2 deep document trashed
+PASS | D2.3 independently trashed subfolder trashed
+PASS | D2.4 unrelated folder untouched
+NOTE | database after parent restore | deep=Optional(false) C2=Optional(false) subdoc=Optional(false) kept=Optional(false) other=Optional(false) root=Optional(false)
+FAIL | D2.5 individually trashed document stays trashed | deep.isTrashed=Optional(false)
+FAIL | D2.6 independently trashed subfolder stays trashed | C2.isTrashed=Optional(false)
+FAIL | D2.7 document inside independently trashed subfolder stays trashed | subdoc.isTrashed=Optional(false)
+PASS | D2.8 cascade-trashed sibling restored | kept.isTrashed=Optional(false)
+PASS | D2.9 unrelated documents unaffected | other=Optional(false) root=Optional(false)
+PASS | D2.10 deep folder E restored with parent
+
+===== SUMMARY =====
+PASS_COUNT=30
+FAIL_COUNT=6
+FAILED_CHECKS:
+- D1.5 individually trashed document stays trashed
+- D1.6 independently trashed subfolder stays trashed
+- D1.7 document inside independently trashed subfolder stays trashed
+- D2.5 individually trashed document stays trashed
+- D2.6 independently trashed subfolder stays trashed
+- D2.7 document inside independently trashed subfolder stays trashed

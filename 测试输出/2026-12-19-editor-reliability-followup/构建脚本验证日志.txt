@@ -1,0 +1,82 @@
+=== 权限 ===
+mode=-rwxr-xr-x
+100755 3316e0ecc8e03e8839ad63c28111efb9c1212bae 0	Packages/MarkwiseEditor/Build Editor.command
+test -x OK
+=== 成功路径 ===
+B_OK_EXIT=0
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM npm run build
+
+[3/3] 验证构建产物……
+
+[MarkwiseEditor] 构建成功！
+资源目录：/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist
+
+=== 失败路径：npm run build 退出 1 ===
+B_BUILD_FAIL_EXIT=1
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM simulated vite failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……
+--- 末尾 48 字节 od ---
+0000000   退  **  **  出  **  **  码  **  **  ：  **  **   1  ）  **  **
+0000020   \n  按  **  **  回  **  **  车  **  **  键  **  **  关  **  **
+0000040   闭  **  **  窗  **  **  口  **  **   …  **  **   …  **  **  \n
+0000060
+字面反斜杠n出现次数=0
+构建失败提示次数=1
+=== 失败路径：npm ci 退出 1 ===
+B_CI_FAIL_EXIT=1
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM simulated npm ci failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……
+
+===== 成功路径输出 =====
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM npm run build
+
+[3/3] 验证构建产物……
+
+[MarkwiseEditor] 构建成功！
+资源目录：/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist
+
+
+===== H5 构建失败输出 =====
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM npm ci --no-audit --no-fund
+
+[2/3] 类型检查并构建 H5 生产资源……
+SHIM simulated vite failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……
+
+===== npm ci 失败输出 =====
+
+[1/3] 安装 MarkwiseEditor H5 依赖……
+SHIM simulated npm ci failure
+
+[MarkwiseEditor] 构建失败：请检查上方错误信息（退出码：1）
+按回车键关闭窗口……
+
+===== Node 版本过低输出 =====
+
+[MarkwiseEditor] 构建失败：当前 Node.js 版本过低（需要 22 或更高版本）。
+按回车键关闭窗口……

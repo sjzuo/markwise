@@ -1,0 +1,98 @@
+[A1] 正常构建
+Building for debugging...
+[Planning deferred tasks]
+[4 / 8] MarkwiseEditor_MarkwiseEditor
+Build complete! (0.47秒)
+real 4.03
+user 1.53
+sys 1.17
+A1_EXIT=0
+marker=Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources/editor-resources-valid
+marker_mtime=Dec 19 16:20:26 2026 size=0
+[A2] 重复构建
+Building for debugging...
+Build complete! (0.19秒)
+real 0.82
+user 0.68
+sys 0.22
+A2_EXIT=0
+marker_mtime_after=Dec 19 16:20:28 2026
+[A3] 删除 index.html 后增量构建
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi\n\nmkdir -p \"$2\"\n: > \"$2/editor-resources-valid\"", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+A3_EXIT=1
+A3_marker_exists=YES
+[A4] 清空 index.html 后构建
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi\n\nmkdir -p \"$2\"\n: > \"$2/editor-resources-valid\"", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/.build/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+A4_EXIT=1
+[A5] 恢复资源后构建
+Building for debugging...
+Build complete! (0.20秒)
+A5_EXIT=0
+A5_marker_exists=YES
+[A6] 冷构建（全新 scratch）
+Building for debugging...
+[Planning deferred tasks]
+[39 / 56]
+[40 / 57] MarkwiseCore
+[50 / 102]
+[57 / 102]
+[59 / 102]
+[63 / 102]
+[66 / 102]
+[71 / 102]
+[72 / 102]
+[73 / 102]
+[74 / 102]
+[85 / 102] MarkwiseCore
+[92 / 103]
+[94 / 150]
+[95 / 150] MarkwiseCore
+[110 / 150] MarkwiseCore
+[118 / 150]
+[121 / 150]
+[125 / 150]
+[128 / 150]
+[130 / 150]
+[141 / 150] MarkwiseEditor
+[147 / 150] MarkwiseEditor
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Bridge/EditorBridge.swift:305:29: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m303 |[0;0m                             self.hasTerminalLoadFailure = true
+[0;36m304 |[0;0m                             self.onLoadFailure("文稿超过编辑器单次加载上限（16 MiB），请拆分文稿后重新打开。原文稿未被修改。")
+[0;36m305 |[0;0m                             [4;39mtry? await self.webView?.evaluateJavaScript("window.dispatchEvent(new Event('markwise-editor-load-failed'))")[0;0m
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m306 |[0;0m                         }
+[0;36m307 |[0;0m                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+Build complete! (7.23秒)
+real 8.93
+user 22.81
+sys 5.97
+A6_EXIT=0
+A6_marker=/tmp/r21b/scratch/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources/editor-resources-valid
+[A7] 冷构建 + 删除资源
+error: failed: PrebuildCommand(configuration: SPMBuildCore.BuildToolPluginInvocationResult.CommandConfiguration(displayName: Optional("Validate MarkwiseEditor H5 resources"), executable: <AbsolutePath:"/bin/sh">, arguments: ["-c", "if [ ! -s \"$1\" ]; then\n    echo \"MarkwiseEditor H5 resources are missing or empty:\" >&2\n    echo \"$1\" >&2\n    echo \"From Packages/MarkwiseEditor run: npm ci && npm run build\" >&2\n    exit 1\nfi\n\nmkdir -p \"$2\"\n: > \"$2/editor-resources-valid\"", "markwise-editor-resource-guard", "/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html", "/tmp/r21b/scratch/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources"], environment: [], workingDirectory: nil), outputFilesDirectory: <AbsolutePath:"/tmp/r21b/scratch/plugins/outputs/markwiseeditor/MarkwiseEditor/destination/ValidateEditorResourcesPlugin/ValidateEditorResources">)
+
+MarkwiseEditor H5 resources are missing or empty:
+/Volumes/MACOS/Users/sjzuo/Desktop/SJZFile/Project/Markwise/Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+From Packages/MarkwiseEditor run: npm ci && npm run build
+
+real 0.53
+user 0.45
+sys 0.13
+A7_EXIT=1
+[A8] 恢复后冷构建
+Building for debugging...
+[1 / 4]
+Build complete! (0.22秒)
+A8_EXIT=0

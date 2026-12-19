@@ -1,0 +1,34 @@
+### Packages/MarkwiseEditor/.build/out/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  assets/index-NKTO4hMB.js
+### /tmp/r21b/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  assets/index-NKTO4hMB.js
+### /tmp/r21b/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  assets/index-NKTO4hMB.js
+### /tmp/r21b/dd-ios/Build/Products/Debug-iphonesimulator/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  assets/index-NKTO4hMB.js
+### /tmp/r21b/dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-dist
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  assets/index-NKTO4hMB.js
+### 源码
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/index.html
+c895890ad9f1bb4373ce1d45967136073ab8a36f82aad95e1f5399895e338443  Packages/MarkwiseEditor/Sources/MarkwiseEditor/Resources/editor-dist/assets/index-NKTO4hMB.js
+### bundle 内 marker
+/tmp/r21b/dd-mac/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/ValidateEditorResources/editor-resources-valid
+/tmp/r21b/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid
+/tmp/r21b/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-resources-valid
+/tmp/r21b/dd-ios/Build/Intermediates.noindex/BuildToolPluginIntermediates/markwiseeditor.output/MarkwiseEditor/ValidateEditorResourcesPlugin/ValidateEditorResources/editor-resources-valid
+/tmp/r21b/dd-ios/Build/Products/Debug-iphonesimulator/MarkwiseEditor_MarkwiseEditor.bundle/editor-resources-valid
+/tmp/r21b/dd-ios/Build/Products/Debug-iphonesimulator/Markwise.app/MarkwiseEditor_MarkwiseEditor.bundle/editor-resources-valid
+[E-fail] 删除资源后 macOS 构建
+E_FAIL_EXIT=65
+package_bundle=PRESENT app_bundle=PRESENT
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r21b/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r21b/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+[E-restore] 恢复后重建
+E_RESTORE_EXIT=0
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r21b/dd-mac/Build/Products/Debug/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html
+669ce0429d66ebe4c01b3e8df6a5a0803b4538a193319cc024f5dc694d90ac96  /tmp/r21b/dd-mac/Build/Products/Debug/Markwise.app/Contents/Resources/MarkwiseEditor_MarkwiseEditor.bundle/Contents/Resources/editor-dist/index.html

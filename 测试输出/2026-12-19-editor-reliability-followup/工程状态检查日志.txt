@@ -1,0 +1,39 @@
+=== 顶层 ===
+测试输出
+AGENTS.md
+docs
+MarkwiseApp
+Packages
+UI 设计
+UI 验收截图
+=== 旧目录检查 ===
+(空=不存在)
+=== Packages ===
+MarkwiseCore
+MarkwiseEditor
+=== App 结构 ===
+MarkwiseApp/Markwise/Markwise
+MarkwiseApp/Markwise/Markwise/App
+MarkwiseApp/Markwise/Markwise/Assets.xcassets
+MarkwiseApp/Markwise/Markwise/Assets.xcassets/AccentColor.colorset
+MarkwiseApp/Markwise/Markwise/Assets.xcassets/AppIcon.appiconset
+MarkwiseApp/Markwise/Markwise/Core
+MarkwiseApp/Markwise/Markwise/Core/Persistence
+MarkwiseApp/Markwise/Markwise/Features
+MarkwiseApp/Markwise/Markwise/Features/Documents
+MarkwiseApp/Markwise/Markwise/Features/Libraries
+MarkwiseApp/Markwise/Markwise/Features/Workbench
+MarkwiseApp/Markwise/Markwise/States
+=== 本轮改动文件 ===
+M	MarkwiseApp/Markwise/Markwise/Features/Documents/Persistence/SwiftDataDocumentRepository.swift
+M	Packages/MarkwiseEditor/Build Editor.command
+M	Packages/MarkwiseEditor/Plugins/ValidateEditorResourcesPlugin/plugin.swift
+A	"UI \350\256\276\350\256\241/iMac/\350\256\276\347\275\256-\345\255\230\345\202\250\344\270\216\345\220\214\346\255\245.html"
+A	"UI \350\256\276\350\256\241/iMac/\350\256\276\347\275\256-\345\277\253\346\215\267\351\224\256.html"
+A	"UI \350\256\276\350\256\241/iMac/\350\256\276\347\275\256-\346\234\200\350\277\221\345\210\240\351\231\244.html"
+A	"UI \350\256\276\350\256\241/iMac/\350\256\276\347\275\256-\351\200\232\347\224\250.html"
+A	"UI \350\256\276\350\256\241/iMac/\351\200\232\347\224\250-\347\274\226\350\276\221\345\231\250.html"
+=== 警告统计 ===
+/tmp/r21b/logs/mac.log warning=3
+/tmp/r21b/logs/ios.log warning=9
+/tmp/r21b/logs/A-swiftpm.log warning=2
