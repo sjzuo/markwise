@@ -12,6 +12,7 @@ This changelog tracks repository-level changes. It does not replace product rele
 - Restore a child folder as a visible root-level folder when its parent remains trashed; document the behavior and local index metadata migration.
 - Restore incremental Editor resource validation: preflight `index.html` during plugin planning, then use a generated comment-only Swift source as the build dependency stamp so it is not copied into resource bundles.
 - Add an isolated macOS/iOS Simulator App build wrapper that gates artifact publication on successful Xcode exit, packaged H5 resource parity, and entry-point checksum verification.
+- Resolve the platform-specific Xcode product directory for iOS Simulator (`Debug-iphonesimulator`) instead of assuming the macOS `Debug` directory; retain explicit product-path diagnostics.
 
 ### Documentation
 
