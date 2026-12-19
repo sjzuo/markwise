@@ -331,9 +331,43 @@ final class LocalFolderDocumentRepository: DocumentRepository {
 
     func setFolderTrashed(_ isTrashed: Bool, id: FolderID, libraryID: UUID, at date: Date?) async throws {
         try validateLibrary(libraryID)
-        let relative = relativePath(for: try folderURL(for: id))
-        if isTrashed { index.trashedFolders.insert(relative) }
-        else { index.trashedFolders.remove(relative) }
+        let rootURL = try folderURL(for: id)
+        let rootRelative = relativePath(for: rootURL)
+        let subtreePrefix = rootRelative + "/"
+
+        var folderPaths: Set<String> = [rootRelative]
+        var documentPaths: Set<String> = []
+
+        let enumerator = fileManager.enumerator(
+            at: rootURL,
+            includingPropertiesForKeys: [.isDirectoryKey, .isRegularFileKey],
+            options: [.skipsHiddenFiles, .skipsPackageDescendants]
+        )
+        while let url = enumerator?.nextObject() as? URL {
+            let values = try url.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
+            let relative = relativePath(for: url)
+            if values.isDirectory == true {
+                folderPaths.insert(relative)
+                index.folders[relative] = index.folders[relative] ?? UUID()
+            } else if values.isRegularFile == true, url.pathExtension.lowercased() == "md" {
+                documentPaths.insert(relative)
+                index.documents[relative] = index.documents[relative] ?? UUID()
+            }
+        }
+
+        // Include indexed descendants even if an external filesystem change has
+        // temporarily removed one of their paths; stale identities must retain
+        // consistent trash state until the index is reconciled.
+        folderPaths.formUnion(index.folders.keys.filter { $0.hasPrefix(subtreePrefix) })
+        documentPaths.formUnion(index.documents.keys.filter { $0.hasPrefix(subtreePrefix) })
+
+        if isTrashed {
+            index.trashedFolders.formUnion(folderPaths)
+            index.trashedDocuments.formUnion(documentPaths)
+        } else {
+            index.trashedFolders.subtract(folderPaths)
+            index.trashedDocuments.subtract(documentPaths)
+        }
         try ensureIndexIsSaved()
     }
 
