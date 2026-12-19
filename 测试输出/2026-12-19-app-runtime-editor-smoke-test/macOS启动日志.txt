@@ -1,0 +1,113 @@
+==================================================================
+macOS App 启动日志与运行证据
+测试轮次：第二十九轮（基准 SHA bd51a288dc5c97479e356239b238cb87a6a70ecd）
+被测 App：/tmp/r28/artifacts/macos/20261219T113019Z-98454/Markwise.app
+bundle id：com.markwise.Markwise；版本 1.0
+采集时间：2026-12-19 19:34:00 - 19:43:20 CST
+采集手段：log stream --predicate 'process == "Markwise"'（原始 12939 行，落盘 /tmp/r29/logs/macos-stream.log）
+==================================================================
+
+# macOS 启动日志（源自 log stream --predicate 'process == "Markwise"'，共 12901 行，以下为关键链路节选）
+# 采集：2026-12-19 19:34-19:41 (CST)
+
+=== 1. 进程与 WebContent 创建 ===
+363:2026-12-19 19:37:53.835 Df Markwise[781:26ec538] (WebKit) 0x1210700e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled because process swap on navigation is disabled
+367:2026-12-19 19:37:53.844 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x793b79cc88 - PageConfiguration::delaysWebProcessLaunchUntilFirstLoad() -> true because of global default value
+368:2026-12-19 19:37:53.844 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x793b7e4008 - WebProcessPool::createWebPage: delaying WebProcess launch until first load
+369:2026-12-19 19:37:53.845 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d80c0 - [PID=0] WebProcessProxy::constructor:
+374:2026-12-19 19:37:53.852 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d80c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x793cf4c818, pageProxyID=8, webPageID=9
+375:2026-12-19 19:37:53.852 Df Markwise[781:26ec538] [com.apple.WebKit:ProcessSwapping] 0x1210700e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled by client
+396:2026-12-19 19:37:53.883 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d80c0 - [PID=0] WebProcessProxy::removeWebPage: webPage=0x793cf4c818, pageProxyID=8, webPageID=9
+397:2026-12-19 19:37:53.883 Df Markwise[781:26ec538] [com.apple.WebKit:ProcessSwapping] 0x1210700e0 - [PID=0] WebProcessCache::takeProcess: did not find <private>, mainFrameSite: <private>
+398:2026-12-19 19:37:53.883 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d8680 - [PID=0] WebProcessProxy::constructor:
+429:2026-12-19 19:37:53.892 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d80c0 - [PID=0] WebProcessProxy::destructor:
+433:2026-12-19 19:37:53.892 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d8680 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x793cf4c818, pageProxyID=8, webPageID=9
+439:2026-12-19 19:37:53.894 Df Markwise[781:26ec538] [com.apple.WebKit:Process] WebProcessPool::registerUserInstalledFonts: start registering fonts
+
+=== 2. 导航策略与主框架提交 ===
+709:2026-12-19 19:37:54.191 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 4731543552 (was 0)
+711:2026-12-19 19:37:54.192 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4731543552 (was 0)
+712:2026-12-19 19:37:54.192 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4731543552 (was 0)
+713:2026-12-19 19:37:54.192 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4731543552)
+714:2026-12-19 19:37:54.192 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4731543552)
+738:2026-12-19 19:37:54.216 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4731543552)
+740:2026-12-19 19:37:54.216 Df Markwise[781:26ec538] [com.apple.WebKit:Layout] WebContent[1428] [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+741:2026-12-19 19:37:54.216 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+760:2026-12-19 19:37:54.222 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::load (FrameLoadRequest): frame load started
+761:2026-12-19 19:37:54.223 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::load (DocumentLoader): frame load started
+762:2026-12-19 19:37:54.223 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::loadWithDocumentLoader: frame load started
+763:2026-12-19 19:37:54.223 Df Markwise[781:26ec538] [com.apple.WebKit:ResourceLoading] WebContent[1428] [pageID=9 frameID=4294967297 isMainFrame=1] FrameLoader::loadWithDocumentLoader: main frame load started
+
+=== 3. markwise-editor scheme 资源服务 ===
+533:2026-12-19 19:37:54.118 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x121124200 - GPUProcessProxy::didFinishLaunching:
+547:2026-12-19 19:37:54.120 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1210d8680 - [PID=1428] WebProcessProxy::didFinishLaunching:
+560:2026-12-19 19:37:54.121 Df Markwise[781:26ec538] [com.apple.WebKit:Process] 0x1211a8180 - NetworkProcessProxy::didFinishLaunching
+737:2026-12-19 19:37:54.216 Df Markwise[781:26ec538] [com.apple.WebKit:Network] WebContent[1428] [pageID=9, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Returning empty document
+740:2026-12-19 19:37:54.216 Df Markwise[781:26ec538] [com.apple.WebKit:Layout] WebContent[1428] [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+873:2026-12-19 19:37:54.276 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428]: [pageID=9, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Starting load
+878:2026-12-19 19:37:54.276 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=12] WebURLSchemeTaskProxy::startLoading
+887:2026-12-19 19:37:54.281 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=12] WebURLSchemeTaskProxy::didReceiveData: Received data during response processing, queuing it.
+888:2026-12-19 19:37:54.281 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=12] WebURLSchemeTaskProxy::didComplete
+912:2026-12-19 19:37:54.296 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=17] WebURLSchemeTaskProxy::startLoading
+913:2026-12-19 19:37:54.296 Df Markwise[781:26ed7d2] [com.apple.WebKit:Network] WebContent[1428] [schemeHandler=4, webPageID=9, frameID=4294967297, taskID=12] WebURLSchemeTaskProxy::didComplete
+914:2026-12-19 19:37:54.296 Df Markwise[781:26ed7d2] [com.apple.WebKit:ResourceLoading] WebContent[1428]: [pageID=9, frameID=4294967297, resourceID=12 SubResourceLoader::didFinishLoading
+
+=== 4. 首屏绘制与脚本执行 ===
+932:2026-12-19 19:37:54.342 Df Markwise[781:26ed7d2] [com.apple.WebKit:Layout] WebContent[1428]: [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+942:2026-12-19 19:37:54.397 Df Markwise[781:26ec538] [com.apple.WebKit:ProcessSuspension] 0x1210381b0 - [PID=1428, throttler=0x1210d8710] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+976:2026-12-19 19:37:54.460 Df Markwise[781:26ed7d2] [com.apple.WebKit:Process] WebContent[1428] 0x1054dd338 - [webPageID=9] WebPage::runJavaScriptInFrameInScriptWorld: frameID=0
+977:2026-12-19 19:37:54.466 Df Markwise[781:26ed7d2] [com.apple.WebKit:Process] WebContent[1428] 0x1054dd338 - [webPageID=9] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript succeeded
+978:2026-12-19 19:37:54.466 Df Markwise[781:26ec538] [com.apple.WebKit:ProcessSuspension] 0x1210381b0 - [PID=1428, throttler=0x1210d8710] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+7183:2026-12-19 19:42:55.036 Df Markwise[2142:26ef9b4] [com.apple.WebKit:Layout] WebContent[2698]: [webFrameID=4294967297, webPageID=9] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+7195:2026-12-19 19:42:55.062 Df Markwise[2142:26eec90] [com.apple.WebKit:ProcessSuspension] 0x1340380f0 - [PID=2698, throttler=0x1340b8710] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+7228:2026-12-19 19:42:55.083 Df Markwise[2142:26ef9b4] [com.apple.WebKit:Process] WebContent[2698] 0x1049b47c8 - [webPageID=9] WebPage::runJavaScriptInFrameInScriptWorld: frameID=0
+7242:2026-12-19 19:42:55.086 Df Markwise[2142:26ef9b4] [com.apple.WebKit:Process] WebContent[2698] 0x1049b47c8 - [webPageID=9] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript succeeded
+7243:2026-12-19 19:42:55.086 Df Markwise[2142:26eec90] [com.apple.WebKit:ProcessSuspension] 0x1340380f0 - [PID=2698, throttler=0x1340b8710] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+
+=== 5. 错误/告警（全量 E） ===
+     162
+67:2026-12-19 19:35:11.112 E  Markwise[781:26ec56c] [com.apple.appintents:Connection] Unable to get remoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+68:2026-12-19 19:35:11.112 E  Markwise[781:26ec56c] [com.apple.AppKit:Application] Error registering app with AppIntents framework: Error Domain=NSCocoaErrorDomain Code=4097 UserInfo={NSDebugDescription=<private>}
+133:2026-12-19 19:35:11.562 E  Markwise[781:26ec538] [com.apple.libsqlite3:logging-persist] cannot open file at line 53094 of [8fa8248e30]
+134:2026-12-19 19:35:11.562 E  Markwise[781:26ec538] [com.apple.libsqlite3:logging-persist] os_unix.c:53094: (2) open(/private/var/db/DetachedSignatures) - No such file or directory
+206:2026-12-19 19:35:12.180 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to get remoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+207:2026-12-19 19:35:12.180 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+212:2026-12-19 19:35:14.314 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to get remoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+213:2026-12-19 19:35:14.314 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+218:2026-12-19 19:35:18.579 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Will NOT re-try to establish the connection
+219:2026-12-19 19:35:18.579 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to get remoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+220:2026-12-19 19:35:18.579 E  Markwise[781:26ec5b4] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+276:2026-12-19 19:36:07.811 E  Markwise[781:26ece56] [com.apple.BaseBoard:Common] Unable to obtain a task name port right for pid 173: (os/kern) failure (0x5)
+523:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+524:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+525:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+526:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+527:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+528:2026-12-19 19:37:54.117 E  Markwise[781:26ec538] [com.apple.defaults:cfprefsd] WebContent[1428] Couldn't open <redacted> due to No such file or directory
+681:2026-12-19 19:37:54.162 E  Markwise[781:26ec538] [com.apple.CFPasteboard:general] WebContent[1428] Connection to 'pboard' server had an error: <dictionary: 0x1edca6600> { count = 1, transaction: 0, voucher = 0x0, contents =
+685:2026-12-19 19:37:54.162 E  Markwise[781:26ec538] [com.apple.CFPasteboard:general] WebContent[1428] Failed to set up CFPasteboardRef 'Apple CFPasteboard general'. Error: <dictionary: 0x1edca6600> { count = 1, transaction: 0, voucher = 0x0, contents =
+
+=== 6. 编辑区无障碍证据（AX，19:43 构建；证明 H5 已挂载并完成 doc.load）===
+AXWebArea desc=[Markwise Editor]              <- 来自 index.html <title>
+  AXGroup  desc=[Markdown 文档编辑画布]        <- 来自 index.html <main id=editor-root aria-label>
+  AXGroup  desc=[]
+  AXGroup  desc=[]
+  AXTextArea val=[\n]                        <- CodeMirror contenteditable，值为空行
+  AXGroup  desc=[]
+
+判读说明：
+  - main.ts 初始文档为 "# 正在连接文档…"，只有收到 native 的 doc.load 才会 setState 为真实文稿内容。
+  - 实测 AXTextArea 值为 "\n"（空白文稿），而非 "# 正在连接文档…"，说明 doc.load 已生效、占位文案已被替换。
+  - AXTextArea 存在说明 React/CodeMirror 已挂载，即 editor-dist/assets/index-NKTO4hMB.js 已执行成功。
+
+=== 7. 退出与重启记录 ===
+19:40:50  osascript tell application id "com.markwise.Markwise" to quit
+19:40:54  进程消失（pgrep Markwise 仅剩模拟器实例 261 与其他构建实例 75823），原生进程正常退出、无崩溃
+19:40:54  open -n .../Markwise.app 重新启动，新 pid 2142
+19:41:00  窗口重新出现：name=Markwise size=1845x1050；侧边栏与文稿列表恢复（含新建的"无标题文稿 2"）
+19:42:55  新进程内再次打开文稿，Editor 重新走完 WebKit 加载链路（WebContent[2698]，DidFirstMeaningfulPaint，runJavaScript 成功）
+
+=== 8. 进程事实 ===
+首次启动 pid：781（19:35 启动，WebContent pid 1428）
+重启后 pid：2142（19:40:54，WebContent pid 2698）
+窗口几何：position (70,30) size 1845x1050（Retina 2x，截图像素 3690x2100）

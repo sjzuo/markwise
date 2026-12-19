@@ -1,0 +1,93 @@
+==================================================================
+工程状态检查日志（第二十九轮）
+==================================================================
+
+### 一、开始前核对（2026-12-19 19:44:40 CST）
+
+=== 时间 ===
+2026-12-19 19:43:49 CST
+
+=== remote ===
+origin	https://github.com/sjzuo/markwise.git (fetch)
+origin	https://github.com/sjzuo/markwise.git (push)
+
+=== 当前分支 ===
+feat/editor-reliability-recovery
+
+=== HEAD ===
+bd51a288dc5c97479e356239b238cb87a6a70ecd
+
+=== fetch 基准分支 ===
+From https://github.com/sjzuo/markwise
+ * branch            feat/editor-reliability-recovery -> FETCH_HEAD
+remote-tracking: bd51a288dc5c97479e356239b238cb87a6a70ecd
+
+=== 与基准关系 ===
+bd51a28 test: verify iOS simulator artifact path correction
+107ac12 docs: record simulator product path correction
+b8d0227 docs: explain platform-specific app product directories
+
+=== 工作区状态 ===
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/project.xcworkspace/xcuserdata/sjzuo.xcuserdatad/UserInterfaceState.xcuserstate
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+ M Packages/MarkwiseCore/.swiftpm/xcode/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+
+=== 环境 ===
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Xcode 27.2
+Build version 27B52
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.2.0
+
+=== 模拟器 ===
+== Devices ==
+-- iOS 27.2 --
+-- iOS 27.2 --
+    iPhone 17 (B979FD14-ADB3-4BE7-BAE7-2CC40F995B1E) (Booted) 
+
+### 二、核对结论
+- 仓库：origin = https://github.com/sjzuo/markwise.git（与约定一致）
+- 分支：feat/editor-reliability-recovery（与约定一致，未切换、未新建分支）
+- HEAD：bd51a288dc5c97479e356239b238cb87a6a70ecd（与基准 SHA 一致）
+- 远端：已 fetch origin/feat/editor-reliability-recovery，远端跟踪分支同为 bd51a288（无新提交）
+- 工作区：仅 3 个本机 Xcode 用户态文件被修改（xcuserstate / 两个 xcschememanagement.plist），无产品代码改动
+
+### 三、测试期间对仓库的写入
+- 仅新增本目录 测试输出/2026-12-19-app-runtime-editor-smoke-test/（9 个文件 + screenshots/ 7 张截图）
+- 未修改任何产品源码、脚本、工程配置、产品文档与 UI
+
+
+### 四、提交前核对（2026-12-19 19:48:48 CST）
+
+分支：feat/editor-reliability-recovery
+HEAD：bd51a288dc5c97479e356239b238cb87a6a70ecd
+远程分支：bd51a288dc5c97479e356239b238cb87a6a70ecd
+
+暂存文件列表（16 个，全部位于 测试输出/2026-12-19-app-runtime-editor-smoke-test/）：
+测试输出/2026-12-19-app-runtime-editor-smoke-test/测试报告.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/测试结论.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/缺陷清单.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/测试用例与结果.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/macOS启动日志.txt
+测试输出/2026-12-19-app-runtime-editor-smoke-test/iOS模拟器启动日志.txt
+测试输出/2026-12-19-app-runtime-editor-smoke-test/Editor资源加载验证.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/控制台异常清单.md
+测试输出/2026-12-19-app-runtime-editor-smoke-test/工程状态检查日志.txt
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/01-ios-first-launch-hello-world.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/02-ios-relaunch-hello-world.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/03-macos-window-editor-blank.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/04-macos-new-doc-created.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/05-macos-relaunch-workbench.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/06-macos-doc-open-empty-editor.png
+测试输出/2026-12-19-app-runtime-editor-smoke-test/screenshots/07-macos-first-window.png
+
+未暂存变更（本机 Xcode 用户态文件，按要求排除）：
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/project.xcworkspace/xcuserdata/sjzuo.xcuserdatad/UserInterfaceState.xcuserstate
+ M MarkwiseApp/Markwise/Markwise.xcodeproj/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+ M Packages/MarkwiseCore/.swiftpm/xcode/xcuserdata/sjzuo.xcuserdatad/xcschemes/xcschememanagement.plist
+
+结论：仅提交测试输出目录；无产品代码、脚本、工程配置、产品文档、UI 与本机 xcuserdata 混入。
+计划 Commit message：test: verify macOS and iOS editor runtime startup
+时间关系：测试结束 2026-12-19 19:44、报告生成 19:47，均早于本次提交时间 2026-12-19 19:48。
