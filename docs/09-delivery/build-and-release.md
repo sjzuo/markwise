@@ -57,7 +57,7 @@ Artifacts are written to unique run directories under `build/local-app-artifacts
 Examples:
 
 ```sh
-./scripts/build-and-verify-app.sh macos
+bash scripts/build-and-verify-app.sh macos
 ./scripts/build-and-verify-app.sh ios-simulator
 ```
 
